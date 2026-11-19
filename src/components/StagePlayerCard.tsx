@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { Player } from '../auction/types.ts';
 import { formatLakhs } from '../auction/engine.ts';
-import { getPlayerImageSrc, getWideCrestBackdrop } from '../utils/playerMedia.ts';
-import { formatStageCardFields } from '../utils/stageCard.ts';
+import { getPlayerImageSrc, getWideCrestBackdrop } from '../lib/playerMedia.ts';
+import { formatStageCardFields } from '../lib/stageCard.ts';
 import { CountryFlagSvg } from './CountryFlagSvg.tsx';
-import silverBackdropImg from '../assets/images/silver_card_backdrop_1794933568579.jpg';
-import silverPlayerIconImg from '../assets/images/silver_player_icon_1794933568207.jpg';
 
 interface StagePlayerCardProps {
   player: Player;
@@ -16,10 +14,10 @@ interface StagePlayerCardProps {
 }
 
 const METAL_SHELL_BG =
-  'linear-gradient(135deg, #fff5cf 0%, #c99d3e 28%, #f8e59d 54%, #9e7521 82%, #f4da88 100%)';
+  'linear-gradient(145deg, var(--color-outline), var(--color-surface) 48%, var(--color-background))';
 
 const OBSIDIAN_WELL_BG =
-  'linear-gradient(170deg, #102546 0%, #09172e 52%, #050d1d 100%)';
+  'linear-gradient(145deg, var(--color-surface), var(--color-background))';
 
 function clampRating(val: number): number {
   if (!Number.isFinite(val)) return 65;
@@ -36,8 +34,6 @@ export function StagePlayerCard({
   const fields = formatStageCardFields(player);
   const src = getPlayerImageSrc(player);
   const [photoFailed, setPhotoFailed] = useState(false);
-  const [backdropFailed, setBackdropFailed] = useState(false);
-  const [silverIconFailed, setSilverIconFailed] = useState(false);
 
   useEffect(() => {
     setPhotoFailed(false);
@@ -51,44 +47,28 @@ export function StagePlayerCard({
 
   return (
     <div
-      className="@container relative w-full h-full rounded-[18px] p-[2.5px] shadow-[0_22px_56px_rgba(0,0,0,0.72)] select-none"
+      className="@container relative w-full h-full rounded-md p-[2.5px] select-none"
       style={{ background: METAL_SHELL_BG }}
       data-testid="stage-player-card"
     >
       {/* Inner Brushed Liquid-Silver Card Body */}
       <div
-        className="relative w-full h-full rounded-[15.5px] overflow-hidden"
-        style={{
-          background:
-            'linear-gradient(135deg, #eef2f7 0%, #cfd8e4 38%, #a6b4c6 72%, #e1e7f0 100%)',
-        }}
+        className="relative w-full h-full rounded-sm overflow-hidden"
+        style={{ background: OBSIDIAN_WELL_BG }}
       >
-        {/* Studio Brushed Liquid-Silver Backdrop Asset */}
-        {!backdropFailed && (
-          <img
-            src={silverBackdropImg}
-            alt=""
-            aria-hidden="true"
-            onError={() => setBackdropFailed(true)}
-            className="absolute inset-0 w-full h-full object-cover opacity-90 pointer-events-none"
-          />
-        )}
-
-        {/* Crisp Satin Sheen & Edge Contrast Vignette */}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'radial-gradient(circle at 22% 35%, rgba(255,255,255,0.28) 0%, transparent 55%), linear-gradient(120deg, rgba(255,255,255,0.22) 0%, transparent 48%, rgba(8,18,38,0.12) 100%)',
-            boxShadow: 'inset 0 0 26px rgba(8, 18, 38, 0.22)',
+              'linear-gradient(135deg, transparent 48%, color-mix(in srgb, var(--color-primary) 8%, transparent) 48.2%, transparent 49.5%)',
           }}
         />
 
         {/* Subtle Architectural Corner Index Marks (Zero Clutter) */}
         <div
           aria-hidden="true"
-          className="absolute inset-[clamp(6px,1cqw,10px)] rounded-[11px] border border-white/45 pointer-events-none"
+          className="absolute inset-[clamp(6px,1cqw,10px)] rounded-[11px] border border-outline/45 pointer-events-none"
         />
 
         {/* MAIN PARTITIONED CARD GRID */}
@@ -98,14 +78,14 @@ export function StagePlayerCard({
             {/* Circular Portrait Halo */}
             <div className="flex-1 min-h-0 flex items-center justify-center">
               <div
-                className="h-full max-h-full max-w-full aspect-square rounded-full p-[clamp(4px,0.6cqw,9px)] shadow-[0_14px_32px_rgba(7,17,34,0.48)]"
+                className="h-full max-h-full max-w-full aspect-square rounded-full p-[clamp(4px,0.6cqw,9px)] "
                 style={{
                   background:
-                    'conic-gradient(from 135deg, #8e6419 0deg, #fff1ba 55deg, #b8872b 120deg, #ffffff 175deg, #986c1c 235deg, #f8da7c 295deg, #fff4ca 335deg, #8e6419 360deg)',
+                    'conic-gradient(from 135deg, var(--color-primary), var(--color-outline) 85deg, var(--color-surface-raised) 180deg, var(--color-primary) 270deg, var(--color-outline))',
                 }}
               >
                 <div
-                  className="w-full h-full rounded-full bg-[#071122] p-[2px] shadow-[inset_0_0_16px_rgba(0,0,0,0.85)] overflow-hidden relative flex items-center justify-center"
+                  className="w-full h-full rounded-full bg-surface p-[2px]  overflow-hidden relative flex items-center justify-center"
                   data-testid="stage-card-portrait-ring"
                 >
                   {player.isTitle && player.titleTheme ? (
@@ -118,7 +98,7 @@ export function StagePlayerCard({
                             style={{
                               background:
                                 wideBackdrop ??
-                                `radial-gradient(circle at 50% 34%, ${player.titleTheme.c}4d, #071122 82%)`,
+                                'radial-gradient(circle at 50% 34%, var(--color-surface-raised), var(--color-background) 82%)',
                             }}
                           >
                             {wideBackdrop ? (
@@ -149,21 +129,19 @@ export function StagePlayerCard({
                       <div
                         className="w-full h-full rounded-full flex flex-col items-center justify-center p-3 text-center"
                         style={{
-                          background: `radial-gradient(circle at 50% 34%, ${player.titleTheme.c}4d, #071122 80%)`,
+                          background: 'radial-gradient(circle at 50% 34%, var(--color-surface-raised), var(--color-background) 80%)',
                         }}
                       >
                         <div
-                          className="px-[clamp(14px,2cqw,32px)] py-[clamp(6px,1cqw,16px)] rounded-xl font-[Antonio] font-bold tracking-wider shadow-lg border border-white/25"
+                          className="px-[clamp(14px,2cqw,32px)] py-[clamp(6px,1cqw,16px)] rounded-sm font-display font-bold tracking-wider border border-outline bg-surface-raised text-on-surface"
                           style={{
-                            backgroundColor: player.titleTheme.badgeBg,
-                            color: player.titleTheme.badgeText,
                             fontSize: 'clamp(22px, 4.8cqw, 72px)',
                           }}
                         >
                           {player.titleTheme.short}
                         </div>
                         <span
-                          className="mt-2 font-[Chakra_Petch] text-[#f5d588] uppercase font-bold tracking-[0.18em]"
+                          className="mt-2 font-display text-on-surface-muted uppercase font-bold tracking-[0.18em]"
                           style={{ fontSize: 'clamp(10px, 1.3cqw, 20px)' }}
                         >
                           FRANCHISE TITLE
@@ -175,7 +153,7 @@ export function StagePlayerCard({
                       className="w-full h-full rounded-full overflow-hidden flex items-center justify-center"
                       style={{
                         background:
-                          'radial-gradient(circle at 50% 34%, rgba(255,255,255,0.16), #081326 82%)',
+                          'radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--color-on-surface) 16%, transparent), var(--color-surface) 82%)',
                       }}
                     >
                       <img
@@ -187,31 +165,22 @@ export function StagePlayerCard({
                       />
                     </div>
                   ) : (
-                    <div className="relative w-full h-full rounded-full overflow-hidden bg-[#081226] flex items-center justify-center">
-                      {!silverIconFailed ? (
-                        <img
-                          src={silverPlayerIconImg}
-                          alt={`${player.name} silver crest`}
-                          onError={() => setSilverIconFailed(true)}
-                          className="w-full h-full object-cover object-center scale-[1.06]"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#172f54] via-[#0a182e] to-[#050c19]">
-                          <span
-                            className="font-[Antonio] font-bold text-[#e2e8f0] tracking-wider"
-                            style={{ fontSize: 'clamp(28px, 5cqw, 76px)' }}
-                          >
-                            {fields.initialsBadge}
-                          </span>
-                        </div>
-                      )}
+                    <div className="relative w-full h-full rounded-full overflow-hidden bg-surface flex items-center justify-center">
+                      <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-surface-raised via-surface to-background">
+                        <span
+                          className="font-display font-bold text-on-surface tracking-wider"
+                          style={{ fontSize: 'clamp(28px, 5cqw, 76px)' }}
+                        >
+                          {fields.initialsBadge}
+                        </span>
+                      </div>
                       {/* Lower subtle gradient + crisp athlete monogram stamp */}
                       <div
                         aria-hidden="true"
-                        className="absolute inset-x-0 bottom-0 h-[36%] bg-gradient-to-t from-[#040a16]/95 via-[#071122]/60 to-transparent pointer-events-none"
+                        className="absolute inset-x-0 bottom-0 h-[36%] bg-gradient-to-t from-background/95 via-surface/60 to-transparent pointer-events-none"
                       />
                       <span
-                        className="absolute bottom-[7%] font-[Chakra_Petch] font-bold text-[#f7dca0] tracking-[0.16em] uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]"
+                        className="absolute bottom-[7%] font-display font-bold text-on-surface-muted tracking-[0.16em] uppercase "
                         style={{ fontSize: 'clamp(12px, 1.9cqw, 28px)' }}
                       >
                         {fields.initialsBadge}
@@ -225,11 +194,10 @@ export function StagePlayerCard({
             {/* Chamfered Kinetic Name Plaque */}
             <div className="shrink-0 flex flex-col gap-1.5">
               <div
-                className="w-full p-[2px] shadow-[0_8px_18px_rgba(7,17,34,0.35)]"
+                className="w-full p-[2px] "
                 style={{
                   clipPath: 'polygon(4.5% 0%, 95.5% 0%, 100% 50%, 95.5% 100%, 4.5% 100%, 0% 50%)',
-                  background:
-                    'linear-gradient(180deg, #9f7520 0%, #fff1b8 45%, #7e5912 100%)',
+                  background: 'var(--color-outline)',
                 }}
               >
                 <div
@@ -237,12 +205,11 @@ export function StagePlayerCard({
                   style={{
                     clipPath:
                       'polygon(4.3% 0%, 95.7% 0%, 100% 50%, 95.7% 100%, 4.3% 100%, 0% 50%)',
-                    background:
-                      'linear-gradient(90deg, #d7b157 0%, #f9e6a8 26%, #fff3ca 50%, #f5da87 74%, #cea346 100%)',
+                    background: 'linear-gradient(90deg, var(--color-surface) 0%, var(--color-surface-raised) 50%, var(--color-surface) 100%)',
                   }}
                 >
                   <span
-                    className="font-[Antonio] italic font-bold text-[#081326] uppercase tracking-[0.04em] truncate leading-none"
+                    className="font-display font-bold text-primary uppercase tracking-[0.04em] truncate leading-none"
                     style={{ fontSize: 'clamp(18px, 3.25cqw, 56px)' }}
                     data-testid="stage-card-name"
                     title={fields.displayName}
@@ -253,7 +220,7 @@ export function StagePlayerCard({
               </div>
               {fields.subFranchiseLabel && (
                 <div
-                  className="mx-auto px-[clamp(10px,1.2cqw,18px)] py-[clamp(2px,0.3cqw,5px)] rounded bg-[#08152b] border border-[#d4af57]/80 font-[Chakra_Petch] text-[#f5d588] font-bold uppercase tracking-wider truncate max-w-full"
+                  className="mx-auto px-[clamp(10px,1.2cqw,18px)] py-[clamp(2px,0.3cqw,5px)] rounded bg-surface border border-outline/80 font-display text-on-surface-muted font-bold uppercase tracking-wider truncate max-w-full"
                   style={{ fontSize: 'clamp(10px, 1.25cqw, 20px)' }}
                   data-testid="stage-card-subfranchise"
                 >
@@ -266,7 +233,7 @@ export function StagePlayerCard({
             <div className="grid grid-cols-2 gap-[clamp(8px,1.1cqw,18px)] shrink-0">
               {/* ROLE Shield */}
               <div
-                className="p-[2px] shadow-[0_8px_18px_rgba(7,17,34,0.38)]"
+                className="p-[2px] "
                 style={{
                   clipPath: 'polygon(0 0, 91% 0, 100% 18%, 100% 100%, 9% 100%, 0 82%)',
                   background: METAL_SHELL_BG,
@@ -281,7 +248,7 @@ export function StagePlayerCard({
                 >
                   <div>
                     <div
-                      className="font-[Chakra_Petch] font-bold text-white/95 tracking-[0.16em] uppercase leading-none"
+                      className="font-display font-bold text-on-surface/95 tracking-[0.16em] uppercase leading-none"
                       style={{ fontSize: 'clamp(12px, 1.55cqw, 26px)' }}
                     >
                       ROLE
@@ -291,20 +258,20 @@ export function StagePlayerCard({
                       className="h-[1.5px] w-[82%] mx-auto mt-[clamp(3px,0.4cqw,6px)]"
                       style={{
                         background:
-                          'linear-gradient(90deg, transparent 0%, rgba(244,218,136,0.75) 50%, transparent 100%)',
+                          'linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--color-surface-raised) 75%, transparent) 50%, transparent 100%)',
                       }}
                     />
                   </div>
                   <div className="flex flex-col items-center justify-center py-0.5 min-h-[clamp(40px,5.8cqw,92px)]">
                     <span
-                      className="font-[Chakra_Petch] font-bold text-[#f7db8e] uppercase leading-tight truncate max-w-full"
+                      className="font-display font-bold text-on-surface uppercase leading-tight truncate max-w-full"
                       style={{ fontSize: 'clamp(15px, 2.2cqw, 36px)' }}
                       data-testid="stage-card-role"
                     >
                       {fields.roleLabel}
                     </span>
                     <span
-                      className="font-[JetBrains_Mono] text-[#b4cbe9] font-medium truncate max-w-full mt-[clamp(2px,0.35cqw,6px)] leading-none"
+                      className="font-mono text-on-surface-muted font-medium truncate max-w-full mt-[clamp(2px,0.35cqw,6px)] leading-none"
                       style={{ fontSize: 'clamp(10px, 1.25cqw, 20px)' }}
                     >
                       {fields.deckLabel}
@@ -315,7 +282,7 @@ export function StagePlayerCard({
 
               {/* COUNTRY Shield */}
               <div
-                className="p-[2px] shadow-[0_8px_18px_rgba(7,17,34,0.38)]"
+                className="p-[2px] "
                 style={{
                   clipPath: 'polygon(9% 0, 100% 0, 100% 82%, 91% 100%, 0 100%, 0 18%)',
                   background: METAL_SHELL_BG,
@@ -330,7 +297,7 @@ export function StagePlayerCard({
                 >
                   <div>
                     <div
-                      className="font-[Chakra_Petch] font-bold text-white/95 tracking-[0.16em] uppercase leading-none"
+                      className="font-display font-bold text-on-surface/95 tracking-[0.16em] uppercase leading-none"
                       style={{ fontSize: 'clamp(12px, 1.55cqw, 26px)' }}
                     >
                       COUNTRY
@@ -340,13 +307,13 @@ export function StagePlayerCard({
                       className="h-[1.5px] w-[82%] mx-auto mt-[clamp(3px,0.4cqw,6px)]"
                       style={{
                         background:
-                          'linear-gradient(90deg, transparent 0%, rgba(244,218,136,0.75) 50%, transparent 100%)',
+                          'linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--color-surface-raised) 75%, transparent) 50%, transparent 100%)',
                       }}
                     />
                   </div>
                   <div className="flex items-center justify-center py-0.5 min-h-[clamp(40px,5.8cqw,92px)]">
                     <div
-                      className="w-[74%] max-w-[144px] aspect-[3/2] rounded-[5px] overflow-hidden shadow-md border border-white/30 flex items-center justify-center"
+                      className="w-[74%] max-w-[144px] aspect-[3/2] rounded-[5px] overflow-hidden  border border-outline/30 flex items-center justify-center"
                       data-testid="stage-card-flag"
                       title={`${fields.countryName} (${fields.countryCode})`}
                     >
@@ -369,7 +336,7 @@ export function StagePlayerCard({
               <div className="col-span-5 flex flex-col items-center justify-center">
                 {/* Hexagonal Crown */}
                 <div
-                  className="w-full p-[2px] shadow-md z-10"
+                  className="w-full p-[2px]  z-10"
                   style={{
                     clipPath: 'polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%)',
                     background: METAL_SHELL_BG,
@@ -380,11 +347,11 @@ export function StagePlayerCard({
                     style={{
                       clipPath:
                         'polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%)',
-                      background: 'linear-gradient(180deg, #163460 0%, #091933 100%)',
+                      background: 'linear-gradient(180deg, var(--color-surface-raised) 0%, var(--color-surface) 100%)',
                     }}
                   >
                     <span
-                      className="block font-[Chakra_Petch] font-bold text-white uppercase tracking-[0.12em] leading-[1.05]"
+                      className="block font-display font-bold text-on-surface uppercase tracking-[0.12em] leading-[1.05]"
                       style={{ fontSize: 'clamp(10px, 1.35cqw, 22px)' }}
                     >
                       JERSEY
@@ -396,7 +363,7 @@ export function StagePlayerCard({
 
                 {/* Nested Value Plate */}
                 <div
-                  className="w-[88%] -mt-[2px] p-[2px] shadow-[0_8px_16px_rgba(7,17,34,0.38)]"
+                  className="w-[88%] -mt-[2px] p-[2px] "
                   style={{
                     clipPath: 'polygon(0 0, 100% 0, 93% 100%, 7% 100%)',
                     background: METAL_SHELL_BG,
@@ -410,7 +377,7 @@ export function StagePlayerCard({
                     }}
                   >
                     <span
-                      className="font-[Antonio] font-bold text-[#f8dd91] tabular-nums tracking-wide leading-none"
+                      className="font-display font-bold text-on-surface tabular-nums tracking-wide leading-none"
                       style={{ fontSize: 'clamp(22px, 3.9cqw, 64px)' }}
                       data-testid="stage-card-jersey"
                     >
@@ -422,7 +389,7 @@ export function StagePlayerCard({
 
               {/* POPULARITY: Chamfered Stadium Visor */}
               <div
-                className="col-span-7 p-[2px] shadow-[0_8px_18px_rgba(7,17,34,0.38)] flex"
+                className="col-span-7 p-[2px]  flex"
                 style={{
                   clipPath:
                     'polygon(4% 0%, 96% 0%, 100% 18%, 100% 82%, 96% 100%, 4% 100%, 0% 82%, 0% 18%)',
@@ -439,7 +406,7 @@ export function StagePlayerCard({
                 >
                   <div>
                     <div
-                      className="text-center font-[Chakra_Petch] font-bold text-white tracking-[0.18em] uppercase leading-none"
+                      className="text-center font-display font-bold text-on-surface tracking-[0.18em] uppercase leading-none"
                       style={{ fontSize: 'clamp(11px, 1.5cqw, 25px)' }}
                     >
                       POPULARITY
@@ -449,7 +416,7 @@ export function StagePlayerCard({
                       className="h-[1.5px] w-[86%] mx-auto mt-[clamp(4px,0.5cqw,8px)]"
                       style={{
                         background:
-                          'linear-gradient(90deg, transparent 0%, rgba(244,218,136,0.8) 50%, transparent 100%)',
+                          'linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--color-surface-raised) 80%, transparent) 50%, transparent 100%)',
                       }}
                     />
                   </div>
@@ -464,14 +431,9 @@ export function StagePlayerCard({
                         <svg
                           key={idx}
                           className="w-[15%] max-w-[54px] aspect-square"
-                          style={
-                            filled
-                              ? { filter: 'drop-shadow(0 0 8px rgba(245, 206, 98, 0.6))' }
-                              : undefined
-                          }
                           viewBox="0 0 24 24"
-                          fill={filled ? '#f6cf6c' : 'none'}
-                          stroke="#e7bf63"
+                          fill={filled ? 'var(--color-primary)' : 'none'}
+                          stroke={filled ? 'var(--color-primary)' : 'var(--color-on-surface-muted)'}
                           strokeWidth="1.9"
                           strokeLinejoin="round"
                         >
@@ -488,7 +450,7 @@ export function StagePlayerCard({
             <div className="grid grid-cols-2 gap-[clamp(10px,1.3cqw,22px)] flex-1 min-h-0">
               {/* BATTING Shield */}
               <div
-                className="p-[2px] shadow-[0_10px_22px_rgba(7,17,34,0.42)] h-full"
+                className="p-[2px]  h-full"
                 style={{
                   clipPath: 'polygon(0 0, 91% 0, 100% 15%, 100% 100%, 9% 100%, 0 85%)',
                   background: METAL_SHELL_BG,
@@ -503,7 +465,7 @@ export function StagePlayerCard({
                 >
                   <div>
                     <div
-                      className="text-center font-[Chakra_Petch] font-bold text-white tracking-[0.18em] uppercase leading-none"
+                      className="text-center font-display font-bold text-on-surface tracking-[0.18em] uppercase leading-none"
                       style={{ fontSize: 'clamp(13px, 1.95cqw, 32px)' }}
                     >
                       BATTING
@@ -513,14 +475,14 @@ export function StagePlayerCard({
                       className="h-[1.5px] w-[88%] mx-auto mt-[clamp(4px,0.55cqw,9px)]"
                       style={{
                         background:
-                          'linear-gradient(90deg, transparent 0%, rgba(244,218,136,0.78) 50%, transparent 100%)',
+                          'linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--color-surface-raised) 78%, transparent) 50%, transparent 100%)',
                       }}
                     />
                   </div>
 
                   <div className="flex-1 flex flex-col items-center justify-center py-[clamp(6px,1cqw,16px)] text-center">
                     <span
-                      className="font-[Antonio] italic font-bold text-[#f8dd91] tabular-nums leading-none tracking-wide"
+                      className="font-display font-bold text-on-surface tabular-nums leading-none tracking-wide"
                       style={{ fontSize: 'clamp(30px, 5.2cqw, 86px)' }}
                       data-testid="stage-card-batting"
                     >
@@ -528,19 +490,18 @@ export function StagePlayerCard({
                     </span>
 
                     {/* Gen Z Telemetry Rating Bar */}
-                    <div className="w-[84%] h-[clamp(6px,0.7cqw,12px)] rounded-full bg-[#172f54] overflow-hidden mt-[clamp(8px,1.2cqw,20px)] border border-white/15">
+                    <div className="w-[84%] h-[clamp(6px,0.7cqw,12px)] rounded-full bg-surface-raised overflow-hidden mt-[clamp(8px,1.2cqw,20px)] border border-outline/15">
                       <div
                         className="h-full rounded-full"
                         style={{
                           width: `${batPct}%`,
-                          background:
-                            'linear-gradient(90deg, #4edea3 0%, #f5cf6e 100%)',
+                          background: 'var(--color-primary)',
                         }}
                       />
                     </div>
 
                     <span
-                      className="font-[JetBrains_Mono] text-[#cbe0fb] font-semibold truncate max-w-full mt-[clamp(7px,1cqw,16px)] leading-none"
+                      className="font-mono text-on-surface font-semibold truncate max-w-full mt-[clamp(7px,1cqw,16px)] leading-none"
                       style={{ fontSize: 'clamp(11px, 1.5cqw, 24px)' }}
                     >
                       {fields.battingSub}
@@ -551,7 +512,7 @@ export function StagePlayerCard({
 
               {/* BOWLING / KEEPING Shield */}
               <div
-                className="p-[2px] shadow-[0_10px_22px_rgba(7,17,34,0.42)] h-full"
+                className="p-[2px]  h-full"
                 style={{
                   clipPath: 'polygon(9% 0, 100% 0, 100% 85%, 91% 100%, 0 100%, 0 15%)',
                   background: METAL_SHELL_BG,
@@ -566,7 +527,7 @@ export function StagePlayerCard({
                 >
                   <div>
                     <div
-                      className="text-center font-[Chakra_Petch] font-bold text-white tracking-[0.18em] uppercase leading-none"
+                      className="text-center font-display font-bold text-on-surface tracking-[0.18em] uppercase leading-none"
                       style={{ fontSize: 'clamp(13px, 1.95cqw, 32px)' }}
                     >
                       {fields.secondaryHeader}
@@ -576,14 +537,14 @@ export function StagePlayerCard({
                       className="h-[1.5px] w-[88%] mx-auto mt-[clamp(4px,0.55cqw,9px)]"
                       style={{
                         background:
-                          'linear-gradient(90deg, transparent 0%, rgba(244,218,136,0.78) 50%, transparent 100%)',
+                          'linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--color-surface-raised) 78%, transparent) 50%, transparent 100%)',
                       }}
                     />
                   </div>
 
                   <div className="flex-1 flex flex-col items-center justify-center py-[clamp(6px,1cqw,16px)] text-center">
                     <span
-                      className="font-[Antonio] italic font-bold text-[#f8dd91] tabular-nums leading-none tracking-wide"
+                      className="font-display font-bold text-on-surface tabular-nums leading-none tracking-wide"
                       style={{ fontSize: 'clamp(30px, 5.2cqw, 86px)' }}
                       data-testid="stage-card-bowling"
                     >
@@ -591,19 +552,18 @@ export function StagePlayerCard({
                     </span>
 
                     {/* Gen Z Telemetry Rating Bar */}
-                    <div className="w-[84%] h-[clamp(6px,0.7cqw,12px)] rounded-full bg-[#172f54] overflow-hidden mt-[clamp(8px,1.2cqw,20px)] border border-white/15">
+                    <div className="w-[84%] h-[clamp(6px,0.7cqw,12px)] rounded-full bg-surface-raised overflow-hidden mt-[clamp(8px,1.2cqw,20px)] border border-outline/15">
                       <div
                         className="h-full rounded-full"
                         style={{
                           width: `${secPct}%`,
-                          background:
-                            'linear-gradient(90deg, #60a5fa 0%, #f5cf6e 100%)',
+                          background: 'var(--color-primary)',
                         }}
                       />
                     </div>
 
                     <span
-                      className="font-[JetBrains_Mono] text-[#cbe0fb] font-semibold truncate max-w-full mt-[clamp(7px,1cqw,16px)] leading-none"
+                      className="font-mono text-on-surface font-semibold truncate max-w-full mt-[clamp(7px,1cqw,16px)] leading-none"
                       style={{ fontSize: 'clamp(11px, 1.5cqw, 24px)' }}
                     >
                       {fields.secondarySub}
@@ -619,10 +579,10 @@ export function StagePlayerCard({
               <div className="col-span-6 flex items-stretch min-h-[clamp(56px,8.2cqw,132px)]">
                 {holdMode === 'live' && leaderShort ? (
                   <div
-                    className="w-full p-[2px] shadow-md flex"
+                    className="w-full p-[2px]  flex"
                     style={{
                       clipPath: 'polygon(0 0, 94% 0, 100% 24%, 100% 100%, 6% 100%, 0 76%)',
-                      background: 'linear-gradient(135deg, #4edea3 0%, #f5d588 100%)',
+                      background: 'linear-gradient(135deg, var(--color-live) 0%, var(--color-surface-raised) 100%)',
                     }}
                   >
                     <div
@@ -633,13 +593,13 @@ export function StagePlayerCard({
                       }}
                     >
                       <span
-                        className="font-[Chakra_Petch] font-bold text-[#4edea3] tracking-[0.14em] uppercase leading-tight"
+                        className="font-display font-bold text-live tracking-[0.14em] uppercase leading-tight"
                         style={{ fontSize: 'clamp(11px, 1.4cqw, 22px)' }}
                       >
                         HIGHEST PADDLE
                       </span>
                       <span
-                        className="font-[Antonio] font-bold text-[#f8dd91] tracking-wider uppercase leading-none"
+                        className="font-display font-bold text-primary tracking-wider uppercase leading-none"
                         style={{ fontSize: 'clamp(22px, 3.2cqw, 52px)' }}
                       >
                         {leaderShort}
@@ -648,10 +608,10 @@ export function StagePlayerCard({
                   </div>
                 ) : holdMode === 'sold' ? (
                   <div
-                    className="w-full p-[2px] shadow-md flex"
+                    className="w-full p-[2px]  flex"
                     style={{
                       clipPath: 'polygon(0 0, 94% 0, 100% 24%, 100% 100%, 6% 100%, 0 76%)',
-                      background: 'linear-gradient(135deg, #4edea3 0%, #059669 100%)',
+                      background: 'linear-gradient(135deg, var(--color-live) 0%, var(--color-surface-raised) 100%)',
                     }}
                     data-testid="stage-card-hold-status"
                   >
@@ -663,13 +623,13 @@ export function StagePlayerCard({
                       }}
                     >
                       <span
-                        className="block font-[Chakra_Petch] font-bold text-[#4edea3] uppercase tracking-[0.14em] leading-tight"
+                        className="block font-display font-bold text-live uppercase tracking-[0.14em] leading-tight"
                         style={{ fontSize: 'clamp(10px, 1.2cqw, 19px)' }}
                       >
                         LAST PLAYER HOLD · SOLD
                       </span>
                       <span
-                        className="block font-[Antonio] font-bold text-white leading-tight tracking-wide mt-0.5 truncate"
+                        className="block font-display font-bold text-on-surface leading-tight tracking-wide mt-0.5 truncate"
                         style={{ fontSize: 'clamp(14px, 2.15cqw, 35px)' }}
                       >
                         {outcomeTeamShort || 'TEAM'} ·{' '}
@@ -679,10 +639,10 @@ export function StagePlayerCard({
                   </div>
                 ) : holdMode === 'unsold' ? (
                   <div
-                    className="w-full p-[2px] shadow-md flex"
+                    className="w-full p-[2px]  flex"
                     style={{
                       clipPath: 'polygon(0 0, 94% 0, 100% 24%, 100% 100%, 6% 100%, 0 76%)',
-                      background: 'linear-gradient(135deg, #ffb4ab 0%, #dc2626 100%)',
+                      background: METAL_SHELL_BG,
                     }}
                     data-testid="stage-card-hold-status"
                   >
@@ -694,13 +654,13 @@ export function StagePlayerCard({
                       }}
                     >
                       <span
-                        className="block font-[Chakra_Petch] font-bold text-[#ffb4ab] uppercase tracking-[0.14em] leading-tight"
+                        className="block font-display font-bold text-on-surface-muted uppercase tracking-[0.14em] leading-tight"
                         style={{ fontSize: 'clamp(10px, 1.2cqw, 19px)' }}
                       >
                         LAST PLAYER HOLD · UNSOLD
                       </span>
                       <span
-                        className="block font-[Chakra_Petch] font-bold text-white leading-tight mt-0.5 truncate"
+                        className="block font-display font-bold text-on-surface leading-tight mt-0.5 truncate"
                         style={{ fontSize: 'clamp(13px, 1.65cqw, 26px)' }}
                       >
                         Returned to Unsold Pool
@@ -709,7 +669,7 @@ export function StagePlayerCard({
                   </div>
                 ) : holdMode === 'preview' ? (
                   <div
-                    className="w-full p-[2px] shadow-md flex"
+                    className="w-full p-[2px]  flex"
                     style={{
                       clipPath: 'polygon(0 0, 94% 0, 100% 24%, 100% 100%, 6% 100%, 0 76%)',
                       background: METAL_SHELL_BG,
@@ -724,13 +684,13 @@ export function StagePlayerCard({
                       }}
                     >
                       <span
-                        className="block font-[Chakra_Petch] font-bold text-[#f8dd91] uppercase tracking-[0.14em] leading-tight"
+                        className="block font-display font-bold text-on-surface-muted uppercase tracking-[0.14em] leading-tight"
                         style={{ fontSize: 'clamp(10px, 1.2cqw, 19px)' }}
                       >
                         ON DECK PREVIEW
                       </span>
                       <span
-                        className="block font-[JetBrains_Mono] text-[#cbe0fb] font-semibold leading-tight mt-0.5 truncate"
+                        className="block font-mono text-on-surface font-semibold leading-tight mt-0.5 truncate"
                         style={{ fontSize: 'clamp(12px, 1.65cqw, 26px)' }}
                       >
                         {player.id} · Awaiting Call
@@ -739,7 +699,7 @@ export function StagePlayerCard({
                   </div>
                 ) : (
                   <div
-                    className="w-full p-[2px] shadow-md flex"
+                    className="w-full p-[2px]  flex"
                     style={{
                       clipPath: 'polygon(0 0, 94% 0, 100% 24%, 100% 100%, 6% 100%, 0 76%)',
                       background: METAL_SHELL_BG,
@@ -753,13 +713,13 @@ export function StagePlayerCard({
                       }}
                     >
                       <span
-                        className="block font-[JetBrains_Mono] text-[#9eb6d8] font-bold uppercase tracking-[0.14em] leading-tight"
+                        className="block font-mono text-on-surface-muted font-bold uppercase tracking-[0.14em] leading-tight"
                         style={{ fontSize: 'clamp(10px, 1.15cqw, 18px)' }}
                       >
                         LOT {player.id}
                       </span>
                       <span
-                        className="block font-[Chakra_Petch] font-bold text-[#f8dd91] uppercase tracking-[0.1em] leading-tight mt-0.5 truncate"
+                        className="block font-display font-bold text-on-surface-muted uppercase tracking-[0.1em] leading-tight mt-0.5 truncate"
                         style={{ fontSize: 'clamp(13px, 1.7cqw, 27px)' }}
                       >
                         AWAITING OPENING BID
@@ -772,7 +732,7 @@ export function StagePlayerCard({
               {/* Right Bottom: Iconic Slanted Trapezoid BASE PRICE Plaque (Exact Reference Silhouette) */}
               <div className="col-span-6 flex justify-end">
                 <div
-                  className="w-full p-[2px] shadow-[0_12px_24px_rgba(7,17,34,0.48)] flex"
+                  className="w-full p-[2px]  flex"
                   style={{
                     clipPath: 'polygon(14% 0%, 96% 0%, 100% 14%, 100% 84%, 93% 100%, 0% 100%, 9% 18%)',
                     background: METAL_SHELL_BG,
@@ -787,7 +747,7 @@ export function StagePlayerCard({
                     }}
                   >
                     <span
-                      className="font-[Chakra_Petch] font-bold text-white/95 uppercase tracking-[0.18em] leading-none"
+                      className="font-display font-bold text-on-surface/95 uppercase tracking-[0.18em] leading-none"
                       style={{ fontSize: 'clamp(11px, 1.45cqw, 24px)' }}
                     >
                       BASE PRICE
@@ -797,11 +757,11 @@ export function StagePlayerCard({
                       className="h-[1.5px] w-[72%] my-[clamp(3px,0.45cqw,7px)]"
                       style={{
                         background:
-                          'linear-gradient(90deg, transparent 0%, rgba(244,218,136,0.75) 50%, transparent 100%)',
+                          'linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--color-surface-raised) 75%, transparent) 50%, transparent 100%)',
                       }}
                     />
                     <span
-                      className="font-[Antonio] italic font-bold text-[#f8dd91] tabular-nums leading-none tracking-wide"
+                      className="font-mono font-bold text-primary tabular-nums leading-none tracking-wide"
                       style={{ fontSize: 'clamp(26px, 4.7cqw, 76px)' }}
                       data-testid="stage-card-base-price"
                     >

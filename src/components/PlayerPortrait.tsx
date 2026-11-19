@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { BriefPlayer, Player } from '../auction/types.ts';
-import { getDeckAccent, getInitials, getPlayerImageSrc } from '../utils/playerMedia.ts';
+import { getDeckAccent, getInitials, getPlayerImageSrc } from '../lib/playerMedia.ts';
 import { DELHI_CAPITALS_LOGO_URL } from './TeamLogoBadge.tsx';
 
 interface PlayerPortraitProps {
@@ -51,8 +51,7 @@ export function PlayerPortrait({
     if (src && !failed) {
       return (
         <div
-          className={`relative overflow-hidden flex items-center justify-center select-none border-2 bg-[#0e0b21] ${className}`}
-          style={{ borderColor: `${player.titleTheme.c}88` }}
+          className={`relative overflow-hidden flex items-center justify-center select-none border-2 border-outline bg-surface ${className}`}
           aria-label={`${player.name} franchise banner`}
         >
           <img
@@ -66,11 +65,7 @@ export function PlayerPortrait({
     }
     return (
       <div
-        className={`relative overflow-hidden flex flex-col items-center justify-center select-none border-2 ${className}`}
-        style={{
-          background: `radial-gradient(circle at 50% 30%, ${player.titleTheme.c}33, #0e0b21 80%)`,
-          borderColor: `${player.titleTheme.c}88`,
-        }}
+        className={`relative overflow-hidden flex flex-col items-center justify-center select-none border-2 border-outline bg-gradient-to-br from-surface-raised to-background ${className}`}
         aria-label={`${player.name} franchise title crest`}
       >
         {isDcTitle && !dcLogoFailed ? (
@@ -81,14 +76,12 @@ export function PlayerPortrait({
             data-testid="dc-title-portrait-logo"
             className={`${
               isSmall ? 'w-9 h-9 rounded' : size === 'xl' ? 'w-28 h-28 rounded-xl' : 'w-20 h-20 rounded-xl'
-            } object-cover border-2 border-[#fdb813]/80 shadow-lg bg-[#004C97]`}
+            } object-cover border-2 border-outline/80  bg-surface-raised`}
           />
         ) : (
           <div
-            className={`${isSmall ? 'px-1.5 py-0.5 rounded' : 'px-4 py-2 rounded-lg'} font-[Space_Grotesk] font-black tracking-wider shadow-lg border border-white/20`}
+            className={`${isSmall ? 'px-1.5 py-0.5 rounded' : 'px-4 py-2 rounded-lg'} font-display font-black tracking-wider border border-outline bg-surface-raised text-on-surface`}
             style={{
-              backgroundColor: player.titleTheme.badgeBg,
-              color: player.titleTheme.badgeText,
               fontSize: size === 'xl' ? '2.75rem' : size === 'lg' ? '2rem' : isSmall ? '0.72rem' : '1.5rem',
             }}
           >
@@ -96,7 +89,7 @@ export function PlayerPortrait({
           </div>
         )}
         {!isSmall && (
-          <span className="mt-2 font-[JetBrains_Mono] text-[10px] tracking-widest text-[#ffdb9f] uppercase font-bold">
+          <span className="mt-2 font-mono text-[10px] tracking-widest text-on-surface-muted uppercase font-bold">
             FRANCHISE TITLE
           </span>
         )}
@@ -106,7 +99,7 @@ export function PlayerPortrait({
 
   if (src && !failed) {
     return (
-      <div className={`relative overflow-hidden bg-[#1c192f] ${className}`}>
+      <div className={`relative overflow-hidden bg-surface ${className}`}>
         <img
           src={src}
           alt={player.name}
@@ -116,13 +109,13 @@ export function PlayerPortrait({
             grayscale ? 'mix-blend-luminosity opacity-85 contrast-125' : 'contrast-115 brightness-95'
           }`}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e0b21] via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent" />
         {showDcCornerCrest && (
           <img
             src={DELHI_CAPITALS_LOGO_URL}
             alt="Delhi Capitals player crest"
             onError={() => setDcLogoFailed(true)}
-            className="absolute top-1.5 right-1.5 w-7 h-7 rounded border border-[#fdb813] object-cover bg-[#004C97] shadow"
+            className="absolute top-1.5 right-1.5 w-7 h-7 rounded border border-outline object-cover bg-surface-raised "
           />
         )}
       </div>
@@ -139,7 +132,7 @@ export function PlayerPortrait({
         className="pointer-events-none absolute inset-0 opacity-20"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 50% 28%, rgba(253,184,19,0.22), transparent 65%)',
+            'radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--color-surface-raised) 22%, transparent), transparent 65%)',
         }}
       />
       {showDcCornerCrest && (
@@ -147,15 +140,15 @@ export function PlayerPortrait({
           src={DELHI_CAPITALS_LOGO_URL}
           alt="Delhi Capitals player crest"
           onError={() => setDcLogoFailed(true)}
-          className="absolute top-1.5 right-1.5 w-6 h-6 rounded border border-[#fdb813] object-cover bg-[#004C97] shadow z-20"
+          className="absolute top-1.5 right-1.5 w-6 h-6 rounded border border-outline object-cover bg-surface-raised  z-20"
         />
       )}
       <span
-        className={`relative z-10 font-[Space_Grotesk] font-bold tracking-tight leading-none ${initialsTextClass} ${accent.text}`}
+        className={`relative z-10 font-display font-bold tracking-tight leading-none ${initialsTextClass} ${accent.text}`}
       >
         {initials}
       </span>
-      <span className={`relative z-10 font-[JetBrains_Mono] text-[#d5c4ac]/80 truncate max-w-full px-1 ${
+      <span className={`relative z-10 font-mono text-on-surface/80 truncate max-w-full px-1 ${
         isSmallMonogram ? 'mt-0.5 text-[8px] tracking-normal' : 'mt-1 text-[10px] tracking-widest'
       }`}>
         {isSmallMonogram

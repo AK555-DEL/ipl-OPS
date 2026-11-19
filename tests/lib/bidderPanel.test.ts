@@ -7,14 +7,14 @@ import {
   buildViewModel,
   executeCommand,
   parsePlayersCsv,
-} from '../auction/engine.ts';
-import type { AuctionEvent, Player } from '../auction/types.ts';
+} from '../../src/auction/engine.ts';
+import type { AuctionEvent, Player } from '../../src/auction/types.ts';
 import {
   buildBidderHistoryFeed,
   buildBidderPlayerRows,
   filterBidderPlayerRows,
   getUndoPreview,
-} from './bidderPanel.ts';
+} from '../../src/lib/bidderPanel.ts';
 
 const csvPath = path.resolve(process.cwd(), 'seed', 'players.csv');
 const csvPlayers = parsePlayersCsv(fs.readFileSync(csvPath, 'utf8'));

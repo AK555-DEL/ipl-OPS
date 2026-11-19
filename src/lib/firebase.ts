@@ -15,8 +15,8 @@ import {
   setDoc,
   updateDoc,
 } from 'firebase/firestore';
-import firebaseConfig from '../firebase-applet-config.json';
-import type { Preset } from './auction/types.ts';
+import firebaseConfig from '../../firebase-applet-config.json';
+import type { Preset } from '../auction/types.ts';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);

@@ -40,7 +40,7 @@ export function TeamLogoBadge({
   if (showDcLogo) {
     return (
       <div
-        className={`relative overflow-hidden border border-[#fdb813]/70 bg-[#004C97] flex items-center justify-center shrink-0 ${sizeCls} ${className}`}
+        className={`relative overflow-hidden border border-outline/70 bg-surface-raised flex items-center justify-center shrink-0 ${sizeCls} ${className}`}
         title={`${team.name} — Daily Captains Logo (delhi_captails.png)`}
         data-testid={`dc-team-logo-${team.short}`}
       >
@@ -56,7 +56,7 @@ export function TeamLogoBadge({
 
   return (
     <div
-      className={`flex items-center justify-center font-[Space_Grotesk] font-black border border-white/15 shrink-0 ${sizeCls} ${className}`}
+      className={`flex items-center justify-center font-display font-black border border-outline/15 shrink-0 ${sizeCls} ${className}`}
       style={{ backgroundColor: team.badgeBg, color: team.badgeText }}
     >
       {team.short}
@@ -86,7 +86,7 @@ export function PlayerTeamLogoPill({
       title="Delhi Capitals / Daily Captains (delhi_captails.png)"
       onError={() => setImgFailed(true)}
       data-testid="dc-player-logo"
-      className={`${dim} rounded border border-[#fdb813]/70 object-cover bg-[#004C97] shrink-0`}
+      className={`${dim} rounded border border-outline/70 object-cover bg-surface-raised shrink-0`}
     />
   );
 }

@@ -45,7 +45,7 @@ export function SubOpPinModal({ open, onClose, onUnlocked, onToast }: SubOpPinMo
 
   return (
     <div
-      className="fixed inset-0 bg-[#0e0b21]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-surface/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="subop-pin-dialog-title"
@@ -53,21 +53,21 @@ export function SubOpPinModal({ open, onClose, onUnlocked, onToast }: SubOpPinMo
     >
       <form
         onSubmit={handleSubmit}
-        className="bg-[#1c192f] border-2 border-[#fdb813]/70 rounded-xl max-w-md w-full p-5 shadow-2xl space-y-3.5"
+        className="bg-surface border-2 border-outline/70 rounded-xl max-w-md w-full p-5  space-y-3.5"
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-[#fdb813]/15 border border-[#fdb813]/50 flex items-center justify-center">
-              <Lock className="w-4 h-4 text-[#fdb813]" />
+            <div className="w-8 h-8 rounded-lg bg-primary/15 border border-outline/50 flex items-center justify-center">
+              <Lock className="w-4 h-4 text-on-surface-muted" />
             </div>
             <div>
               <h3
                 id="subop-pin-dialog-title"
-                className="font-[Space_Grotesk] text-lg font-bold text-[#e6defe] leading-tight"
+                className="font-display text-lg font-bold text-on-surface leading-tight"
               >
                 Sub-Operator PIN Entry
               </h3>
-              <p className="font-[JetBrains_Mono] text-[10px] text-[#fdb813]">
+              <p className="font-mono text-[10px] text-on-surface-muted">
                 EVENT ACCESS · NO MAIN OPERATOR CONTROLS
               </p>
             </div>
@@ -76,35 +76,35 @@ export function SubOpPinModal({ open, onClose, onUnlocked, onToast }: SubOpPinMo
             type="button"
             onClick={onClose}
             aria-label="Close Sub-Operator PIN modal"
-            className="text-[#9d8f79] hover:text-[#e6defe]"
+            className="text-on-surface-muted hover:text-on-surface"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <div className="bg-[#141026] border border-[#504533] rounded-lg p-2.5 space-y-1">
-            <div className="flex items-center gap-1.5 font-[JetBrains_Mono] text-[10px] font-bold text-[#4edea3]">
+          <div className="bg-surface border border-outline rounded-lg p-2.5 space-y-1">
+            <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-on-surface-muted">
               <Tv className="w-3.5 h-3.5" />
               <span>DISPLAY PIN</span>
             </div>
-            <p className="font-[Inter] text-[11px] text-[#d5c4ac] leading-snug">
-              Opens <strong className="text-[#e6defe]">Arena 1</strong> (/arena) read-only stage &amp; leader display.
+            <p className="font-sans text-[11px] text-on-surface leading-snug">
+              Opens <strong className="text-on-surface">Arena 1</strong> (/arena) read-only stage &amp; leader display.
             </p>
           </div>
-          <div className="bg-[#141026] border border-[#504533] rounded-lg p-2.5 space-y-1">
-            <div className="flex items-center gap-1.5 font-[JetBrains_Mono] text-[10px] font-bold text-[#fdb813]">
+          <div className="bg-surface border border-outline rounded-lg p-2.5 space-y-1">
+            <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-on-surface-muted">
               <Gavel className="w-3.5 h-3.5" />
               <span>BIDS OP PIN</span>
             </div>
-            <p className="font-[Inter] text-[11px] text-[#d5c4ac] leading-snug">
-              Opens <strong className="text-[#e6defe]">Bids Desk</strong> + <strong className="text-[#e6defe]">Arena 1</strong> to enter live bids.
+            <p className="font-sans text-[11px] text-on-surface leading-snug">
+              Opens <strong className="text-on-surface">Bids Desk</strong> + <strong className="text-on-surface">Arena 1</strong> to enter live bids.
             </p>
           </div>
         </div>
 
-        <div className="bg-[#201d33] border border-[#504533] rounded-lg px-3 py-2 flex items-start gap-2 font-[JetBrains_Mono] text-[10px] text-[#d5c4ac]">
-          <ShieldAlert className="w-3.5 h-3.5 text-[#fdb813] shrink-0 mt-0.5" />
+        <div className="bg-surface border border-outline rounded-lg px-3 py-2 flex items-start gap-2 font-mono text-[10px] text-on-surface">
+          <ShieldAlert className="w-3.5 h-3.5 text-on-surface-muted shrink-0 mt-0.5" />
           <span>
             Sub-Operator PINs never grant Main Operator actions (releasing lots, Up Next queue, Mix &amp; Match, or Undo).
           </span>
@@ -113,7 +113,7 @@ export function SubOpPinModal({ open, onClose, onUnlocked, onToast }: SubOpPinMo
         {error && (
           <div
             role="alert"
-            className="bg-[#93000a]/35 border border-[#ffb4ab]/60 rounded-lg p-2.5 flex items-start gap-2 font-[JetBrains_Mono] text-[11px] text-[#ffb4ab]"
+            className="bg-error/10 border border-error/40 rounded-md p-2.5 flex items-start gap-2 font-mono text-[11px] text-error"
           >
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
@@ -123,7 +123,7 @@ export function SubOpPinModal({ open, onClose, onUnlocked, onToast }: SubOpPinMo
         <div>
           <label
             htmlFor="subop-pin-input"
-            className="block font-[JetBrains_Mono] text-[10px] text-[#9d8f79] uppercase mb-1"
+            className="block font-mono text-[10px] text-on-surface-muted uppercase mb-1"
           >
             Enter 6-Digit Sub-Operator PIN
           </label>
@@ -135,7 +135,7 @@ export function SubOpPinModal({ open, onClose, onUnlocked, onToast }: SubOpPinMo
             placeholder="e.g. 482910"
             autoFocus
             data-testid="subop-pin-input"
-            className="w-full bg-[#141026] border-2 border-[#504533] focus:border-[#fdb813] rounded-lg px-3 py-2 text-base font-[JetBrains_Mono] font-bold tracking-widest text-[#e6defe] focus:outline-none uppercase"
+            className="w-full bg-surface border-2 border-outline focus:border-outline rounded-lg px-3 py-2 text-base font-mono font-bold tracking-widest text-on-surface focus:outline-none uppercase"
           />
         </div>
 
@@ -143,7 +143,7 @@ export function SubOpPinModal({ open, onClose, onUnlocked, onToast }: SubOpPinMo
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-2 rounded-lg border border-[#504533] text-[#d5c4ac] font-[JetBrains_Mono] text-xs"
+            className="px-3.5 py-2 rounded-lg border border-outline text-on-surface font-mono text-xs"
           >
             Cancel
           </button>
@@ -151,7 +151,7 @@ export function SubOpPinModal({ open, onClose, onUnlocked, onToast }: SubOpPinMo
             type="submit"
             disabled={submitting}
             data-testid="subop-pin-submit"
-            className="px-4 py-2 rounded-lg bg-[#fdb813] hover:bg-[#ffbb1e] text-[#271900] font-[JetBrains_Mono] text-xs font-extrabold disabled:opacity-50"
+            className="px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-mono text-xs font-extrabold disabled:opacity-50"
           >
             {submitting ? 'Verifying...' : 'Unlock Sub-Operator'}
           </button>

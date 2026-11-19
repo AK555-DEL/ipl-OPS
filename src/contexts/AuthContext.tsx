@@ -9,7 +9,7 @@ import {
   syncUserProfile,
   testFirestoreConnection,
   updateUserPreferredTeam,
-} from '../firebase.ts';
+} from '../lib/firebase.ts';
 
 const HOST_TOKEN_STORAGE = 'ipl_host_session_token';
 const BIDDER_TOKEN_STORAGE = 'ipl_bidder_room_token';

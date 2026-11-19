@@ -20,7 +20,7 @@ import type {
   TeamView,
 } from '../auction/types.ts';
 import { formatCurrency, formatLakhs, formatPlayerCardMeta } from '../auction/engine.ts';
-import { buildTeamPurseRows, computeBiddingRateInfo, type TeamPurseRow } from '../utils/stageCard.ts';
+import { buildTeamPurseRows, computeBiddingRateInfo, type TeamPurseRow } from '../lib/stageCard.ts';
 import { PlayerPortrait } from './PlayerPortrait.tsx';
 import { TeamLogoBadge } from './TeamLogoBadge.tsx';
 
@@ -61,9 +61,9 @@ function resolveHeatTier(bidCount: number, multiplierNum: number): HeatTier {
       label: 'OPENING FLOOR',
       sublabel: 'Awaiting first paddle',
       level: 1,
-      accentText: 'text-[#9ec5ff]',
-      barGradient: 'linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%)',
-      borderColor: 'border-[#3a4d74]',
+      accentText: 'text-on-surface-muted',
+      barGradient: 'var(--color-surface-raised)',
+      borderColor: 'border-outline',
     };
   }
   if (bidCount >= 10 || multiplierNum >= 3) {
@@ -71,9 +71,9 @@ function resolveHeatTier(bidCount: number, multiplierNum: number): HeatTier {
       label: 'FRENZY OVERDRIVE',
       sublabel: 'Maximum arena escalation',
       level: 5,
-      accentText: 'text-[#ffb4ab]',
-      barGradient: 'linear-gradient(90deg, #fdb813 0%, #f97316 55%, #ef4444 100%)',
-      borderColor: 'border-[#ef4444]/70',
+      accentText: 'text-primary',
+      barGradient: 'var(--color-primary)',
+      borderColor: 'border-primary/50',
     };
   }
   if (bidCount >= 6 || multiplierNum >= 2) {
@@ -81,9 +81,9 @@ function resolveHeatTier(bidCount: number, multiplierNum: number): HeatTier {
       label: 'BIDDING WAR',
       sublabel: 'Rapid multi-paddle duel',
       level: 4,
-      accentText: 'text-[#fb923c]',
-      barGradient: 'linear-gradient(90deg, #4edea3 0%, #fdb813 60%, #f97316 100%)',
-      borderColor: 'border-[#f97316]/70',
+      accentText: 'text-primary',
+      barGradient: 'var(--color-primary)',
+      borderColor: 'border-primary/50',
     };
   }
   if (bidCount >= 3 || multiplierNum >= 1.4) {
@@ -91,32 +91,26 @@ function resolveHeatTier(bidCount: number, multiplierNum: number): HeatTier {
       label: 'HEATING UP',
       sublabel: 'Active competitive bidding',
       level: 3,
-      accentText: 'text-[#fdb813]',
-      barGradient: 'linear-gradient(90deg, #4edea3 0%, #fdb813 100%)',
-      borderColor: 'border-[#fdb813]/70',
+      accentText: 'text-primary',
+      barGradient: 'var(--color-primary)',
+      borderColor: 'border-primary/50',
     };
   }
   return {
     label: 'ACTION LIVE',
     sublabel: 'Opening paddle on the board',
     level: 2,
-    accentText: 'text-[#4edea3]',
-    barGradient: 'linear-gradient(90deg, #00a572 0%, #4edea3 100%)',
-    borderColor: 'border-[#4edea3]/60',
+    accentText: 'text-primary',
+    barGradient: 'var(--color-primary)',
+    borderColor: 'border-primary/50',
   };
 }
 
 function purseAccentClasses(row: TeamPurseRow): { amountText: string; barColor: string } {
   if (row.isLeading) {
-    return { amountText: 'text-[#fdb813]', barColor: '#fdb813' };
+    return { amountText: 'text-primary', barColor: 'var(--color-primary)' };
   }
-  if (row.remainingPct <= 15 || row.team.solvency === 'CRITICAL') {
-    return { amountText: 'text-[#ffb4ab]', barColor: '#ef4444' };
-  }
-  if (row.remainingPct <= 35 || row.team.solvency === 'CAUTION') {
-    return { amountText: 'text-[#fbbf24]', barColor: '#f59e0b' };
-  }
-  return { amountText: 'text-[#4edea3]', barColor: '#4edea3' };
+  return { amountText: 'text-on-surface', barColor: 'var(--color-primary)' };
 }
 
 function TeamRemainingPurseList({
@@ -128,7 +122,7 @@ function TeamRemainingPurseList({
 }) {
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-1.5">
-      <div className="flex items-center justify-between px-2 font-[JetBrains_Mono] text-[10px] font-bold uppercase tracking-wider text-[#8ea5ce] shrink-0">
+      <div className="flex items-center justify-between px-2 font-mono text-[10px] font-bold uppercase tracking-wider text-on-surface-muted shrink-0">
         <span>TEAM</span>
         <span>REMAINING</span>
       </div>
@@ -145,8 +139,8 @@ function TeamRemainingPurseList({
               data-testid={`live-price-purse-${team.id}`}
               className={`rounded-lg px-2.5 py-1.5 border flex flex-col justify-center gap-1 min-h-0 transition-colors ${
                 row.isLeading
-                  ? 'bg-[#172647] border-[#fdb813] shadow-[0_0_14px_rgba(253,184,19,0.16)]'
-                  : 'bg-[#121a32] border-[#253256]'
+                  ? 'bg-surface-raised border-primary/60'
+                  : 'bg-surface border-outline'
               }`}
             >
               <div className="flex items-center justify-between gap-2 min-w-0">
@@ -154,14 +148,14 @@ function TeamRemainingPurseList({
                   <TeamLogoBadge team={team} size="xs" />
                   <div className="min-w-0 leading-tight">
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="font-[Chakra_Petch] text-xs font-bold text-white truncate">
+                      <span className="font-display text-xs font-bold text-on-surface truncate">
                         {team.name}
                       </span>
                       {row.isLeading && (
-                        <Crown className="w-3 h-3 text-[#fdb813] shrink-0" aria-label="Leading bidder" />
+                        <Crown className="w-3 h-3 text-primary shrink-0" aria-label="Leading bidder" />
                       )}
                     </div>
-                    <div className="font-[JetBrains_Mono] text-[10px] text-[#9ec5ff] truncate tabular-nums">
+                    <div className="font-mono text-[10px] text-on-surface-muted truncate tabular-nums">
                       {row.isLeading && row.projectedAfterBidLakhs !== null
                         ? `After bid: ${formatCurrency(row.projectedAfterBidLakhs)}`
                         : `${team.paddle} · ${team.n}/${maxSquad} players`}
@@ -171,7 +165,7 @@ function TeamRemainingPurseList({
 
                 <div className="text-right shrink-0 leading-tight">
                   <div
-                    className={`font-[Antonio] font-bold text-base sm:text-lg tabular-nums leading-none whitespace-nowrap ${accent.amountText}`}
+                    className={`font-display font-bold text-base sm:text-lg tabular-nums leading-none whitespace-nowrap ${accent.amountText}`}
                     data-testid={`live-price-purse-amount-${team.id}`}
                   >
                     {formatCurrency(row.remainingLakhs)}
@@ -179,7 +173,7 @@ function TeamRemainingPurseList({
                 </div>
               </div>
 
-              <div className="w-full h-1 rounded-full bg-[#1a2442] overflow-hidden">
+              <div className="w-full h-1 rounded-full bg-surface-raised overflow-hidden">
                 <div
                   className="h-full rounded-full transition-[width] duration-300"
                   style={{
@@ -307,32 +301,32 @@ export function ArenaLivePrice({
 
     return (
       <main
-        className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden bg-[#090d1b] px-4 py-3 lg:px-5 lg:py-3.5 grid grid-cols-12 gap-3.5 items-stretch"
+        className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden bg-background px-4 py-3 lg:px-5 lg:py-3.5 grid grid-cols-12 gap-3.5 items-stretch"
         data-testid="arena-live-price"
       >
         {/* LEFT COLUMN (3 cols): LIVE BID LADDER */}
-        <aside className="order-3 lg:order-1 col-span-12 lg:col-span-3 bg-[#0f162b] border border-[#2a385e] rounded-2xl p-3 flex flex-col gap-2.5 min-h-0">
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#253256] shrink-0">
+        <aside className="order-3 lg:order-1 col-span-12 lg:col-span-3 bg-surface border border-outline rounded-2xl p-3 flex flex-col gap-2.5 min-h-0">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-outline shrink-0">
             <div className="flex items-center gap-1.5 min-w-0">
-              <TrendingUp className="w-4 h-4 text-[#fdb813] shrink-0" />
-              <h2 className="font-[Chakra_Petch] text-xs font-extrabold uppercase tracking-wider text-white truncate">
+              <TrendingUp className="w-4 h-4 text-on-surface-muted shrink-0" />
+              <h2 className="font-display text-xs font-extrabold uppercase tracking-wider text-on-surface truncate">
                 LIVE BID LADDER
               </h2>
             </div>
-            <span className="font-[JetBrains_Mono] text-[11px] font-bold text-[#4edea3] tabular-nums whitespace-nowrap shrink-0">
+            <span className="font-mono text-[11px] font-bold text-on-surface-muted tabular-nums whitespace-nowrap shrink-0">
               {lot.bidCount} {lot.bidCount === 1 ? 'Bid' : 'Bids'}
             </span>
           </div>
 
           {/* Contending Teams Strip */}
-          <div className="shrink-0 flex items-center justify-between gap-2 bg-[#141d38] border border-[#27365e] rounded-lg px-2.5 py-1.5">
-            <div className="flex items-center gap-1.5 font-[JetBrains_Mono] text-[10px] text-[#9ec5ff] whitespace-nowrap">
-              <Users className="w-3.5 h-3.5 text-[#4edea3] shrink-0" />
+          <div className="shrink-0 flex items-center justify-between gap-2 bg-surface border border-outline rounded-lg px-2.5 py-1.5">
+            <div className="flex items-center gap-1.5 font-mono text-[10px] text-on-surface-muted whitespace-nowrap">
+              <Users className="w-3.5 h-3.5 text-on-surface-muted shrink-0" />
               <span>CONTENDERS ({contenders.length})</span>
             </div>
             <div className="flex items-center gap-1 overflow-x-auto">
               {contenders.length === 0 ? (
-                <span className="font-[JetBrains_Mono] text-[10px] text-[#7f92b8]">
+                <span className="font-mono text-[10px] text-on-surface-muted">
                   None yet
                 </span>
               ) : (
@@ -341,7 +335,7 @@ export function ArenaLivePrice({
                 ))
               )}
               {contenders.length > 4 && (
-                <span className="font-[JetBrains_Mono] text-[10px] font-bold text-[#fdb813] pl-0.5">
+                <span className="font-mono text-[10px] font-bold text-on-surface-muted pl-0.5">
                   +{contenders.length - 4}
                 </span>
               )}
@@ -355,11 +349,11 @@ export function ArenaLivePrice({
           >
             {reverseTrail.length === 0 ? (
               <div className="h-full min-h-[160px] flex flex-col items-center justify-center text-center px-3">
-                <Zap className="w-7 h-7 text-[#fdb813]/70 mb-2" />
-                <div className="font-[Chakra_Petch] text-xs font-bold text-[#e6defe] uppercase">
+                <Zap className="w-7 h-7 text-on-surface-muted/70 mb-2" />
+                <div className="font-display text-xs font-bold text-on-surface uppercase">
                   Waiting for Opening Bid
                 </div>
-                <p className="font-[JetBrains_Mono] text-[11px] text-[#9ec5ff] mt-1 leading-relaxed">
+                <p className="font-mono text-[11px] text-on-surface-muted mt-1 leading-relaxed">
                   Live bids from team paddles or the Bids Desk climb here in real time.
                 </p>
               </div>
@@ -372,14 +366,14 @@ export function ArenaLivePrice({
                     key={`${entry.team}-${entry.price}-${entry.bidNumber}`}
                     className={`rounded-xl px-2.5 py-2 border flex items-center justify-between gap-2 transition-colors ${
                       isLatest
-                        ? 'bg-[#172647] border-[#fdb813] shadow-[0_0_16px_rgba(253,184,19,0.16)]'
-                        : 'bg-[#121a32] border-[#253256]'
+                        ? 'bg-surface-raised border-outline '
+                        : 'bg-surface border-outline'
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span
-                        className={`font-[JetBrains_Mono] text-[10px] font-black w-5 text-center shrink-0 tabular-nums ${
-                          isLatest ? 'text-[#fdb813]' : 'text-[#8ea5ce]'
+                        className={`font-mono text-[10px] font-black w-5 text-center shrink-0 tabular-nums ${
+                          isLatest ? 'text-primary' : 'text-on-surface-muted'
                         }`}
                       >
                         #{entry.bidNumber}
@@ -387,23 +381,23 @@ export function ArenaLivePrice({
                       {tv ? (
                         <TeamLogoBadge team={tv} size="xs" />
                       ) : (
-                        <div className="w-6 h-6 rounded bg-[#1d2a4d] flex items-center justify-center font-[JetBrains_Mono] text-[10px] font-bold text-white shrink-0">
+                        <div className="w-6 h-6 rounded bg-surface-raised flex items-center justify-center font-mono text-[10px] font-bold text-on-surface shrink-0">
                           {entry.team.toUpperCase()}
                         </div>
                       )}
                       <div className="min-w-0">
-                        <div className="font-[Chakra_Petch] text-xs font-bold text-white truncate flex items-center gap-1">
+                        <div className="font-display text-xs font-bold text-on-surface truncate flex items-center gap-1">
                           <span className="truncate">{tv?.name ?? entry.team}</span>
                           {isLatest && (
-                            <Crown className="w-3 h-3 text-[#fdb813] shrink-0" />
+                            <Crown className="w-3 h-3 text-primary shrink-0" />
                           )}
                         </div>
-                        <div className="font-[JetBrains_Mono] text-[10px] text-[#9ec5ff] flex items-center gap-1 truncate">
+                        <div className="font-mono text-[10px] text-on-surface-muted flex items-center gap-1 truncate">
                           <span>{tv?.paddle ?? entry.team.toUpperCase()}</span>
                           {entry.delta > 0 && (
                             <>
                               <span aria-hidden="true">·</span>
-                              <span className="text-[#4edea3] font-bold inline-flex items-center">
+                              <span className="text-on-surface-muted font-bold inline-flex items-center">
                                 <ArrowUpRight className="w-2.5 h-2.5" />+₹{formatLakhs(entry.delta)}
                               </span>
                             </>
@@ -414,14 +408,14 @@ export function ArenaLivePrice({
 
                     <div className="text-right shrink-0">
                       <div
-                        className={`font-[Antonio] font-bold text-lg tabular-nums leading-none whitespace-nowrap ${
-                          isLatest ? 'text-[#fdb813]' : 'text-[#e6defe]'
+                        className={`font-display font-bold text-lg tabular-nums leading-none whitespace-nowrap ${
+                          isLatest ? 'text-primary' : 'text-on-surface'
                         }`}
                       >
                         ₹{formatLakhs(entry.price)}
                       </div>
                       {isLatest && (
-                        <div className="font-[JetBrains_Mono] text-[9px] font-bold text-[#4edea3] uppercase mt-0.5">
+                        <div className="font-mono text-[9px] font-bold text-on-surface-muted uppercase mt-0.5">
                           LEADING
                         </div>
                       )}
@@ -436,10 +430,10 @@ export function ArenaLivePrice({
         {/* CENTER HERO COLUMN (6 cols): Subject Header + Giant Live Price + Highest Bidder Spotlight */}
         <section className="order-1 lg:order-2 col-span-12 lg:col-span-6 flex flex-col justify-between gap-3.5 min-h-0">
           {/* 1. Subject Bar + Live Countdown Progress */}
-          <div className="bg-[#0f162b] border border-[#2a385e] rounded-xl px-4 py-3 flex flex-col gap-2.5 shrink-0">
+          <div className="bg-surface border border-outline rounded-xl px-4 py-3 flex flex-col gap-2.5 shrink-0">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-14 h-14 rounded-lg border-2 border-[#fdb813]/70 overflow-hidden shrink-0 bg-[#141e38]">
+                <div className="w-14 h-14 rounded-lg border-2 border-outline/70 overflow-hidden shrink-0 bg-surface">
                   <PlayerPortrait
                     player={lot.p}
                     teamShort={leader?.short}
@@ -448,20 +442,20 @@ export function ArenaLivePrice({
                   />
                 </div>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 font-[JetBrains_Mono] text-[11px] text-[#9ec5ff] truncate">
-                    <span className="font-bold text-[#fdb813]">{lot.p.id}</span>
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-on-surface-muted truncate">
+                    <span className="font-bold text-on-surface-muted">{lot.p.id}</span>
                     <span aria-hidden="true">·</span>
                     <span>{CATEGORY_LABEL[lot.category]}</span>
                     <span aria-hidden="true">·</span>
                     <span>{lot.p.country}</span>
                   </div>
                   <h1
-                    className="font-[Antonio] italic font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide truncate leading-none mt-1 pr-2"
+                    className="font-display italic font-bold text-2xl sm:text-3xl text-on-surface uppercase tracking-wide truncate leading-none mt-1 pr-2"
                     data-testid="live-price-player-name"
                   >
                     {lot.p.name}
                   </h1>
-                  <div className="font-[JetBrains_Mono] text-[11px] text-[#b4cbe9] mt-1 truncate">
+                  <div className="font-mono text-[11px] text-on-surface-muted mt-1 truncate">
                     {formatPlayerCardMeta(lot.p)}
                     {lot.p.titleTheme?.subFranchise
                       ? ` · Sub-Franchise: ${lot.p.titleTheme.subFranchise}`
@@ -472,16 +466,16 @@ export function ArenaLivePrice({
 
               {/* Giant Countdown Clock */}
               <div className="shrink-0 text-right">
-                <div className="font-[JetBrains_Mono] text-[10px] font-bold uppercase tracking-widest text-[#9ec5ff]">
+                <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-on-surface-muted">
                   HAMMER TIMER
                 </div>
                 <div
-                  className={`font-[JetBrains_Mono] text-2xl sm:text-3xl xl:text-4xl font-black tabular-nums leading-none mt-0.5 flex items-center justify-end gap-1.5 whitespace-nowrap ${
+                  className={`font-mono text-2xl sm:text-3xl xl:text-4xl font-black tabular-nums leading-none mt-0.5 flex items-center justify-end gap-1.5 whitespace-nowrap ${
                     isUrgent
-                      ? 'text-[#ffb4ab] animate-pulse'
+                      ? 'text-primary animate-pulse'
                       : isWarning
-                        ? 'text-[#fdb813]'
-                        : 'text-[#4edea3]'
+                        ? 'text-primary'
+                        : 'text-on-surface'
                   }`}
                   data-testid="live-price-countdown"
                 >
@@ -492,16 +486,12 @@ export function ArenaLivePrice({
             </div>
 
             {/* Smooth Timer Progress Track */}
-            <div className="w-full h-2 rounded-full bg-[#1a2442] overflow-hidden border border-white/10">
+            <div className="w-full h-2 rounded-full bg-surface-raised overflow-hidden border border-outline/10">
               <div
                 className="h-full rounded-full transition-[width] duration-200 ease-linear"
                 style={{
                   width: `${timerPct}%`,
-                  background: isUrgent
-                    ? 'linear-gradient(90deg, #ef4444 0%, #ffb4ab 100%)'
-                    : isWarning
-                      ? 'linear-gradient(90deg, #d97706 0%, #fdb813 100%)'
-                      : 'linear-gradient(90deg, #00a572 0%, #4edea3 100%)',
+                  background: 'var(--color-primary)',
                 }}
               />
             </div>
@@ -509,32 +499,30 @@ export function ArenaLivePrice({
 
           {/* 2. HERO LIVE PRICE DISPLAY + GAMIFIED ESCALATION METER */}
           <div
-            className={`relative flex-1 min-h-0 rounded-2xl border-2 ${heat.borderColor} bg-gradient-to-br from-[#101830] via-[#0b1124] to-[#080d1c] px-5 py-5 flex flex-col justify-between overflow-hidden`}
+            className={`relative flex-1 min-h-0 rounded-2xl border-2 ${heat.borderColor} bg-gradient-to-br from-surface via-surface to-background px-5 py-5 flex flex-col justify-between overflow-hidden`}
           >
             {/* Subtle Radial Arena Spotlight */}
             <div
               aria-hidden="true"
               className="absolute -top-24 left-1/2 -translate-x-1/2 w-[78%] h-56 rounded-full blur-[90px] pointer-events-none opacity-35"
               style={{
-                background: leader
-                  ? `radial-gradient(circle, ${leader.c} 0%, transparent 70%)`
-                  : 'radial-gradient(circle, #fdb813 0%, transparent 70%)',
+                background: 'radial-gradient(circle, var(--color-primary) 0%, transparent 70%)',
               }}
             />
 
             {/* Top Row: Price Mode Header + Gamified Heat Level */}
             <div className="relative z-10 flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="font-[Chakra_Petch] text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#9ec5ff] truncate">
+                <div className="font-display text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-on-surface-muted truncate">
                   {lot.bidCount > 0 ? 'CURRENT LIVE AUCTION PRICE' : 'OPENING BASE PRICE'}
                 </div>
-                <div className="font-[JetBrains_Mono] text-xs text-[#b4cbe9] mt-0.5 tabular-nums">
+                <div className="font-mono text-xs text-on-surface-muted mt-0.5 tabular-nums">
                   Base {formatCurrency(lot.p.base)} · Step +{formatLakhs(rateInfo.incrementLakhs)}
                 </div>
               </div>
 
               <div className="text-right shrink-0" data-testid="live-price-heat">
-                <div className={`flex items-center justify-end gap-1.5 font-[Chakra_Petch] text-xs sm:text-sm font-extrabold uppercase tracking-wider whitespace-nowrap ${heat.accentText}`}>
+                <div className={`flex items-center justify-end gap-1.5 font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider whitespace-nowrap ${heat.accentText}`}>
                   <Flame className="w-4 h-4 shrink-0" />
                   <span>{heat.label}</span>
                 </div>
@@ -545,15 +533,15 @@ export function ArenaLivePrice({
                       className={`h-2 w-5 rounded-sm transition-colors ${
                         bar <= heat.level
                           ? heat.level >= 5
-                            ? 'bg-[#ef4444]'
+                            ? 'bg-surface-raised'
                             : heat.level >= 4
-                              ? 'bg-[#f97316]'
+                              ? 'bg-primary'
                               : heat.level >= 3
-                                ? 'bg-[#fdb813]'
+                                ? 'bg-primary'
                                 : heat.level === 2
-                                  ? 'bg-[#4edea3]'
-                                  : 'bg-[#60a5fa]'
-                          : 'bg-[#1c2848]'
+                                  ? 'bg-surface-raised'
+                                  : 'bg-surface-raised'
+                          : 'bg-surface-raised'
                       }`}
                     />
                   ))}
@@ -565,14 +553,14 @@ export function ArenaLivePrice({
             <div className="relative z-10 flex flex-col items-center justify-center text-center my-auto py-2">
               <div className="flex items-baseline justify-center gap-3 flex-wrap">
                 <span
-                  className={`font-[Antonio] italic font-bold tabular-nums leading-none tracking-tight text-[#fdb813] pr-2 whitespace-nowrap transition-transform duration-200 ${
+                  className={`font-mono font-bold tabular-nums leading-none tracking-tight text-primary pr-2 whitespace-nowrap transition-transform duration-200 ${
                     bidPulse ? 'scale-[1.05]' : 'scale-100'
                   }`}
                   style={{
                     fontSize: 'clamp(3.25rem, 6.2vw, 6.25rem)',
                     textShadow: bidPulse
-                      ? '0 0 42px rgba(253, 184, 19, 0.72)'
-                      : '0 0 26px rgba(253, 184, 19, 0.35)',
+                      ? '0 0 30px color-mix(in srgb, var(--color-primary) 28%, transparent)'
+                      : '0 0 18px color-mix(in srgb, var(--color-primary) 16%, transparent)',
                   }}
                   data-testid="live-price-amount"
                 >
@@ -581,7 +569,7 @@ export function ArenaLivePrice({
 
                 {bidPulse && lastDeltaLakhs > 0 && (
                   <span
-                    className="font-[JetBrains_Mono] text-lg sm:text-xl font-black text-[#4edea3] bg-[#00a572]/20 border border-[#4edea3]/60 px-2.5 py-1 rounded-lg animate-bounce whitespace-nowrap"
+                    className="font-mono text-lg sm:text-xl font-black text-primary bg-primary/10 border border-primary/40 px-2.5 py-1 rounded-lg animate-bounce whitespace-nowrap"
                     data-testid="live-price-delta"
                   >
                     +₹{formatLakhs(lastDeltaLakhs)}
@@ -591,18 +579,18 @@ export function ArenaLivePrice({
 
               {/* Next Bid + Multiplier Strip */}
               <div className="mt-4 w-full max-w-xl flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-2 font-[JetBrains_Mono] text-[11px] sm:text-xs font-bold tabular-nums">
-                  <span className="text-[#9ec5ff] whitespace-nowrap">
+                <div className="flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs font-bold tabular-nums">
+                  <span className="text-on-surface-muted whitespace-nowrap">
                     BASE: ₹{formatLakhs(lot.p.base)}
                   </span>
-                  <span className="text-[#4edea3] whitespace-nowrap">
+                  <span className="text-on-surface-muted whitespace-nowrap">
                     {surgeLakhs > 0 ? `+₹${formatLakhs(surgeLakhs)} SURGE` : 'AT BASE'} · {rateInfo.multiplier}x
                   </span>
-                  <span className="text-[#ffdb9f] whitespace-nowrap">
+                  <span className="text-on-surface-muted whitespace-nowrap">
                     NEXT: ₹{formatLakhs(lot.next)}
                   </span>
                 </div>
-                <div className="w-full h-3 rounded-full bg-[#172240] overflow-hidden border border-white/10">
+                <div className="w-full h-3 rounded-full bg-surface-raised overflow-hidden border border-outline/10">
                   <div
                     className="h-full rounded-full transition-[width] duration-300"
                     style={{
@@ -615,22 +603,22 @@ export function ArenaLivePrice({
             </div>
 
             {/* Bottom Sub-Metrics inside Hero Panel */}
-            <div className="relative z-10 grid grid-cols-3 gap-3 pt-3 border-t border-[#263357] font-[JetBrains_Mono]">
+            <div className="relative z-10 grid grid-cols-3 gap-3 pt-3 border-t border-outline font-mono">
               <div className="flex flex-col">
-                <span className="text-[11px] text-[#9ec5ff] uppercase">BIDS PLACED</span>
-                <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                <span className="text-[11px] text-on-surface-muted uppercase">BIDS PLACED</span>
+                <span className="text-xl sm:text-2xl font-black text-on-surface tabular-nums">
                   {lot.bidCount}
                 </span>
               </div>
               <div className="flex flex-col text-center">
-                <span className="text-[11px] text-[#9ec5ff] uppercase">BID PACE</span>
-                <span className="text-xl sm:text-2xl font-black text-[#4edea3] tabular-nums">
+                <span className="text-[11px] text-on-surface-muted uppercase">BID PACE</span>
+                <span className="text-xl sm:text-2xl font-black text-on-surface-muted tabular-nums">
                   {rateInfo.bidsPerMinute}/min
                 </span>
               </div>
               <div className="flex flex-col text-right">
-                <span className="text-[11px] text-[#9ec5ff] uppercase">NEXT STEP</span>
-                <span className="text-xl sm:text-2xl font-black text-[#fdb813] tabular-nums">
+                <span className="text-[11px] text-on-surface-muted uppercase">NEXT STEP</span>
+                <span className="text-xl sm:text-2xl font-black text-on-surface-muted tabular-nums">
                   +₹{formatLakhs(rateInfo.incrementLakhs)}
                 </span>
               </div>
@@ -639,8 +627,9 @@ export function ArenaLivePrice({
 
           {/* 3. HIGHEST BIDDER SPOTLIGHT BAR */}
           <div
-            className="bg-[#0f162b] border rounded-xl px-4 py-3 flex items-center justify-between gap-3 shrink-0 relative overflow-hidden"
-            style={{ borderColor: leader ? `${leader.c}aa` : '#2a385e' }}
+            className={`bg-surface border rounded-xl px-4 py-3 flex items-center justify-between gap-3 shrink-0 relative overflow-hidden ${
+              leader ? 'border-primary/60' : 'border-outline'
+            }`}
             data-testid="live-price-leader"
           >
             {leader ? (
@@ -648,24 +637,24 @@ export function ArenaLivePrice({
                 <div className="flex items-center gap-3 min-w-0">
                   <TeamLogoBadge team={leader} size="md" />
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 font-[Chakra_Petch] text-[11px] font-bold uppercase tracking-[0.16em] text-[#4edea3]">
+                    <div className="flex items-center gap-1.5 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-on-surface-muted">
                       <Trophy className="w-3.5 h-3.5 shrink-0" />
                       <span className="truncate">HIGHEST BIDDER HOLDING THE FLOOR</span>
                     </div>
-                    <div className="font-[Antonio] font-bold text-xl sm:text-2xl text-white uppercase tracking-wide truncate leading-tight">
+                    <div className="font-display font-bold text-xl sm:text-2xl text-on-surface uppercase tracking-wide truncate leading-tight">
                       {leader.name}
                     </div>
-                    <div className="font-[JetBrains_Mono] text-[11px] text-[#b4cbe9] truncate">
+                    <div className="font-mono text-[11px] text-on-surface-muted truncate">
                       {leader.slotLabel} · Paddle {leader.paddle} · Code {leader.short}
                       {leader.titleSubFranchise ? ` · ${leader.titleSubFranchise}` : ''}
                     </div>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="font-[JetBrains_Mono] text-[10px] text-[#9ec5ff] uppercase whitespace-nowrap">
+                  <div className="font-mono text-[10px] text-on-surface-muted uppercase whitespace-nowrap">
                     WINNING AT HAMMER
                   </div>
-                  <div className="font-[Antonio] font-bold text-2xl sm:text-3xl text-[#fdb813] tabular-nums whitespace-nowrap">
+                  <div className="font-mono font-bold text-2xl sm:text-3xl text-primary tabular-nums whitespace-nowrap">
                     ₹ {formatLakhs(lot.price)}
                   </div>
                 </div>
@@ -673,19 +662,19 @@ export function ArenaLivePrice({
             ) : (
               <div className="w-full flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-lg bg-[#16213f] border border-[#324372] flex items-center justify-center shrink-0">
-                    <Gavel className="w-5 h-5 text-[#fdb813]" />
+                  <div className="w-10 h-10 rounded-lg bg-surface border border-outline flex items-center justify-center shrink-0">
+                    <Gavel className="w-5 h-5 text-on-surface-muted" />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-[Chakra_Petch] text-[11px] font-bold uppercase tracking-[0.16em] text-[#9ec5ff]">
+                    <div className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-on-surface-muted">
                       OPENING FLOOR
                     </div>
-                    <div className="font-[Antonio] font-bold text-lg sm:text-xl text-white uppercase tracking-wide truncate">
+                    <div className="font-display font-bold text-lg sm:text-xl text-on-surface uppercase tracking-wide truncate">
                       NO BIDS PLACED YET — READY FOR FIRST PADDLE
                     </div>
                   </div>
                 </div>
-                <div className="font-[JetBrains_Mono] text-xs sm:text-sm font-bold text-[#fdb813] shrink-0 tabular-nums whitespace-nowrap">
+                <div className="font-mono text-xs sm:text-sm font-bold text-on-surface-muted shrink-0 tabular-nums whitespace-nowrap">
                   OPEN AT ₹{formatLakhs(lot.p.base)}
                 </div>
               </div>
@@ -694,15 +683,15 @@ export function ArenaLivePrice({
         </section>
 
         {/* RIGHT COLUMN (3 cols): REMAINING AMOUNT FOR EACH TEAM (ALWAYS VISIBLE) */}
-        <aside className="order-2 lg:order-3 col-span-12 lg:col-span-3 bg-[#0f162b] border border-[#2a385e] rounded-2xl p-3 flex flex-col gap-2 min-h-0">
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#253256] shrink-0">
+        <aside className="order-2 lg:order-3 col-span-12 lg:col-span-3 bg-surface border border-outline rounded-2xl p-3 flex flex-col gap-2 min-h-0">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-outline shrink-0">
             <div className="flex items-center gap-1.5 min-w-0">
-              <Wallet className="w-4 h-4 text-[#fdb813] shrink-0" />
-              <h2 className="font-[Chakra_Petch] text-xs font-extrabold uppercase tracking-wider text-white truncate">
+              <Wallet className="w-4 h-4 text-on-surface-muted shrink-0" />
+              <h2 className="font-display text-xs font-extrabold uppercase tracking-wider text-on-surface truncate">
                 TEAM REMAINING PURSE
               </h2>
             </div>
-            <span className="font-[JetBrains_Mono] text-[11px] font-bold text-[#4edea3] tabular-nums whitespace-nowrap shrink-0">
+            <span className="font-mono text-[11px] font-bold text-on-surface-muted tabular-nums whitespace-nowrap shrink-0">
               {formatCurrency(vm.totals.remaining)} Left
             </span>
           </div>
@@ -725,18 +714,18 @@ export function ArenaLivePrice({
 
   return (
     <main
-      className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden bg-[#090d1b] px-4 py-3 lg:px-6 lg:py-4 grid grid-cols-12 gap-4 items-stretch"
+      className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden bg-background px-4 py-3 lg:px-6 lg:py-4 grid grid-cols-12 gap-4 items-stretch"
       data-testid="arena-live-price"
     >
       {/* LEFT HERO COLUMN (8 cols): Last Hammer / Standby Live Price Board */}
       <section className="col-span-12 lg:col-span-8 flex flex-col justify-center min-h-0">
-        <div className="w-full h-full bg-[#0f162b] border border-[#2a385e] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
-          <div className="flex items-center justify-between gap-4 border-b border-[#253256] pb-4 flex-wrap">
+        <div className="w-full h-full bg-surface border border-outline rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="flex items-center justify-between gap-4 border-b border-outline pb-4 flex-wrap">
             <div>
-              <div className="font-[Chakra_Petch] text-xs font-bold uppercase tracking-[0.2em] text-[#4edea3]">
+              <div className="font-display text-xs font-bold uppercase tracking-[0.2em] text-on-surface-muted">
                 LIVE PRICE BROADCAST
               </div>
-              <h1 className="font-[Antonio] font-bold text-3xl sm:text-4xl text-white uppercase tracking-wide mt-1">
+              <h1 className="font-display font-bold text-3xl sm:text-4xl text-on-surface uppercase tracking-wide mt-1">
                 {lastOutcome
                   ? lastOutcome.t === 'SOLD'
                     ? 'LAST HAMMER CONFIRMED'
@@ -745,12 +734,12 @@ export function ArenaLivePrice({
               </h1>
             </div>
 
-            <div className="font-[JetBrains_Mono] text-xs text-[#9ec5ff] text-right tabular-nums">
+            <div className="font-mono text-xs text-on-surface-muted text-right tabular-nums">
               <div>
                 {vm.counts.sold}/{vm.counts.playersTotal} PLAYERS SOLD · {vm.counts.titlesSold}/
                 {vm.counts.titlesTotal} TITLES
               </div>
-              <div className="text-[#fdb813] font-bold mt-0.5">
+              <div className="text-on-surface-muted font-bold mt-0.5">
                 READY FOR LIVE BIDS
               </div>
             </div>
@@ -759,7 +748,7 @@ export function ArenaLivePrice({
           {lastOutcome ? (
             <div className="grid grid-cols-12 gap-5 items-center my-auto">
               <div className="col-span-12 md:col-span-7 flex items-center gap-4 min-w-0">
-                <div className="w-20 h-20 rounded-xl border-2 border-[#fdb813]/70 overflow-hidden shrink-0 bg-[#141e38]">
+                <div className="w-20 h-20 rounded-xl border-2 border-outline/70 overflow-hidden shrink-0 bg-surface">
                   <PlayerPortrait
                     player={lastOutcome.p}
                     teamShort={lastTeam?.short}
@@ -768,11 +757,11 @@ export function ArenaLivePrice({
                   />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-[JetBrains_Mono] text-xs text-[#9ec5ff]">
+                  <div className="font-mono text-xs text-on-surface-muted">
                     {lastOutcome.p.id} · {lastOutcome.p.deckName}
                   </div>
                   <div
-                    className="font-[Antonio] italic font-bold text-3xl sm:text-4xl text-white uppercase truncate mt-0.5"
+                    className="font-display italic font-bold text-3xl sm:text-4xl text-on-surface uppercase truncate mt-0.5"
                     data-testid="live-price-player-name"
                   >
                     {lastOutcome.p.name}
@@ -780,12 +769,12 @@ export function ArenaLivePrice({
                   {lastOutcome.t === 'SOLD' && lastTeam ? (
                     <div className="flex items-center gap-2 mt-2">
                       <TeamLogoBadge team={lastTeam} size="sm" />
-                      <span className="font-[Chakra_Petch] text-sm font-bold text-[#4edea3] uppercase">
+                      <span className="font-display text-sm font-bold text-on-surface-muted uppercase">
                         SOLD TO {lastTeam.name} ({lastTeam.short})
                       </span>
                     </div>
                   ) : (
-                    <div className="font-[Chakra_Petch] text-sm font-bold text-[#ffb4ab] uppercase mt-2">
+                    <div className="font-display text-sm font-bold text-on-surface-muted uppercase mt-2">
                       RETURNED TO UNSOLD POOL
                     </div>
                   )}
@@ -793,18 +782,18 @@ export function ArenaLivePrice({
               </div>
 
               <div className="col-span-12 md:col-span-5 text-left md:text-right">
-                <div className="font-[Chakra_Petch] text-xs font-bold uppercase tracking-[0.18em] text-[#9ec5ff]">
+                <div className="font-display text-xs font-bold uppercase tracking-[0.18em] text-on-surface-muted">
                   {lastOutcome.t === 'SOLD' ? 'FINAL HAMMER PRICE' : 'RESERVE BASE PRICE'}
                 </div>
                 <div
-                  className={`font-[Antonio] italic font-bold text-5xl sm:text-6xl tabular-nums leading-none mt-1 whitespace-nowrap ${
-                    lastOutcome.t === 'SOLD' ? 'text-[#fdb813]' : 'text-[#ffb4ab]'
+                  className={`font-display italic font-bold text-5xl sm:text-6xl tabular-nums leading-none mt-1 whitespace-nowrap ${
+                    lastOutcome.t === 'SOLD' ? 'text-primary' : 'text-on-surface'
                   }`}
                   data-testid="live-price-amount"
                 >
                   ₹ {formatLakhs(lastPrice)}
                 </div>
-                <div className="font-[JetBrains_Mono] text-xs text-[#b4cbe9] mt-2 tabular-nums">
+                <div className="font-mono text-xs text-on-surface-muted mt-2 tabular-nums">
                   Base {formatCurrency(lastOutcome.p.base)} ·{' '}
                   {lastOutcome.t === 'SOLD'
                     ? `${(lastPrice / Math.max(1, lastOutcome.p.base)).toFixed(2)}x Base`
@@ -814,14 +803,14 @@ export function ArenaLivePrice({
             </div>
           ) : (
             <div className="py-6 my-auto flex flex-col items-center text-center gap-2">
-              <Flame className="w-10 h-10 text-[#fdb813]" />
+              <Flame className="w-10 h-10 text-on-surface-muted" />
               <div
-                className="font-[Antonio] font-bold text-5xl sm:text-6xl text-[#fdb813] tabular-nums whitespace-nowrap"
+                className="font-display font-bold text-5xl sm:text-6xl text-on-surface-muted tabular-nums whitespace-nowrap"
                 data-testid="live-price-amount"
               >
                 {nextPreview ? `₹ ${formatLakhs(nextPreview.base)}` : '₹ —'}
               </div>
-              <div className="font-[JetBrains_Mono] text-xs sm:text-sm text-[#b4cbe9]">
+              <div className="font-mono text-xs sm:text-sm text-on-surface-muted">
                 {nextPreview
                   ? `Next up: ${nextPreview.name} (${nextPreview.id}) · Live price climbs automatically as bids are placed`
                   : 'Waiting for Main Operator to send a player or franchise title to the floor'}
@@ -830,12 +819,12 @@ export function ArenaLivePrice({
           )}
 
           {upcomingStrip.length > 0 && (
-            <div className="border-t border-[#253256] pt-4 flex items-center justify-between gap-3 flex-wrap font-[JetBrains_Mono] text-xs">
-              <span className="text-[#9ec5ff] font-bold uppercase">ON DECK NEXT:</span>
+            <div className="border-t border-outline pt-4 flex items-center justify-between gap-3 flex-wrap font-mono text-xs">
+              <span className="text-on-surface-muted font-bold uppercase">ON DECK NEXT:</span>
               <div className="flex items-center gap-3 flex-wrap">
                 {upcomingStrip.slice(0, 3).map((q, idx) => (
-                  <span key={q.id} className="text-[#e6defe]">
-                    <strong className="text-[#fdb813]">#{idx + 1}</strong> {q.name} (
+                  <span key={q.id} className="text-on-surface">
+                    <strong className="text-on-surface-muted">#{idx + 1}</strong> {q.name} (
                     {formatCurrency(q.base)})
                   </span>
                 ))}
@@ -846,15 +835,15 @@ export function ArenaLivePrice({
       </section>
 
       {/* RIGHT COLUMN (4 cols): REMAINING AMOUNT FOR EACH TEAM */}
-      <aside className="col-span-12 lg:col-span-4 bg-[#0f162b] border border-[#2a385e] rounded-2xl p-3.5 flex flex-col gap-2 min-h-0">
-        <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#253256] shrink-0">
+      <aside className="col-span-12 lg:col-span-4 bg-surface border border-outline rounded-2xl p-3.5 flex flex-col gap-2 min-h-0">
+        <div className="flex items-center justify-between gap-2 pb-2 border-b border-outline shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <Wallet className="w-4 h-4 text-[#fdb813] shrink-0" />
-            <h2 className="font-[Chakra_Petch] text-sm font-extrabold uppercase tracking-wider text-white truncate">
+            <Wallet className="w-4 h-4 text-on-surface-muted shrink-0" />
+            <h2 className="font-display text-sm font-extrabold uppercase tracking-wider text-on-surface truncate">
               TEAM REMAINING PURSE
             </h2>
           </div>
-          <span className="font-[JetBrains_Mono] text-[11px] font-bold text-[#4edea3] tabular-nums whitespace-nowrap shrink-0">
+          <span className="font-mono text-[11px] font-bold text-on-surface-muted tabular-nums whitespace-nowrap shrink-0">
             {formatCurrency(vm.totals.remaining)} Left
           </span>
         </div>

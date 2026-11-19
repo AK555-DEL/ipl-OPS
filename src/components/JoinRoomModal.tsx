@@ -40,7 +40,7 @@ export function JoinRoomModal({ open, onClose, onJoined, onToast }: JoinRoomModa
 
   return (
     <div
-      className="fixed inset-0 bg-[#0e0b21]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-surface/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="join-room-title"
@@ -48,18 +48,18 @@ export function JoinRoomModal({ open, onClose, onJoined, onToast }: JoinRoomModa
     >
       <form
         onSubmit={handleSubmit}
-        className="bg-[#1c192f] border-2 border-[#4edea3]/70 rounded-xl max-w-md w-full p-5 shadow-2xl space-y-4"
+        className="bg-surface border-2 border-outline/70 rounded-xl max-w-md w-full p-5  space-y-4"
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded bg-[#00a572]/20 border border-[#4edea3]/50 flex items-center justify-center">
-              <KeyRound className="w-4 h-4 text-[#4edea3]" />
+            <div className="w-8 h-8 rounded bg-surface-raised/20 border border-outline/50 flex items-center justify-center">
+              <KeyRound className="w-4 h-4 text-on-surface-muted" />
             </div>
             <div>
-              <h2 id="join-room-title" className="font-[Space_Grotesk] text-lg font-bold text-[#e6defe]">
+              <h2 id="join-room-title" className="font-display text-lg font-bold text-on-surface">
                 Join Auction Room
               </h2>
-              <p className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+              <p className="font-mono text-[10px] text-on-surface-muted">
                 Participant Bidders · Token-Verified Access
               </p>
             </div>
@@ -68,23 +68,23 @@ export function JoinRoomModal({ open, onClose, onJoined, onToast }: JoinRoomModa
             type="button"
             onClick={onClose}
             aria-label="Close join room dialog"
-            className="p-1 rounded text-[#9d8f79] hover:text-[#e6defe]"
+            className="p-1 rounded text-on-surface-muted hover:text-on-surface"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <p className="font-[Inter] text-xs text-[#d5c4ac] leading-relaxed">
+        <p className="font-sans text-xs text-on-surface leading-relaxed">
           Enter the unique room token assigned to your team by the host (e.g.{' '}
-          <code className="text-[#fdb813] font-[JetBrains_Mono]">T01-XXXX</code> for Team 1,{' '}
-          <code className="text-[#fdb813] font-[JetBrains_Mono]">T02-XXXX</code> for Team 2).
+          <code className="text-on-surface-muted font-mono">T01-XXXX</code> for Team 1,{' '}
+          <code className="text-on-surface-muted font-mono">T02-XXXX</code> for Team 2).
           No separate login account is needed for bidders.
         </p>
 
         {errorMsg && (
           <div
             role="alert"
-            className="bg-[#93000a]/35 border border-[#ffb4ab]/60 rounded px-3 py-2 flex items-start gap-2 font-[JetBrains_Mono] text-[11px] text-[#ffb4ab]"
+            className="bg-error/10 border border-error/40 rounded px-3 py-2 flex items-start gap-2 font-mono text-[11px] text-error"
           >
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
@@ -94,7 +94,7 @@ export function JoinRoomModal({ open, onClose, onJoined, onToast }: JoinRoomModa
         <div>
           <label
             htmlFor="room-token-input"
-            className="block font-[JetBrains_Mono] text-[10px] text-[#ffdb9f] uppercase font-bold mb-1"
+            className="block font-mono text-[10px] text-on-surface-muted uppercase font-bold mb-1"
           >
             Team Room Token
           </label>
@@ -106,12 +106,12 @@ export function JoinRoomModal({ open, onClose, onJoined, onToast }: JoinRoomModa
             placeholder="e.g. T02-A7K9"
             autoFocus
             data-testid="room-token-input"
-            className="w-full bg-[#141026] border border-[#504533] rounded-lg px-3 py-2.5 text-sm text-[#fdb813] font-[JetBrains_Mono] font-bold tracking-wider uppercase focus:outline-none focus:border-[#4edea3]"
+            className="w-full bg-surface border border-outline rounded-lg px-3 py-2.5 text-sm text-on-surface-muted font-mono font-bold tracking-wider uppercase focus:outline-none focus:border-outline"
           />
         </div>
 
-        <div className="bg-[#141026] border border-[#504533] rounded p-2.5 flex items-center gap-2 font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
-          <ShieldCheck className="w-4 h-4 text-[#4edea3] shrink-0" />
+        <div className="bg-surface border border-outline rounded p-2.5 flex items-center gap-2 font-mono text-[10px] text-on-surface-muted">
+          <ShieldCheck className="w-4 h-4 text-on-surface-muted shrink-0" />
           <span>Squad Rule: Min 4 Bowlers &amp; 1 Wicketkeeper · 18–25 Players · Max 8 Overseas</span>
         </div>
 
@@ -119,7 +119,7 @@ export function JoinRoomModal({ open, onClose, onJoined, onToast }: JoinRoomModa
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-2 rounded border border-[#504533] text-[#d5c4ac] font-[JetBrains_Mono] text-xs"
+            className="px-3 py-2 rounded border border-outline text-on-surface font-mono text-xs"
           >
             Cancel
           </button>
@@ -127,7 +127,7 @@ export function JoinRoomModal({ open, onClose, onJoined, onToast }: JoinRoomModa
             type="submit"
             disabled={submitting}
             data-testid="submit-room-token-btn"
-            className="px-4 py-2 rounded bg-[#00a572] hover:bg-[#00a572]/90 text-[#002113] border border-[#4edea3] font-[JetBrains_Mono] text-xs font-extrabold flex items-center gap-1.5 disabled:opacity-50"
+            className="px-4 py-2 rounded bg-surface-raised hover:bg-surface-raised/90 text-on-surface-muted border border-outline font-mono text-xs font-extrabold flex items-center gap-1.5 disabled:opacity-50"
           >
             <span>{submitting ? 'Verifying...' : 'Join the Bid'}</span>
             <ArrowRight className="w-3.5 h-3.5" />

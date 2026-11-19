@@ -197,31 +197,31 @@ export function BidsOperatorConsole({
   };
 
   const headerBar = (
-    <header className="h-12 bg-[#0e0b21] border-b border-[#504533] px-3.5 flex items-center justify-between gap-2 shrink-0">
+    <header className="h-12 bg-surface border-b border-outline px-3.5 flex items-center justify-between gap-2 shrink-0">
       <div className="flex items-center gap-2 min-w-0">
         <button
           type="button"
           onClick={onNavigateLanding}
           aria-label="Back to Landing Hub"
-          className="p-1.5 rounded border border-[#504533] bg-[#201d33] hover:border-[#4edea3] text-[#4edea3] transition-colors shrink-0"
+          className="p-1.5 rounded border border-outline bg-surface hover:border-outline text-on-surface-muted transition-colors shrink-0"
         >
           <Home className="w-3.5 h-3.5" />
         </button>
-        <span className="font-[Space_Grotesk] text-sm font-extrabold uppercase tracking-wider text-[#fdb813] whitespace-nowrap">
+        <span className="font-display text-sm font-extrabold uppercase tracking-wider text-on-surface-muted whitespace-nowrap">
           BIDS OPERATOR DESK
         </span>
-        <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#201d33] border border-[#fdb813]/40 font-[JetBrains_Mono] text-[10px] font-bold text-[#ffdb9f] whitespace-nowrap">
+        <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface border border-outline/40 font-mono text-[10px] font-bold text-on-surface-muted whitespace-nowrap">
           {isHostAuthenticated ? 'MAIN OPERATOR' : 'SUB-OP: BIDS + ARENA 1'}
         </span>
         <div
-          className={`hidden md:flex items-center gap-1 px-2 py-0.5 rounded border font-[JetBrains_Mono] text-[10px] whitespace-nowrap ${
+          className={`hidden md:flex items-center gap-1 px-2 py-0.5 rounded border font-mono text-[10px] whitespace-nowrap ${
             connected
-              ? 'bg-[#00a572]/20 border-[#4edea3] text-[#4edea3]'
-              : 'bg-[#93000a]/30 border-[#ffb4ab] text-[#ffb4ab]'
+              ? 'bg-surface-raised/20 border-outline text-on-surface-muted'
+              : 'bg-surface-raised/30 border-outline text-on-surface-muted'
           }`}
         >
           <Wifi className="w-3 h-3" />
-          <span>{connected ? 'LIVE' : 'POLL'}</span>
+          <span className={connected ? 'text-live' : 'text-on-surface-muted'}>{connected ? 'LIVE' : 'POLL'}</span>
         </div>
       </div>
 
@@ -235,7 +235,7 @@ export function BidsOperatorConsole({
             onNavigateArena();
           }}
           data-testid="bids-op-to-arena"
-          className="px-2.5 py-1 rounded border border-[#4edea3]/60 bg-[#00a572]/15 hover:bg-[#00a572]/25 text-[#4edea3] font-[JetBrains_Mono] text-[10px] font-bold flex items-center gap-1 whitespace-nowrap"
+          className="px-2.5 py-1 rounded border border-outline/60 bg-surface-raised/15 hover:bg-surface-raised/25 text-on-surface-muted font-mono text-[10px] font-bold flex items-center gap-1 whitespace-nowrap"
         >
           <Tv className="w-3.5 h-3.5" />
           <span>Arena 1</span>
@@ -244,7 +244,7 @@ export function BidsOperatorConsole({
         <button
           type="button"
           onClick={onOpenShare}
-          className="px-2 py-1 rounded border border-[#504533] bg-[#201d33] hover:border-[#4edea3] text-[#4edea3] font-[JetBrains_Mono] text-[10px] flex items-center gap-1 whitespace-nowrap"
+          className="px-2 py-1 rounded border border-outline bg-surface hover:border-outline text-on-surface-muted font-mono text-[10px] flex items-center gap-1 whitespace-nowrap"
         >
           <Share2 className="w-3.5 h-3.5" />
           <span className="hidden xl:inline">Share</span>
@@ -257,9 +257,9 @@ export function BidsOperatorConsole({
               e.preventDefault();
               onNavigateOperator();
             }}
-            className="px-2 py-1 rounded border border-[#fdb813]/50 bg-[#201d33] hover:border-[#fdb813] text-[#ffdb9f] font-[JetBrains_Mono] text-[10px] flex items-center gap-1 whitespace-nowrap"
+            className="px-2 py-1 rounded border border-outline/50 bg-surface hover:border-outline text-on-surface-muted font-mono text-[10px] flex items-center gap-1 whitespace-nowrap"
           >
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#fdb813]" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-on-surface-muted" />
             <span>Main Op</span>
           </a>
         ) : (
@@ -271,7 +271,7 @@ export function BidsOperatorConsole({
                 onToast('Exited Sub-Operator session');
               }}
               data-testid="bids-op-exit-pin"
-              className="px-2 py-1 rounded border border-[#ffb4ab]/50 bg-[#93000a]/25 hover:bg-[#93000a]/45 text-[#ffb4ab] font-[JetBrains_Mono] text-[10px] font-bold flex items-center gap-1 whitespace-nowrap"
+              className="px-2 py-1 rounded border border-outline/50 bg-surface-raised/25 hover:bg-surface-raised/45 text-on-surface-muted font-mono text-[10px] font-bold flex items-center gap-1 whitespace-nowrap"
             >
               <LogOut className="w-3 h-3" />
               <span>Exit PIN</span>
@@ -286,42 +286,42 @@ export function BidsOperatorConsole({
   if (!canPlaceBids) {
     return (
       <div
-        className="w-screen h-screen overflow-hidden flex flex-col bg-[#141026] text-[#e6defe]"
+        className="w-screen h-screen overflow-hidden flex flex-col bg-surface text-on-surface"
         data-testid="bids-op-pin-gate"
       >
         {headerBar}
         <main className="flex-1 flex items-center justify-center p-4">
           <form
             onSubmit={handlePinUnlock}
-            className="w-full max-w-md bg-[#0e0b21] border-2 border-[#fdb813]/70 rounded-xl p-5 shadow-2xl space-y-3.5"
+            className="w-full max-w-md bg-surface border-2 border-outline/70 rounded-xl p-5  space-y-3.5"
           >
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-lg bg-[#fdb813]/15 border border-[#fdb813]/50 flex items-center justify-center shrink-0">
-                <Lock className="w-5 h-5 text-[#fdb813]" />
+              <div className="w-10 h-10 rounded-lg bg-primary/15 border border-outline/50 flex items-center justify-center shrink-0">
+                <Lock className="w-5 h-5 text-on-surface-muted" />
               </div>
               <div>
-                <h1 className="font-[Space_Grotesk] text-lg font-extrabold text-[#e6defe] leading-tight">
+                <h1 className="font-display text-lg font-extrabold text-on-surface leading-tight">
                   Bids Operator Sub-Access
                 </h1>
-                <p className="font-[JetBrains_Mono] text-[10px] text-[#fdb813]">
+                <p className="font-mono text-[10px] text-on-surface-muted">
                   BIDS + ARENA 1 ONLY · SEPARATE LAPTOP CONSOLE
                 </p>
               </div>
             </div>
 
-            <p className="font-[Inter] text-xs text-[#d5c4ac] leading-relaxed">
-              Enter the <strong className="text-[#fdb813]">Bids Operator PIN</strong> issued by the
-              Main Operator to place incoming team bids and update <strong className="text-[#4edea3]">Arena 1</strong> in
+            <p className="font-sans text-xs text-on-surface leading-relaxed">
+              Enter the <strong className="text-on-surface-muted">Bids Operator PIN</strong> issued by the
+              Main Operator to place incoming team bids and update <strong className="text-on-surface-muted">Arena 1</strong> in
               real time. Main Operator controls (releasing lots, Up Next queue, Mix &amp; Match) remain locked.
             </p>
 
             {subOpRole === 'display' && (
-              <div className="bg-[#201d33] border border-[#4edea3]/50 rounded-lg p-2.5 flex items-center justify-between gap-2 font-[JetBrains_Mono] text-[11px] text-[#4edea3]">
+              <div className="bg-surface border border-outline/50 rounded-lg p-2.5 flex items-center justify-between gap-2 font-mono text-[11px] text-on-surface-muted">
                 <span>Current session is Display-Only (Arena 1).</span>
                 <button
                   type="button"
                   onClick={onNavigateArena}
-                  className="px-2 py-0.5 rounded bg-[#00a572] text-[#002113] font-bold shrink-0"
+                  className="px-2 py-0.5 rounded bg-surface-raised text-on-surface-muted font-bold shrink-0"
                 >
                   Open Arena 1
                 </button>
@@ -331,7 +331,7 @@ export function BidsOperatorConsole({
             {pinError && (
               <div
                 role="alert"
-                className="bg-[#93000a]/35 border border-[#ffb4ab]/60 rounded-lg p-2.5 flex items-start gap-2 font-[JetBrains_Mono] text-[11px] text-[#ffb4ab]"
+                className="bg-error/10 border border-error/40 rounded-md p-2.5 flex items-start gap-2 font-mono text-[11px] text-error"
               >
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{pinError}</span>
@@ -341,7 +341,7 @@ export function BidsOperatorConsole({
             <div>
               <label
                 htmlFor="bids-op-pin-input"
-                className="block font-[JetBrains_Mono] text-[10px] text-[#9d8f79] uppercase mb-1"
+                className="block font-mono text-[10px] text-on-surface-muted uppercase mb-1"
               >
                 Bids Operator PIN
               </label>
@@ -353,7 +353,7 @@ export function BidsOperatorConsole({
                 placeholder="Enter Bids Op PIN"
                 autoFocus
                 data-testid="bids-op-pin-input"
-                className="w-full bg-[#141026] border-2 border-[#504533] focus:border-[#fdb813] rounded-lg px-3 py-2 text-base font-[JetBrains_Mono] font-bold tracking-widest text-[#e6defe] focus:outline-none uppercase"
+                className="w-full bg-surface border-2 border-outline focus:border-outline rounded-lg px-3 py-2 text-base font-mono font-bold tracking-widest text-on-surface focus:outline-none uppercase"
               />
             </div>
 
@@ -361,7 +361,7 @@ export function BidsOperatorConsole({
               <button
                 type="button"
                 onClick={onNavigateLanding}
-                className="px-3.5 py-2 rounded-lg border border-[#504533] text-[#d5c4ac] font-[JetBrains_Mono] text-xs"
+                className="px-3.5 py-2 rounded-lg border border-outline text-on-surface font-mono text-xs"
               >
                 Back to Hub
               </button>
@@ -369,7 +369,7 @@ export function BidsOperatorConsole({
                 type="submit"
                 disabled={unlocking}
                 data-testid="bids-op-pin-submit"
-                className="px-4 py-2 rounded-lg bg-[#fdb813] hover:bg-[#ffbb1e] text-[#271900] font-[JetBrains_Mono] text-xs font-extrabold disabled:opacity-50"
+                className="px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-mono text-xs font-extrabold disabled:opacity-50"
               >
                 {unlocking ? 'Verifying...' : 'Unlock Bids Operator'}
               </button>
@@ -382,7 +382,7 @@ export function BidsOperatorConsole({
 
   return (
     <div
-      className="w-screen h-screen overflow-hidden flex flex-col bg-[#141026] text-[#e6defe] select-none"
+      className="w-screen h-screen overflow-hidden flex flex-col bg-surface text-on-surface select-none"
       data-testid="bids-op-console"
     >
       {headerBar}
@@ -391,17 +391,17 @@ export function BidsOperatorConsole({
         {/* LEFT COLUMN (3 cols): Up Next (Main Op Staged) + Overseas 80x80 + IPL Slab Rules */}
         <section className="col-span-12 lg:col-span-3 flex flex-col gap-2.5 min-h-0 overflow-hidden">
           {/* Read-only Up Next Queue */}
-          <div className="bg-[#0e0b21] border border-[#504533] rounded-lg p-2.5 flex flex-col gap-2 shrink-0">
-            <div className="flex items-center justify-between border-b border-[#2b273e] pb-1.5">
-              <span className="font-[Space_Grotesk] text-xs font-bold text-[#ffdb9f] uppercase">
+          <div className="bg-surface border border-outline rounded-lg p-2.5 flex flex-col gap-2 shrink-0">
+            <div className="flex items-center justify-between border-b border-outline pb-1.5">
+              <span className="font-display text-xs font-bold text-on-surface-muted uppercase">
                 Coming Up Next (Main Op)
               </span>
-              <span className="font-[JetBrains_Mono] text-[9px] text-[#9d8f79] bg-[#201d33] px-1.5 py-0.5 rounded border border-[#504533]">
+              <span className="font-mono text-[9px] text-on-surface-muted bg-surface px-1.5 py-0.5 rounded border border-outline">
                 READ-ONLY
               </span>
             </div>
             {upcomingStrip.length === 0 ? (
-              <div className="py-2.5 text-center font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+              <div className="py-2.5 text-center font-mono text-[10px] text-on-surface-muted">
                 Waiting for Main Operator to queue next lots...
               </div>
             ) : (
@@ -409,18 +409,18 @@ export function BidsOperatorConsole({
                 {upcomingStrip.slice(0, 3).map((q, idx) => (
                   <div
                     key={q.id}
-                    className="bg-[#1c192f] border border-[#504533] rounded px-2.5 py-1.5 flex items-center justify-between gap-2"
+                    className="bg-surface border border-outline rounded px-2.5 py-1.5 flex items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <div className="font-[Space_Grotesk] text-xs font-bold text-[#e6defe] truncate">
-                        <span className="text-[#fdb813] mr-1">#{idx + 1}</span>
+                      <div className="font-display text-xs font-bold text-on-surface truncate">
+                        <span className="text-on-surface-muted mr-1">#{idx + 1}</span>
                         {q.name}
                       </div>
-                      <div className="font-[JetBrains_Mono] text-[10px] text-[#4edea3] truncate">
+                      <div className="font-mono text-[10px] text-on-surface-muted truncate">
                         {formatPlayerCardMeta(q)} · {q.os ? `OS (${q.cc})` : q.cc}
                       </div>
                     </div>
-                    <span className="font-[JetBrains_Mono] text-[10px] text-[#ffdb9f] font-bold shrink-0">
+                    <span className="font-mono text-[10px] text-on-surface-muted font-bold shrink-0">
                       {formatCurrency(q.base)}
                     </span>
                   </div>
@@ -431,18 +431,18 @@ export function BidsOperatorConsole({
 
           {/* Overseas Player 80x80 Section & 88-slot Overseas Quota */}
           <div
-            className="bg-[#0e0b21] border border-[#4edea3]/50 rounded-lg p-2.5 flex flex-col gap-2 shrink-0"
+            className="bg-surface border border-outline/50 rounded-lg p-2.5 flex flex-col gap-2 shrink-0"
             data-testid="overseas-player-80x80"
           >
-            <div className="flex items-center justify-between gap-2 border-b border-[#2b273e] pb-1.5">
+            <div className="flex items-center justify-between gap-2 border-b border-outline pb-1.5">
               <div className="flex items-center gap-1.5">
-                <Globe2 className="w-3.5 h-3.5 text-[#4edea3]" />
-                <span className="font-[Space_Grotesk] text-xs font-bold text-[#4edea3] uppercase">
+                <Globe2 className="w-3.5 h-3.5 text-on-surface-muted" />
+                <span className="font-display text-xs font-bold text-on-surface-muted uppercase">
                   Overseas Player (80×80)
                 </span>
               </div>
               <span
-                className="font-[JetBrains_Mono] text-[10px] font-extrabold text-[#fdb813]"
+                className="font-mono text-[10px] font-extrabold text-on-surface-muted"
                 data-testid="bids-overseas-counter"
               >
                 {remainingOverseasSlots} / {totalOverseasCapacity}
@@ -451,7 +451,7 @@ export function BidsOperatorConsole({
 
             {spotlightOverseasPlayer ? (
               <div className="flex items-center gap-2.5">
-                <div className="w-20 h-20 rounded border-2 border-[#4edea3]/60 overflow-hidden shrink-0 bg-[#1c192f]">
+                <div className="w-20 h-20 rounded border-2 border-outline/60 overflow-hidden shrink-0 bg-surface">
                   <PlayerPortrait
                     player={spotlightOverseasPlayer}
                     size="md"
@@ -459,23 +459,23 @@ export function BidsOperatorConsole({
                   />
                 </div>
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="inline-block px-1.5 py-0.5 rounded bg-[#00a572]/20 border border-[#4edea3]/40 font-[JetBrains_Mono] text-[9px] font-bold text-[#4edea3]">
+                  <div className="inline-block px-1.5 py-0.5 rounded bg-surface-raised/20 border border-outline/40 font-mono text-[9px] font-bold text-on-surface-muted">
                     {lot?.p.id === spotlightOverseasPlayer.id ? 'ON FLOOR NOW' : 'OVERSEAS POOL'} ·{' '}
                     {spotlightOverseasPlayer.cc}
                   </div>
-                  <div className="font-[Space_Grotesk] text-sm font-bold text-[#e6defe] truncate">
+                  <div className="font-display text-sm font-bold text-on-surface truncate">
                     {spotlightOverseasPlayer.name}
                   </div>
-                  <div className="font-[JetBrains_Mono] text-[10px] text-[#4edea3] font-bold truncate">
+                  <div className="font-mono text-[10px] text-on-surface-muted font-bold truncate">
                     {formatPlayerCardMeta(spotlightOverseasPlayer)}
                   </div>
-                  <div className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+                  <div className="font-mono text-[10px] text-on-surface-muted">
                     Base {formatCurrency(spotlightOverseasPlayer.base)} · Max 8 OS/team
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="py-2 font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+              <div className="py-2 font-mono text-[10px] text-on-surface-muted">
                 All {totalOverseasCapacity} overseas slots accounted for.
               </div>
             )}
@@ -483,19 +483,19 @@ export function BidsOperatorConsole({
 
           {/* IPL Automatic Increment Slabs */}
           <div
-            className="bg-[#0e0b21] border border-[#fdb813]/45 rounded-lg p-2.5 flex flex-col gap-1.5 shrink-0"
+            className="bg-surface border border-outline/45 rounded-lg p-2.5 flex flex-col gap-1.5 shrink-0"
             data-testid="bids-op-slab-rules"
           >
-            <div className="flex items-center justify-between border-b border-[#2b273e] pb-1">
-              <span className="font-[Space_Grotesk] text-xs font-bold text-[#fdb813] uppercase flex items-center gap-1.5">
+            <div className="flex items-center justify-between border-b border-outline pb-1">
+              <span className="font-display text-xs font-bold text-on-surface-muted uppercase flex items-center gap-1.5">
                 <Zap className="w-3.5 h-3.5" />
                 <span>IPL Auto-Increment Slabs</span>
               </span>
-              <span className="font-[JetBrains_Mono] text-[9px] text-[#4edea3] font-bold">
+              <span className="font-mono text-[9px] text-on-surface-muted font-bold">
                 1-CLICK BID
               </span>
             </div>
-            <div className="space-y-1 font-[JetBrains_Mono] text-[10px]">
+            <div className="space-y-1 font-mono text-[10px]">
               {IPL_INCREMENT_SLABS.map((slab) => {
                 const isActive = Boolean(lot && lot.team !== null && activeIncrement === slab.inc);
                 return (
@@ -505,12 +505,12 @@ export function BidsOperatorConsole({
                     data-active={isActive ? 'true' : 'false'}
                     className={`px-2 py-1 rounded border flex items-center justify-between transition-colors ${
                       isActive
-                        ? 'bg-[#fdb813]/20 border-[#fdb813] text-[#ffdb9f] font-extrabold'
-                        : 'bg-[#1c192f] border-[#504533]/60 text-[#d5c4ac]'
+                        ? 'bg-primary/20 border-outline text-on-surface-muted font-extrabold'
+                        : 'bg-surface border-outline/60 text-on-surface'
                     }`}
                   >
                     <span>{slab.range}</span>
-                    <span className={isActive ? 'text-[#fdb813]' : 'text-[#4edea3] font-bold'}>
+                    <span className={isActive ? 'text-on-surface-muted' : 'text-on-surface-muted font-bold'}>
                       {slab.step}
                     </span>
                   </div>
@@ -520,10 +520,10 @@ export function BidsOperatorConsole({
           </div>
 
           {/* Role Lock Notice */}
-          <div className="mt-auto bg-[#1c192f] border border-[#504533] rounded-lg p-2.5 flex items-start gap-2 font-[JetBrains_Mono] text-[10px] text-[#d5c4ac]">
-            <ShieldAlert className="w-3.5 h-3.5 text-[#fdb813] shrink-0 mt-0.5" />
+          <div className="mt-auto bg-surface border border-outline rounded-lg p-2.5 flex items-start gap-2 font-mono text-[10px] text-on-surface">
+            <ShieldAlert className="w-3.5 h-3.5 text-on-surface-muted shrink-0 mt-0.5" />
             <span>
-              Click any team or press <strong className="text-[#fdb813]">1–9, 0, -</strong> to place an
+              Click any team or press <strong className="text-on-surface-muted">1–9, 0, -</strong> to place an
               instant automatic bid.
             </span>
           </div>
@@ -532,27 +532,27 @@ export function BidsOperatorConsole({
         {/* CENTER COLUMN (6 cols): Live Lot Banner + One-Click 11-Team Bidding Pad */}
         <section className="col-span-12 lg:col-span-6 flex flex-col gap-2.5 min-h-0 overflow-hidden">
           {/* Live Lot Banner */}
-          <div className="bg-[#0e0b21] border-2 border-[#fdb813]/50 rounded-lg p-3 shrink-0">
+          <div className="bg-surface border-2 border-outline/50 rounded-lg p-3 shrink-0">
             {lot ? (
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-20 h-20 rounded border border-[#fdb813]/60 overflow-hidden shrink-0 bg-[#1c192f]">
+                    <div className="w-20 h-20 rounded border border-outline/60 overflow-hidden shrink-0 bg-surface">
                       <PlayerPortrait player={lot.p} size="md" className="w-20 h-20" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="px-1.5 py-0.5 rounded bg-[#201d33] border border-[#504533] font-[JetBrains_Mono] text-[9px] text-[#ffdb9f] font-bold">
+                        <span className="px-1.5 py-0.5 rounded bg-surface border border-outline font-mono text-[9px] text-on-surface-muted font-bold">
                           {CATEGORY_LABEL[lot.category]}
                         </span>
-                        <span className="px-1.5 py-0.5 rounded bg-[#2b273e] border border-[#504533] font-[JetBrains_Mono] text-[9px] text-[#4edea3] font-bold">
+                        <span className="px-1.5 py-0.5 rounded bg-surface border border-outline font-mono text-[9px] text-on-surface-muted font-bold">
                           {lot.p.isTitle ? 'FRANCHISE' : lot.p.os ? `OVERSEAS (${lot.p.cc})` : `INDIAN (${lot.p.cc})`}
                         </span>
                       </div>
-                      <h1 className="font-[Space_Grotesk] text-xl font-extrabold text-[#e6defe] truncate mt-1">
+                      <h1 className="font-display text-xl font-extrabold text-on-surface truncate mt-1">
                         {lot.p.name}
                       </h1>
-                      <div className="font-[JetBrains_Mono] text-[11px] text-[#4edea3] font-bold">
+                      <div className="font-mono text-[11px] text-on-surface-muted font-bold">
                         {formatPlayerCardMeta(lot.p)} · Base {formatCurrency(lot.p.base)}
                       </div>
                     </div>
@@ -560,24 +560,24 @@ export function BidsOperatorConsole({
 
                   <div className="flex items-center gap-3 shrink-0">
                     <div className="text-right">
-                      <div className="font-[JetBrains_Mono] text-[9px] text-[#9d8f79] uppercase">
+                      <div className="font-mono text-[9px] text-on-surface-muted uppercase">
                         {leader ? `HELD BY ${leader.short}` : 'OPENING BASE'}
                       </div>
                       <div
-                        className="font-[JetBrains_Mono] text-3xl font-black text-[#fdb813] leading-none"
+                        className="font-mono text-3xl font-black text-on-surface-muted leading-none"
                         data-testid="bids-op-price"
                       >
                         ₹ {formatLakhs(lot.price)}
                       </div>
-                      <div className="font-[JetBrains_Mono] text-[10px] text-[#4edea3] mt-0.5">
+                      <div className="font-mono text-[10px] text-on-surface-muted mt-0.5">
                         {lot.bidCount} bids
                       </div>
                     </div>
                     <div
-                      className={`px-2.5 py-1.5 rounded border font-[JetBrains_Mono] text-sm font-black flex items-center gap-1.5 ${
+                      className={`px-2.5 py-1.5 rounded border font-mono text-sm font-black flex items-center gap-1.5 ${
                         remainingSec <= 15
-                          ? 'bg-[#93000a]/60 border-[#ffb4ab] text-[#ffb4ab] animate-pulse'
-                          : 'bg-[#201d33] border-[#4edea3]/50 text-[#4edea3]'
+                          ? 'bg-surface-raised/60 border-outline text-on-surface-muted animate-pulse'
+                          : 'bg-surface border-outline/50 text-on-surface-muted'
                       }`}
                     >
                       <Clock className="w-4 h-4" />
@@ -588,35 +588,35 @@ export function BidsOperatorConsole({
 
                 {/* Next Auto-Bid Callout */}
                 <div
-                  className="bg-[#1c192f] border border-[#fdb813]/40 rounded-md px-3 py-1.5 flex items-center justify-between gap-2 flex-wrap font-[JetBrains_Mono] text-[11px]"
+                  className="bg-surface border border-outline/40 rounded-md px-3 py-1.5 flex items-center justify-between gap-2 flex-wrap font-mono text-[11px]"
                   data-testid="bids-op-next-banner"
                 >
-                  <div className="flex items-center gap-2 text-[#ffdb9f]">
-                    <Gavel className="w-3.5 h-3.5 text-[#fdb813] shrink-0" />
+                  <div className="flex items-center gap-2 text-on-surface-muted">
+                    <Gavel className="w-3.5 h-3.5 text-on-surface-muted shrink-0" />
                     {lot.team === null ? (
                       <span>
-                        Click any team to <strong className="text-[#fdb813]">OPEN AT BASE</strong> (₹{' '}
+                        Click any team to <strong className="text-on-surface-muted">OPEN AT BASE</strong> (₹{' '}
                         {formatLakhs(lot.price)})
                       </span>
                     ) : (
                       <span>
                         Click any team to add{' '}
-                        <strong className="text-[#4edea3]">+₹{formatLakhs(activeIncrement)}</strong>{' '}
-                        → <strong className="text-[#fdb813]">₹ {formatLakhs(lot.next)}</strong>
+                        <strong className="text-on-surface-muted">+₹{formatLakhs(activeIncrement)}</strong>{' '}
+                        → <strong className="text-on-surface-muted">₹ {formatLakhs(lot.next)}</strong>
                       </span>
                     )}
                   </div>
-                  <span className="px-2 py-0.5 rounded bg-[#00a572]/20 border border-[#4edea3]/50 text-[#4edea3] text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded bg-surface-raised/20 border border-outline/50 text-on-surface-muted text-[10px] font-bold">
                     {lot.team === null ? 'FIRST BID: BASE' : `AUTO STEP +₹${formatLakhs(activeIncrement)}`}
                   </span>
                 </div>
               </div>
             ) : (
               <div className="py-5 text-center space-y-1">
-                <div className="font-[Space_Grotesk] text-base font-bold text-[#ffdb9f]">
+                <div className="font-display text-base font-bold text-on-surface-muted">
                   Floor Idle — Waiting for Main Operator to Release Next Lot
                 </div>
-                <div className="font-[JetBrains_Mono] text-[11px] text-[#9d8f79]">
+                <div className="font-mono text-[11px] text-on-surface-muted">
                   Arena 1 updates immediately as soon as the Main Operator sends a player or title to the floor.
                 </div>
               </div>
@@ -624,15 +624,15 @@ export function BidsOperatorConsole({
           </div>
 
           {/* ONE-CLICK 11-TEAM BIDDING PAD */}
-          <div className="flex-1 min-h-0 bg-[#0e0b21] border border-[#504533] rounded-lg p-3 flex flex-col gap-2.5 overflow-hidden">
+          <div className="flex-1 min-h-0 bg-surface border border-outline rounded-lg p-3 flex flex-col gap-2.5 overflow-hidden">
             <div className="flex items-center justify-between gap-2 shrink-0 flex-wrap">
               <div className="flex items-center gap-2">
-                <Gavel className="w-4 h-4 text-[#fdb813]" />
-                <h2 className="font-[Space_Grotesk] text-sm font-extrabold text-[#e6defe] uppercase tracking-wide">
+                <Gavel className="w-4 h-4 text-on-surface-muted" />
+                <h2 className="font-display text-sm font-extrabold text-on-surface uppercase tracking-wide">
                   Click Team That Bid (Auto-Increment)
                 </h2>
               </div>
-              <span className="font-[JetBrains_Mono] text-[10px] text-[#4edea3] font-bold">
+              <span className="font-mono text-[10px] text-on-surface-muted font-bold">
                 KEYS 1–9, 0, - · INSTANT BID
               </span>
             </div>
@@ -665,30 +665,30 @@ export function BidsOperatorConsole({
                     }
                     className={`rounded-lg border-2 p-2.5 text-left flex flex-col justify-between gap-2 transition-all active:scale-[0.98] min-h-[96px] ${
                       t.lead
-                        ? 'bg-[#00a572]/20 border-[#4edea3] text-[#e6defe] cursor-default'
+                        ? 'bg-primary/10 border-primary/60 text-primary cursor-default'
                         : t.block
-                          ? 'bg-[#1c192f]/40 border-[#93000a]/60 text-[#9d8f79] opacity-60 cursor-not-allowed'
+                          ? 'bg-surface/40 border-outline/60 text-on-surface-muted opacity-60 cursor-not-allowed'
                           : !lot
-                            ? 'bg-[#1c192f]/60 border-[#504533]/60 text-[#9d8f79] opacity-65 cursor-not-allowed'
-                            : 'bg-[#1c192f] hover:bg-[#2b273e] border-[#504533] hover:border-[#fdb813] text-[#e6defe]'
+                            ? 'bg-surface/60 border-outline/60 text-on-surface-muted opacity-65 cursor-not-allowed'
+                            : 'bg-surface hover:bg-surface border-outline hover:border-outline text-on-surface'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-1.5">
                       <div className="flex items-center gap-2 min-w-0">
                         <TeamLogoBadge team={t} size="sm" />
                         <div className="min-w-0">
-                          <div className="font-[Space_Grotesk] text-sm font-extrabold leading-tight truncate flex items-center gap-1">
-                            <span className="font-[JetBrains_Mono] text-[10px] text-[#fdb813]">
+                          <div className="font-display text-sm font-extrabold leading-tight truncate flex items-center gap-1">
+                            <span className="font-mono text-[10px] text-on-surface-muted">
                               [{hotkey}]
                             </span>
                             <span className="truncate">{t.short}</span>
                           </div>
-                          <div className="font-[Inter] text-[10px] text-[#d5c4ac] truncate">
+                          <div className="font-sans text-[10px] text-on-surface truncate">
                             {t.name}
                           </div>
                         </div>
                       </div>
-                      <span className="font-[JetBrains_Mono] text-[9px] text-[#9d8f79] shrink-0 text-right leading-tight">
+                      <span className="font-mono text-[9px] text-on-surface-muted shrink-0 text-right leading-tight">
                         {t.n}/{vm.cfg.max}
                         <br />
                         OS {t.os}/{vm.cfg.os}
@@ -696,16 +696,16 @@ export function BidsOperatorConsole({
                     </div>
 
                     <div
-                      className={`px-2 py-1 rounded font-[JetBrains_Mono] text-[10px] font-extrabold flex items-center justify-between gap-1 ${
+                      className={`px-2 py-1 rounded font-mono text-[10px] font-extrabold flex items-center justify-between gap-1 ${
                         t.lead
-                          ? 'bg-[#00a572] text-[#002113]'
+                          ? 'bg-surface-raised text-on-surface-muted'
                           : t.block
-                            ? 'bg-[#93000a]/40 text-[#ffb4ab]'
+                            ? 'bg-surface-raised/40 text-on-surface-muted'
                             : !lot
-                              ? 'bg-[#141026] text-[#9d8f79]'
+                              ? 'bg-surface text-on-surface-muted'
                               : lot.team === null
-                                ? 'bg-[#fdb813] text-[#271900]'
-                                : 'bg-[#141026] border border-[#fdb813]/50 text-[#fdb813]'
+                                ? 'bg-primary text-on-primary'
+                                : 'bg-surface border border-outline/50 text-on-surface-muted'
                       }`}
                     >
                       {t.lead ? (
@@ -721,7 +721,7 @@ export function BidsOperatorConsole({
                         </>
                       ) : (
                         <>
-                          <span className="text-[#4edea3]">+₹{formatLakhs(activeIncrement)}</span>
+                          <span className="text-on-surface-muted">+₹{formatLakhs(activeIncrement)}</span>
                           <span>₹{formatLakhs(lot.next)}</span>
                         </>
                       )}
@@ -732,9 +732,9 @@ export function BidsOperatorConsole({
             </div>
 
             {/* Optional Manual Price Override Bar */}
-            <div className="pt-1.5 border-t border-[#2b273e] shrink-0">
+            <div className="pt-1.5 border-t border-outline shrink-0">
               {!showCustomOverride ? (
-                <div className="flex items-center justify-between gap-2 font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+                <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-on-surface-muted">
                   <span>
                     Rule: &lt;4Cr +25L · 4–10Cr +50L · 10–20Cr +1Cr · &gt;20Cr +2Cr
                   </span>
@@ -748,7 +748,7 @@ export function BidsOperatorConsole({
                       setShowCustomOverride(true);
                     }}
                     data-testid="bids-op-toggle-custom"
-                    className="text-[#ffdb9f] hover:text-[#fdb813] underline font-bold shrink-0"
+                    className="text-on-surface-muted hover:text-on-surface-muted underline font-bold shrink-0"
                   >
                     Custom Amount Override
                   </button>
@@ -763,7 +763,7 @@ export function BidsOperatorConsole({
                     value={activeTeam?.id ?? 't1'}
                     onChange={(e) => onSelectTeamId(e.target.value)}
                     aria-label="Select team for custom bid override"
-                    className="bg-[#141026] border border-[#504533] rounded px-2 py-1 text-xs font-[JetBrains_Mono] text-[#fdb813] font-bold focus:outline-none focus:border-[#fdb813]"
+                    className="bg-surface border border-outline rounded px-2 py-1 text-xs font-mono text-on-surface-muted font-bold focus:outline-none focus:border-outline"
                   >
                     {vm.teams.map((t) => (
                       <option key={t.id} value={t.id}>
@@ -779,20 +779,20 @@ export function BidsOperatorConsole({
                     placeholder="Bid in Cr (e.g. 4.00)"
                     aria-label="Custom bid in crores"
                     data-testid="bids-op-custom-input"
-                    className="flex-1 min-w-[140px] bg-[#141026] border border-[#504533] rounded px-2.5 py-1 text-xs font-[JetBrains_Mono] text-[#e6defe] focus:outline-none focus:border-[#fdb813] disabled:opacity-40"
+                    className="flex-1 min-w-[140px] bg-surface border border-outline rounded px-2.5 py-1 text-xs font-mono text-on-surface focus:outline-none focus:border-outline disabled:opacity-40"
                   />
                   <button
                     type="submit"
                     disabled={!lot || busy || Boolean(activeTeam?.lead) || Boolean(activeTeam?.block)}
                     data-testid="bids-op-custom-submit"
-                    className="px-3 py-1 rounded bg-[#00a572] hover:bg-[#00a572]/90 text-[#002113] font-[JetBrains_Mono] text-xs font-extrabold disabled:opacity-40"
+                    className="px-3 py-1 rounded bg-surface-raised hover:bg-surface-raised/90 text-on-surface-muted font-mono text-xs font-extrabold disabled:opacity-40"
                   >
                     Set Bid
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowCustomOverride(false)}
-                    className="px-2 py-1 rounded border border-[#504533] text-[#9d8f79] hover:text-[#e6defe] font-[JetBrains_Mono] text-[10px]"
+                    className="px-2 py-1 rounded border border-outline text-on-surface-muted hover:text-on-surface font-mono text-[10px]"
                   >
                     Hide
                   </button>
@@ -804,23 +804,23 @@ export function BidsOperatorConsole({
 
         {/* RIGHT COLUMN (3 cols): Live Bid Trail & 11 Franchise Squads */}
         <section className="col-span-12 lg:col-span-3 flex flex-col gap-2.5 min-h-0 overflow-hidden">
-          <div className="bg-[#0e0b21] border border-[#504533] rounded-lg p-2.5 flex flex-col gap-1.5 shrink-0 max-h-40 overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#2b273e] pb-1">
-              <span className="font-[Space_Grotesk] text-xs font-bold text-[#e6defe] flex items-center gap-1.5">
+          <div className="bg-surface border border-outline rounded-lg p-2.5 flex flex-col gap-1.5 shrink-0 max-h-40 overflow-hidden">
+            <div className="flex items-center justify-between border-b border-outline pb-1">
+              <span className="font-display text-xs font-bold text-on-surface flex items-center gap-1.5">
                 {lot && lot.bidCount >= 3 ? (
-                  <Flame className="w-3.5 h-3.5 text-[#fdb813]" />
+                  <Flame className="w-3.5 h-3.5 text-on-surface-muted" />
                 ) : (
-                  <Zap className="w-3.5 h-3.5 text-[#4edea3]" />
+                  <Zap className="w-3.5 h-3.5 text-on-surface-muted" />
                 )}
                 <span>Live Bid Trail</span>
               </span>
-              <span className="font-[JetBrains_Mono] text-[10px] text-[#fdb813]">
+              <span className="font-mono text-[10px] text-on-surface-muted">
                 {lot ? `${lot.bidCount} bids` : 'IDLE'}
               </span>
             </div>
-            <div className="overflow-y-auto custom-scroll space-y-1 font-[JetBrains_Mono] text-[10px]">
+            <div className="overflow-y-auto custom-scroll space-y-1 font-mono text-[10px]">
               {!lot || lot.trail.length === 0 ? (
-                <div className="text-[#9d8f79] py-2 text-center">No bids placed on current lot yet.</div>
+                <div className="text-on-surface-muted py-2 text-center">No bids placed on current lot yet.</div>
               ) : (
                 [...lot.trail].reverse().map((b, idx) => {
                   const tm = vm.teams.find((x) => x.id === b.team);
@@ -829,8 +829,8 @@ export function BidsOperatorConsole({
                       key={`${b.team}-${b.price}-${idx}`}
                       className={`px-2 py-1 rounded flex items-center justify-between ${
                         idx === 0
-                          ? 'bg-[#fdb813]/15 border border-[#fdb813]/50 text-[#fdb813] font-bold'
-                          : 'bg-[#1c192f] text-[#d5c4ac]'
+                          ? 'bg-primary/15 border border-outline/50 text-on-surface-muted font-bold'
+                          : 'bg-surface text-on-surface'
                       }`}
                     >
                       <span>{tm?.short || b.team}</span>
@@ -842,12 +842,12 @@ export function BidsOperatorConsole({
             </div>
           </div>
 
-          <div className="flex-1 min-h-0 bg-[#0e0b21] border border-[#504533] rounded-lg p-2.5 flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#2b273e] pb-1 mb-1.5 shrink-0">
-              <span className="font-[Space_Grotesk] text-xs font-bold text-[#e6defe]">
+          <div className="flex-1 min-h-0 bg-surface border border-outline rounded-lg p-2.5 flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between border-b border-outline pb-1 mb-1.5 shrink-0">
+              <span className="font-display text-xs font-bold text-on-surface">
                 {vm.teams.length} Franchise Squads
               </span>
-              <span className="font-[JetBrains_Mono] text-[9px] text-[#4edea3]">
+              <span className="font-mono text-[9px] text-on-surface-muted">
                 OS {remainingOverseasSlots}/{totalOverseasCapacity} LEFT
               </span>
             </div>
@@ -855,24 +855,24 @@ export function BidsOperatorConsole({
               {vm.teams.map((t) => (
                 <div
                   key={t.id}
-                  className={`px-2 py-1 rounded border flex items-center justify-between gap-1 text-[10px] font-[JetBrains_Mono] ${
+                  className={`px-2 py-1 rounded border flex items-center justify-between gap-1 text-[10px] font-mono ${
                     t.lead
-                      ? 'bg-[#00a572]/15 border-[#4edea3]'
-                      : 'bg-[#1c192f] border-[#504533]/70'
+                      ? 'bg-primary/10 border-primary/50'
+                      : 'bg-surface border-outline/70'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span
                       className="w-2 h-2 rounded-full shrink-0"
-                      style={{ backgroundColor: t.c }}
+                      style={{ backgroundColor: 'var(--color-primary)' }}
                     />
-                    <span className="font-bold text-[#e6defe] truncate">
+                    <span className="font-bold text-on-surface truncate">
                       {t.short}
                       {t.titleSubFranchise ? ' (LSG)' : ''}
                     </span>
-                    <span className="text-[#9d8f79]">{t.n}/{vm.cfg.max}</span>
+                    <span className="text-on-surface-muted">{t.n}/{vm.cfg.max}</span>
                   </div>
-                  <span className="font-bold text-[#4edea3] shrink-0">
+                  <span className="font-bold text-on-surface-muted shrink-0">
                     OS {t.os}/{vm.cfg.os}
                   </span>
                 </div>

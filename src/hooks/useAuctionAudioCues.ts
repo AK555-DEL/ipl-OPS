@@ -6,7 +6,7 @@ import {
   createCueSnapshot,
   detectAuctionCue,
   triggerAuctionCue,
-} from '../utils/soundFx.ts';
+} from '../lib/soundFx.ts';
 
 /**
  * Plays distinct Web Audio cues when the live auction state advances

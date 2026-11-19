@@ -6,7 +6,7 @@ import {
   getGlobalAudioSettings,
   setGlobalAudioSettings,
   type AuctionCueSnapshot,
-} from './soundFx';
+} from '../../src/lib/soundFx.ts';
 
 function snap(partial: Partial<AuctionCueSnapshot> = {}): AuctionCueSnapshot {
   return {

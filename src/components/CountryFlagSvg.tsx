@@ -154,7 +154,7 @@ export function CountryFlagSvg({
     default:
       return (
         <div
-          className={`${className} bg-[#0e2240] flex items-center justify-center font-[Space_Grotesk] font-black text-[#f4d27d] text-xs tracking-widest`}
+          className={`${className} bg-surface-raised flex items-center justify-center font-display font-black text-primary text-xs tracking-widest`}
           aria-label={countryName || code}
         >
           {code}

@@ -56,22 +56,22 @@ const CATEGORY_BADGE: Record<LotCategory, { label: string; time: string; cls: st
   TITLE: {
     label: 'FRANCHISE TITLE',
     time: '3:00',
-    cls: 'bg-[#fdb813]/20 text-[#fdb813] border-[#fdb813]/50',
+    cls: 'bg-primary/20 text-on-surface-muted border-outline/50',
   },
   MAVERICK: {
     label: 'MAVERICK',
     time: '5:00',
-    cls: 'bg-[#9b7bf0]/20 text-[#e6defe] border-[#9b7bf0]/50',
+    cls: 'bg-surface-raised/20 text-on-surface border-outline/50',
   },
   CAPPED: {
     label: 'CAPPED',
     time: '3:00',
-    cls: 'bg-[#4f8ef7]/20 text-[#a8c7ff] border-[#4f8ef7]/50',
+    cls: 'bg-surface-raised/20 text-on-surface-muted border-outline/50',
   },
   UNCAPPED: {
     label: 'UNCAPPED',
     time: '2:00',
-    cls: 'bg-[#00a572]/20 text-[#4edea3] border-[#4edea3]/50',
+    cls: 'bg-surface-raised/20 text-on-surface-muted border-outline/50',
   },
 };
 
@@ -188,23 +188,23 @@ export function OperatorStage({
     !lot && vm.counts.playersLeft === 0 && vm.counts.uncappedUnsold > 0 && !busy;
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-[#141026]">
+    <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-surface">
       <div className="flex-1 flex overflow-hidden min-h-0">
         {/* LEFT & CENTER: COMPACT UP-NEXT QUEUE + ENLARGED LOT SELECTION POOL */}
         <section className="flex-1 flex flex-col h-full overflow-hidden p-2.5 gap-2 min-w-0">
           {/* COMPACT 3-SLOT UP-NEXT QUEUE */}
-          <div className="bg-[#1c192f] border border-[#504533] rounded-lg px-3 py-2 shrink-0">
-            <div className="flex items-center justify-between flex-wrap gap-1.5 pb-1.5 border-b border-[#2b273e]">
+          <div className="bg-surface border border-outline rounded-lg px-3 py-2 shrink-0">
+            <div className="flex items-center justify-between flex-wrap gap-1.5 pb-1.5 border-b border-outline">
               <div className="flex items-center gap-2 flex-wrap">
-                <ListPlus className="w-3.5 h-3.5 text-[#fdb813]" />
-                <h1 className="font-[Space_Grotesk] text-sm font-bold text-[#e6defe]">
+                <ListPlus className="w-3.5 h-3.5 text-on-surface-muted" />
+                <h1 className="font-display text-sm font-bold text-on-surface">
                   Up Next Queue
                 </h1>
-                <span className="px-1.5 py-0.5 rounded bg-[#201d33] border border-[#504533] font-[JetBrains_Mono] text-[10px] text-[#ffdb9f]">
+                <span className="px-1.5 py-0.5 rounded bg-surface border border-outline font-mono text-[10px] text-on-surface-muted">
                   {vm.upNext.length}/3
                 </span>
                 {vm.mixedActive && (
-                  <span className="px-1.5 py-0.5 rounded bg-[#00a572]/20 border border-[#4edea3]/40 font-[JetBrains_Mono] text-[9px] text-[#4edea3] font-bold">
+                  <span className="px-1.5 py-0.5 rounded bg-surface-raised/20 border border-outline/40 font-mono text-[9px] text-on-surface-muted font-bold">
                     MIX ACTIVE
                   </span>
                 )}
@@ -216,7 +216,7 @@ export function OperatorStage({
                   disabled={Boolean(lot) || busy}
                   onClick={() => onSend({ type: 'mix_match' })}
                   data-testid="mix-match-btn"
-                  className="px-2 py-1 rounded bg-[#fdb813] hover:bg-[#ffbb1e] text-[#271900] font-[JetBrains_Mono] text-[10px] font-extrabold flex items-center gap-1 disabled:opacity-40 whitespace-nowrap"
+                  className="px-2 py-1 rounded bg-primary hover:bg-primary/90 text-on-primary font-mono text-[10px] font-extrabold flex items-center gap-1 disabled:opacity-40 whitespace-nowrap"
                   title="Interleave Mavericks, Capped, and Uncapped players + generate a balanced scouting list for each of the 11 franchises"
                 >
                   <Shuffle className="w-3 h-3" />
@@ -228,14 +228,14 @@ export function OperatorStage({
                     type="button"
                     onClick={() => setListsModalOpen(true)}
                     data-testid="view-franchise-lists-btn"
-                    className="px-2 py-1 rounded bg-[#201d33] border border-[#4edea3]/60 hover:bg-[#00a572]/20 text-[#4edea3] font-[JetBrains_Mono] text-[10px] font-bold flex items-center gap-1 whitespace-nowrap"
+                    className="px-2 py-1 rounded bg-surface border border-outline/60 hover:bg-surface-raised/20 text-on-surface-muted font-mono text-[10px] font-bold flex items-center gap-1 whitespace-nowrap"
                   >
                     <LayoutList className="w-3 h-3" />
                     <span>Franchise Lists (11)</span>
                   </button>
                 )}
 
-                <span className="font-[JetBrains_Mono] text-[9px] text-[#9d8f79] ml-0.5">
+                <span className="font-mono text-[9px] text-on-surface-muted ml-0.5">
                   FILL 3:
                 </span>
                 {(
@@ -251,7 +251,7 @@ export function OperatorStage({
                     type="button"
                     disabled={busy}
                     onClick={() => onSend({ type: 'queue_fill', category: cat })}
-                    className="px-1.5 py-0.5 rounded bg-[#201d33] border border-[#504533] hover:border-[#fdb813] text-[#d5c4ac] hover:text-[#ffdb9f] font-[JetBrains_Mono] text-[10px] font-semibold transition-colors disabled:opacity-40 whitespace-nowrap"
+                    className="px-1.5 py-0.5 rounded bg-surface border border-outline hover:border-outline text-on-surface hover:text-on-surface-muted font-mono text-[10px] font-semibold transition-colors disabled:opacity-40 whitespace-nowrap"
                   >
                     {label}
                   </button>
@@ -261,7 +261,7 @@ export function OperatorStage({
                     type="button"
                     disabled={busy}
                     onClick={() => onSend({ type: 'queue_clear' })}
-                    className="px-1.5 py-0.5 rounded border border-[#ffb4ab]/40 text-[#ffb4ab] hover:bg-[#93000a]/30 font-[JetBrains_Mono] text-[10px] flex items-center gap-1"
+                    className="px-1.5 py-0.5 rounded border border-error/40 text-error hover:bg-error/10 font-mono text-[10px] flex items-center gap-1"
                   >
                     <Trash2 className="w-3 h-3" />
                     <span>Clear</span>
@@ -277,12 +277,12 @@ export function OperatorStage({
                   return (
                     <div
                       key={slotIdx}
-                      className="rounded border border-dashed border-[#504533]/80 bg-[#141026]/55 px-2.5 py-1.5 flex items-center justify-between gap-2 min-h-[40px]"
+                      className="rounded border border-dashed border-outline/80 bg-surface/55 px-2.5 py-1.5 flex items-center justify-between gap-2 min-h-[40px]"
                     >
-                      <span className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79] uppercase">
+                      <span className="font-mono text-[10px] text-on-surface-muted uppercase">
                         Slot {slotIdx + 1} · Empty
                       </span>
-                      <span className="font-[JetBrains_Mono] text-[9px] text-[#9d8f79]/75 truncate">
+                      <span className="font-mono text-[9px] text-on-surface-muted/75 truncate">
                         Queue below or Mix
                       </span>
                     </div>
@@ -294,29 +294,29 @@ export function OperatorStage({
                     key={queued.id}
                     className={`rounded border px-2 py-1.5 flex items-center justify-between gap-2 relative min-h-[40px] ${
                       slotIdx === 0
-                        ? 'bg-[#201d33] border-[#fdb813]/70'
-                        : 'bg-[#141026] border-[#504533]'
+                        ? 'bg-surface border-outline/70'
+                        : 'bg-surface border-outline'
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <PlayerPortrait
                         player={queued}
                         size="sm"
-                        className="w-8 h-8 rounded border border-[#504533] shrink-0"
+                        className="w-8 h-8 rounded border border-outline shrink-0"
                       />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1">
-                          <span className="font-[JetBrains_Mono] text-[9px] font-bold text-[#fdb813]">
+                          <span className="font-mono text-[9px] font-bold text-on-surface-muted">
                             #{slotIdx + 1}
                           </span>
-                          <span className="font-[Space_Grotesk] text-xs font-bold text-[#e6defe] truncate">
+                          <span className="font-display text-xs font-bold text-on-surface truncate">
                             {queued.name}
                           </span>
-                          <span className={`px-1 rounded border font-[JetBrains_Mono] text-[8px] shrink-0 ${badge.cls}`}>
+                          <span className={`px-1 rounded border font-mono text-[8px] shrink-0 ${badge.cls}`}>
                             {badge.time}
                           </span>
                         </div>
-                        <div className="font-[JetBrains_Mono] text-[9px] text-[#4edea3] truncate">
+                        <div className="font-mono text-[9px] text-on-surface-muted truncate">
                           {formatPlayerCardMeta(queued)} · {formatCurrency(queued.base)}
                         </div>
                       </div>
@@ -326,7 +326,7 @@ export function OperatorStage({
                       disabled={busy}
                       onClick={() => onSend({ type: 'queue_remove', pid: queued.id })}
                       aria-label={`Remove ${queued.name} from Up Next queue`}
-                      className="p-0.5 rounded text-[#9d8f79] hover:text-[#ffb4ab] hover:bg-[#93000a]/30 shrink-0"
+                      className="p-0.5 rounded text-error hover:bg-error/10 shrink-0"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -335,13 +335,13 @@ export function OperatorStage({
               })}
             </div>
 
-            <div className="mt-1.5 pt-1.5 border-t border-[#2b273e] flex items-center justify-between flex-wrap gap-2">
-              <span className="font-[JetBrains_Mono] text-[10px] text-[#d5c4ac]">
+            <div className="mt-1.5 pt-1.5 border-t border-outline flex items-center justify-between flex-wrap gap-2">
+              <span className="font-mono text-[10px] text-on-surface">
                 Titles Low→High (LSG→DCH) ·{' '}
                 <button
                   type="button"
                   onClick={onNavigateArena}
-                  className="text-[#fdb813] underline font-bold hover:text-[#ffdb9f]"
+                  className="text-on-surface-muted underline font-bold hover:text-on-surface-muted"
                 >
                   Arena Dashboard
                 </button>
@@ -357,7 +357,7 @@ export function OperatorStage({
                       ? `Use all ${vm.counts.playersLeft} pending players before returning unsold uncapped players`
                       : 'Return unsold uncapped players to the active pool'
                   }
-                  className="px-2.5 py-1 rounded bg-[#201d33] border border-[#4edea3]/50 hover:bg-[#00a572]/20 text-[#4edea3] font-[JetBrains_Mono] text-[11px] font-bold flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="px-2.5 py-1 rounded bg-surface border border-outline/50 hover:bg-surface-raised/20 text-on-surface-muted font-mono text-[11px] font-bold flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <RefreshCw className="w-3 h-3" />
                   <span>
@@ -371,9 +371,9 @@ export function OperatorStage({
                     type="button"
                     disabled={Boolean(lot) || busy}
                     onClick={() => onSend({ type: 'accel' })}
-                    className="px-2.5 py-1 rounded bg-[#201d33] border border-[#504533] hover:border-[#fdb813] text-[#ffdb9f] font-[JetBrains_Mono] text-[11px] font-bold flex items-center gap-1 disabled:opacity-40"
+                    className="px-2.5 py-1 rounded bg-surface border border-outline hover:border-outline text-on-surface-muted font-mono text-[11px] font-bold flex items-center gap-1 disabled:opacity-40"
                   >
-                    <RotateCcw className="w-3 h-3 text-[#fdb813]" />
+                    <RotateCcw className="w-3 h-3 text-on-surface-muted" />
                     <span>Re-Queue Unsold ({vm.unsold.length})</span>
                   </button>
                 )}
@@ -383,7 +383,7 @@ export function OperatorStage({
                   disabled={Boolean(lot) || (vm.counts.left === 0 && vm.unsold.length === 0) || busy}
                   onClick={() => onSend({ type: 'next' })}
                   data-testid="send-next-lot-btn"
-                  className="px-3.5 py-1 rounded bg-[#00a572] hover:bg-[#00a572]/90 text-[#002113] border border-[#4edea3] disabled:opacity-40 disabled:cursor-not-allowed font-[JetBrains_Mono] text-[11px] font-extrabold flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                  className="px-3.5 py-1 rounded bg-surface-raised hover:bg-surface-raised/90 text-on-surface-muted border border-outline disabled:opacity-40 disabled:cursor-not-allowed font-mono text-[11px] font-extrabold flex items-center gap-1.5 transition-colors whitespace-nowrap"
                 >
                   <Play className="w-3 h-3 fill-current" />
                   <span>
@@ -399,8 +399,8 @@ export function OperatorStage({
           </div>
 
           {/* ENLARGED LOT SELECTION POOL BROWSER */}
-          <div className="flex-1 bg-[#1c192f] border border-[#504533] rounded-lg flex flex-col min-h-0 overflow-hidden">
-            <div className="px-3 py-2 border-b border-[#36324a] flex items-center justify-between flex-wrap gap-2 shrink-0 bg-[#201d33]">
+          <div className="flex-1 bg-surface border border-outline rounded-lg flex flex-col min-h-0 overflow-hidden">
+            <div className="px-3 py-2 border-b border-outline flex items-center justify-between flex-wrap gap-2 shrink-0 bg-surface">
               <div className="flex items-center gap-1.5 flex-wrap">
                 {(
                   [
@@ -416,10 +416,10 @@ export function OperatorStage({
                     key={id}
                     type="button"
                     onClick={() => setCatFilter(id)}
-                    className={`px-2.5 py-1 rounded-md font-[JetBrains_Mono] text-[11px] font-semibold border transition-colors whitespace-nowrap ${
+                    className={`px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold border transition-colors whitespace-nowrap ${
                       active
-                        ? 'bg-[#fdb813] text-[#271900] border-[#fdb813]'
-                        : 'bg-[#141026] text-[#d5c4ac] border-[#504533] hover:border-[#9d8f79] hover:text-[#e6defe]'
+                        ? 'bg-primary text-on-primary border-outline'
+                        : 'bg-surface text-on-surface border-outline hover:border-outline hover:text-on-surface'
                     }`}
                   >
                     {label}
@@ -428,26 +428,26 @@ export function OperatorStage({
               </div>
 
               <div className="relative w-52 xl:w-64 shrink-0">
-                <Search className="w-3.5 h-3.5 text-[#9d8f79] absolute left-2.5 top-2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-on-surface-muted absolute left-2.5 top-2 pointer-events-none" />
                 <input
                   type="text"
                   value={poolQuery}
                   onChange={(e) => setPoolQuery(e.target.value)}
                   placeholder="Filter name, #jersey, or role..."
                   aria-label="Filter auction pool"
-                  className="w-full bg-[#141026] border border-[#504533] rounded-md pl-8 pr-2.5 py-1 text-xs text-[#e6defe] placeholder:text-[#9d8f79] font-[JetBrains_Mono] focus:outline-none focus:border-[#fdb813]"
+                  className="w-full bg-surface border border-outline rounded-md pl-8 pr-2.5 py-1 text-xs text-on-surface placeholder:text-on-surface-muted font-mono focus:outline-none focus:border-outline"
                 />
               </div>
             </div>
 
             {showSubCategories && (
               <div
-                className="px-3 py-1.5 border-b border-[#36324a] bg-[#161229] flex flex-col gap-1.5 shrink-0"
+                className="px-3 py-1.5 border-b border-outline bg-surface flex flex-col gap-1.5 shrink-0"
                 data-testid="role-subcategory-bar"
               >
                 {(catFilter === 'ALL' || isCappedView) && (
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="font-[JetBrains_Mono] text-[10px] font-bold uppercase tracking-wider text-[#a8c7ff] w-[96px] shrink-0">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-on-surface-muted w-[96px] shrink-0">
                       Capped · 3m
                     </span>
                     {CAPPED_SUBCATEGORIES.map((sub) => {
@@ -459,12 +459,12 @@ export function OperatorStage({
                           type="button"
                           data-testid={`subcat-${sub.id}`}
                           onClick={() => setCatFilter(active ? 'CAPPED' : sub.id)}
-                          className={`px-2 py-0.5 rounded border font-[JetBrains_Mono] text-[10px] font-semibold transition-colors whitespace-nowrap ${
+                          className={`px-2 py-0.5 rounded border font-mono text-[10px] font-semibold transition-colors whitespace-nowrap ${
                             active
-                              ? 'bg-[#4f8ef7] text-[#091529] border-[#a8c7ff] font-bold'
+                              ? 'bg-surface-raised text-on-surface-muted border-outline font-bold'
                               : count === 0
-                                ? 'bg-[#141026]/50 text-[#9d8f79]/60 border-[#36324a]'
-                                : 'bg-[#141026] text-[#a8c7ff] border-[#4f8ef7]/40 hover:border-[#a8c7ff] hover:bg-[#4f8ef7]/15'
+                                ? 'bg-surface/50 text-on-surface-muted/60 border-outline'
+                                : 'bg-surface text-on-surface-muted border-outline/40 hover:border-outline hover:bg-surface-raised/15'
                           }`}
                         >
                           {sub.label} ({count})
@@ -476,7 +476,7 @@ export function OperatorStage({
 
                 {(catFilter === 'ALL' || isUncappedView) && (
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="font-[JetBrains_Mono] text-[10px] font-bold uppercase tracking-wider text-[#4edea3] w-[96px] shrink-0">
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-on-surface-muted w-[96px] shrink-0">
                       Uncapped · 2m
                     </span>
                     {UNCAPPED_SUBCATEGORIES.map((sub) => {
@@ -488,12 +488,12 @@ export function OperatorStage({
                           type="button"
                           data-testid={`subcat-${sub.id}`}
                           onClick={() => setCatFilter(active ? 'UNCAPPED' : sub.id)}
-                          className={`px-2 py-0.5 rounded border font-[JetBrains_Mono] text-[10px] font-semibold transition-colors whitespace-nowrap ${
+                          className={`px-2 py-0.5 rounded border font-mono text-[10px] font-semibold transition-colors whitespace-nowrap ${
                             active
-                              ? 'bg-[#4edea3] text-[#002113] border-[#4edea3] font-bold'
+                              ? 'bg-surface-raised text-on-surface-muted border-outline font-bold'
                               : count === 0
-                                ? 'bg-[#141026]/50 text-[#9d8f79]/60 border-[#36324a]'
-                                : 'bg-[#141026] text-[#4edea3] border-[#4edea3]/40 hover:border-[#4edea3] hover:bg-[#00a572]/20'
+                                ? 'bg-surface/50 text-on-surface-muted/60 border-outline'
+                                : 'bg-surface text-on-surface-muted border-outline/40 hover:border-outline hover:bg-surface-raised/20'
                           }`}
                         >
                           {sub.label} ({count})
@@ -504,11 +504,11 @@ export function OperatorStage({
                 )}
 
                 {(activeCappedFilter || activeUncappedFilter) && (
-                  <div className="flex items-center justify-between gap-2 text-[10px] font-[JetBrains_Mono] text-[#d5c4ac] pt-1 border-t border-[#2b273e]/70 flex-wrap">
+                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-on-surface pt-1 border-t border-outline/70 flex-wrap">
                     <div className="flex items-center gap-3">
                       <span>
                         Showing{' '}
-                        <strong className="text-[#fdb813]">
+                        <strong className="text-on-surface-muted">
                           {formatCategoryFilterLabel(activeCappedFilter ?? activeUncappedFilter!)}
                         </strong>{' '}
                         ({categoryCounts[(activeCappedFilter ?? activeUncappedFilter)!]} pending)
@@ -517,7 +517,7 @@ export function OperatorStage({
                         <button
                           type="button"
                           onClick={() => setCatFilter('ALL')}
-                          className="text-[#9d8f79] hover:text-[#ffdb9f] underline"
+                          className="text-on-surface-muted hover:text-on-surface-muted underline"
                         >
                           Show All Capped &amp; Uncapped
                         </button>
@@ -534,10 +534,10 @@ export function OperatorStage({
                           disabled={busy}
                           data-testid="queue-selected-category-btn"
                           onClick={() => onSend({ type: 'queue_fill', category: targetCat })}
-                          className={`px-2.5 py-0.5 rounded border font-[JetBrains_Mono] text-[10px] font-bold flex items-center gap-1 whitespace-nowrap disabled:opacity-40 ${
+                          className={`px-2.5 py-0.5 rounded border font-mono text-[10px] font-bold flex items-center gap-1 whitespace-nowrap disabled:opacity-40 ${
                             activeCappedFilter
-                              ? 'bg-[#4f8ef7]/20 hover:bg-[#4f8ef7]/35 border-[#4f8ef7]/60 text-[#a8c7ff]'
-                              : 'bg-[#00a572]/25 hover:bg-[#00a572]/40 border-[#4edea3]/60 text-[#4edea3]'
+                              ? 'bg-surface-raised/20 hover:bg-surface-raised/35 border-outline/60 text-on-surface-muted'
+                              : 'bg-surface-raised/25 hover:bg-surface-raised/40 border-outline/60 text-on-surface-muted'
                           }`}
                         >
                           <ListPlus className="w-3 h-3" />
@@ -554,7 +554,7 @@ export function OperatorStage({
 
             <div className="flex-1 overflow-y-auto custom-scroll p-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5 content-start">
               {filteredPool.length === 0 ? (
-                <div className="col-span-full p-8 text-center font-[JetBrains_Mono] text-xs text-[#9d8f79]">
+                <div className="col-span-full p-8 text-center font-mono text-xs text-on-surface-muted">
                   {catFilter === 'UNSOLD'
                     ? 'No unsold lots right now.'
                     : 'No pending lots match the selected category/search.'}
@@ -567,49 +567,49 @@ export function OperatorStage({
                   return (
                     <div
                       key={p.id}
-                      className="rounded-lg border border-[#3e3857] bg-[#141026] hover:border-[#fdb813]/70 hover:bg-[#191430] p-3 flex flex-col justify-between gap-2.5 transition-all shadow-sm"
+                      className="rounded-lg border border-outline bg-surface hover:border-outline/70 hover:bg-surface p-3 flex flex-col justify-between gap-2.5 transition-all "
                     >
                       <div className="flex items-start justify-between gap-2.5">
                         <div className="flex items-center gap-3 min-w-0">
                           <PlayerPortrait
                             player={p}
                             size="sm"
-                            className="w-12 h-12 rounded-md border border-[#504533] shrink-0"
+                            className="w-12 h-12 rounded-md border border-outline shrink-0"
                           />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+                              <span className="font-mono text-[10px] text-on-surface-muted">
                                 {p.id}
                               </span>
                               <span
-                                className={`px-1.5 py-0.5 rounded border font-[JetBrains_Mono] text-[9px] font-bold leading-none ${badge.cls}`}
+                                className={`px-1.5 py-0.5 rounded border font-mono text-[9px] font-bold leading-none ${badge.cls}`}
                               >
                                 {badge.label} · {badge.time}
                               </span>
                             </div>
-                            <div className="font-[Space_Grotesk] text-[15px] font-bold text-[#e6defe] truncate mt-1 leading-tight">
+                            <div className="font-display text-[15px] font-bold text-on-surface truncate mt-1 leading-tight">
                               {p.name}
                             </div>
-                            <div className="font-[JetBrains_Mono] text-[11px] text-[#4edea3] truncate mt-0.5">
+                            <div className="font-mono text-[11px] text-on-surface-muted truncate mt-0.5">
                               {formatPlayerCardMeta(p)} · {p.cc} · OVR {p.ovr}
                             </div>
                           </div>
                         </div>
-                        <span className="px-2 py-0.5 rounded bg-[#201d33] border border-[#fdb813]/40 font-[JetBrains_Mono] text-xs font-extrabold text-[#fdb813] shrink-0">
+                        <span className="px-2 py-0.5 rounded bg-surface border border-outline/40 font-mono text-xs font-extrabold text-on-surface-muted shrink-0">
                           {formatCurrency(p.base)}
                         </span>
                       </div>
 
                       {!isUnsold && (
-                        <div className="flex items-center gap-2 pt-2 border-t border-[#2b273e]/80">
+                        <div className="flex items-center gap-2 pt-2 border-t border-outline/80">
                           <button
                             type="button"
                             disabled={isQueued || vm.upNext.length >= 3 || busy}
                             onClick={() => onSend({ type: 'queue_add', pid: p.id })}
-                            className={`flex-1 py-1.5 px-2.5 rounded-md border font-[JetBrains_Mono] text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+                            className={`flex-1 py-1.5 px-2.5 rounded-md border font-mono text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
                               isQueued
-                                ? 'bg-[#00a572]/15 border-[#4edea3]/50 text-[#4edea3]'
-                                : 'bg-[#1c2538] border-[#4edea3]/45 hover:bg-[#00a572]/20 hover:border-[#4edea3] text-[#4edea3]'
+                                ? 'bg-surface-raised/15 border-outline/50 text-on-surface-muted'
+                                : 'bg-surface border-outline/45 hover:bg-surface-raised/20 hover:border-outline text-on-surface-muted'
                             }`}
                           >
                             <Plus className="w-3.5 h-3.5" />
@@ -619,7 +619,7 @@ export function OperatorStage({
                             type="button"
                             disabled={Boolean(lot) || busy}
                             onClick={() => onSend({ type: 'next', pid: p.id })}
-                            className="flex-[1.35] py-1.5 px-3 rounded-md bg-[#fdb813] hover:bg-[#ffca45] text-[#271900] font-[JetBrains_Mono] text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+                            className="flex-[1.35] py-1.5 px-3 rounded-md bg-primary hover:bg-primary/90 text-on-primary font-mono text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
                           >
                             <Send className="w-3 h-3" />
                             <span>Send to Arena</span>
@@ -635,21 +635,21 @@ export function OperatorStage({
         </section>
 
         {/* RIGHT SIDEBAR: LIVE ARENA MONITOR & HOST CONTROLS */}
-        <aside className="w-[320px] xl:w-[350px] border-l border-[#36324a] bg-[#0e0b21] flex flex-col h-full shrink-0 hidden lg:flex">
-          <div className="p-2.5 border-b border-[#36324a] bg-[#1c192f] shrink-0">
+        <aside className="w-[320px] xl:w-[350px] border-l border-outline bg-surface flex flex-col h-full shrink-0 hidden lg:flex">
+          <div className="p-2.5 border-b border-outline bg-surface shrink-0">
             <div className="flex items-center justify-between mb-2 gap-2">
-              <span className="font-[Space_Grotesk] text-xs font-bold text-[#e6defe] flex items-center gap-1.5">
-                <Tv className="w-4 h-4 text-[#fdb813]" />
+              <span className="font-display text-xs font-bold text-on-surface flex items-center gap-1.5">
+                <Tv className="w-4 h-4 text-on-surface-muted" />
                 <span>Live Arena Floor</span>
               </span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={toggleMuted}
-                  className={`px-2 py-0.5 rounded border font-[JetBrains_Mono] text-[10px] flex items-center gap-1 ${
+                  className={`px-2 py-0.5 rounded border font-mono text-[10px] flex items-center gap-1 ${
                     !muted
-                      ? 'bg-[#201d33] border-[#4edea3]/50 text-[#4edea3]'
-                      : 'bg-[#141026] border-[#504533] text-[#9d8f79]'
+                      ? 'bg-surface border-outline/50 text-on-surface-muted'
+                      : 'bg-surface border-outline text-on-surface-muted'
                   }`}
                   title="Toggle global audio cues"
                 >
@@ -657,11 +657,11 @@ export function OperatorStage({
                   <span>{!muted ? 'SFX' : 'MUTE'}</span>
                 </button>
                 {lot ? (
-                  <span className="px-2 py-0.5 rounded bg-[#00a572]/20 border border-[#4edea3]/50 font-[JetBrains_Mono] text-[10px] font-bold text-[#4edea3]">
+                  <span className="px-2 py-0.5 rounded bg-live/10 border border-live/40 font-mono text-[10px] font-bold text-live">
                     BIDDING LIVE
                   </span>
                 ) : (
-                  <span className="px-2 py-0.5 rounded bg-[#201d33] border border-[#504533] font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+                  <span className="px-2 py-0.5 rounded bg-surface border border-outline font-mono text-[10px] text-on-surface-muted">
                     ARENA IDLE
                   </span>
                 )}
@@ -669,24 +669,24 @@ export function OperatorStage({
             </div>
 
             {lot ? (
-              <div className="bg-[#141026] border border-[#fdb813]/60 rounded p-3 space-y-2.5">
+              <div className="bg-surface border border-outline/60 rounded p-3 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <div className="min-w-0 pr-2">
-                    <div className="font-[JetBrains_Mono] text-[10px] text-[#fdb813] font-bold">
+                    <div className="font-mono text-[10px] text-on-surface-muted font-bold">
                       {lot.p.id} · {CATEGORY_BADGE[lot.category].label}
                     </div>
-                    <div className="font-[Space_Grotesk] text-lg font-bold text-[#e6defe] truncate">
+                    <div className="font-display text-lg font-bold text-on-surface truncate">
                       {lot.p.name}
                     </div>
-                    <div className="font-[JetBrains_Mono] text-[10px] text-[#4edea3]">
+                    <div className="font-mono text-[10px] text-on-surface-muted">
                       {formatPlayerCardMeta(lot.p)}
                     </div>
                   </div>
                   <div
-                    className={`px-2.5 py-1 rounded border font-[JetBrains_Mono] text-sm font-bold flex items-center gap-1.5 shrink-0 ${
+                    className={`px-2.5 py-1 rounded border font-mono text-sm font-bold flex items-center gap-1.5 shrink-0 ${
                       remainingSec <= 15
-                        ? 'bg-[#93000a]/60 border-[#ffb4ab] text-[#ffb4ab] animate-pulse'
-                        : 'bg-[#201d33] border-[#504533] text-[#4edea3]'
+                        ? 'bg-surface-raised/60 border-outline text-on-surface-muted animate-pulse'
+                        : 'bg-surface border-outline text-on-surface-muted'
                     }`}
                   >
                     <Clock className="w-3.5 h-3.5" />
@@ -694,20 +694,20 @@ export function OperatorStage({
                   </div>
                 </div>
 
-                <div className="flex items-baseline justify-between bg-[#201d33] px-3 py-2 rounded border border-[#504533]">
+                <div className="flex items-baseline justify-between bg-surface px-3 py-2 rounded border border-outline">
                   <div>
-                    <span className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79] block">
+                    <span className="font-mono text-[10px] text-on-surface-muted block">
                       {leader ? 'CURRENT BID' : 'OPENING BASE'}
                     </span>
-                    <span className="font-[JetBrains_Mono] text-2xl font-bold text-[#fdb813]">
+                    <span className="font-mono text-2xl font-bold text-on-surface-muted">
                       ₹ {formatLakhs(lot.price)}
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79] block">
+                    <span className="font-mono text-[10px] text-on-surface-muted block">
                       HIGHEST TEAM
                     </span>
-                    <span className="font-[Space_Grotesk] text-sm font-bold text-[#e6defe]">
+                    <span className="font-display text-sm font-bold text-on-surface">
                       {leader ? `${leader.short} (${leader.paddle})` : 'Awaiting Bid'}
                     </span>
                   </div>
@@ -718,7 +718,7 @@ export function OperatorStage({
                     type="button"
                     disabled={busy}
                     onClick={() => onSend({ type: 'extend', sec: 30 })}
-                    className="px-2.5 py-1.5 rounded bg-[#201d33] border border-[#504533] hover:border-[#fdb813] text-[#ffdb9f] font-[JetBrains_Mono] text-[11px] font-semibold flex items-center justify-center gap-1"
+                    className="px-2.5 py-1.5 rounded bg-surface border border-outline hover:border-outline text-on-surface-muted font-mono text-[11px] font-semibold flex items-center justify-center gap-1"
                   >
                     <Clock className="w-3.5 h-3.5" />
                     <span>+30s Clock</span>
@@ -727,7 +727,7 @@ export function OperatorStage({
                     type="button"
                     disabled={busy}
                     onClick={() => onSend({ type: 'hammer' })}
-                    className="px-2.5 py-1.5 rounded bg-[#00a572]/25 border border-[#4edea3]/60 hover:bg-[#00a572]/40 text-[#4edea3] font-[JetBrains_Mono] text-[11px] font-bold flex items-center justify-center gap-1"
+                    className="px-2.5 py-1.5 rounded bg-surface-raised/25 border border-outline/60 hover:bg-surface-raised/40 text-on-surface-muted font-mono text-[11px] font-bold flex items-center justify-center gap-1"
                   >
                     <Gavel className="w-3.5 h-3.5" />
                     <span>{leader ? 'Hammer Sold Now' : 'Pass Unsold'}</span>
@@ -735,19 +735,19 @@ export function OperatorStage({
                 </div>
               </div>
             ) : (
-              <div className="bg-[#141026] border border-[#504533] rounded p-3 text-center space-y-2">
+              <div className="bg-surface border border-outline rounded p-3 text-center space-y-2">
                 {vm.last ? (
                   <div
-                    className={`rounded border px-2.5 py-2 text-left font-[JetBrains_Mono] text-[11px] ${
+                    className={`rounded border px-2.5 py-2 text-left font-mono text-[11px] ${
                       vm.last.t === 'SOLD'
-                        ? 'bg-[#00a572]/15 border-[#4edea3]/50 text-[#4edea3]'
-                        : 'bg-[#93000a]/25 border-[#ffb4ab]/40 text-[#ffb4ab]'
+                        ? 'bg-surface-raised/15 border-outline/50 text-on-surface-muted'
+                        : 'bg-surface-raised/25 border-outline/40 text-on-surface-muted'
                     }`}
                   >
                     <div className="text-[9px] uppercase tracking-wider opacity-85">
                       LAST LOT {vm.last.t}
                     </div>
-                    <div className="font-[Space_Grotesk] text-xs font-bold text-[#e6defe] truncate">
+                    <div className="font-display text-xs font-bold text-on-surface truncate">
                       {vm.last.p.name} ({formatPlayerCardMeta(vm.last.p)})
                     </div>
                     <div className="text-[11px] font-bold">
@@ -757,15 +757,15 @@ export function OperatorStage({
                     </div>
                   </div>
                 ) : (
-                  <Sparkles className="w-5 h-5 text-[#fdb813] mx-auto" />
+                  <Sparkles className="w-5 h-5 text-on-surface-muted mx-auto" />
                 )}
-                <div className="text-xs text-[#d5c4ac] font-[JetBrains_Mono]">
+                <div className="text-xs text-on-surface font-mono">
                   Click &ldquo;Mix &amp; Match Pool + Lists&rdquo; or fill 3 slots, then release the next lot.
                 </div>
                 <button
                   type="button"
                   onClick={onNavigateArena}
-                  className="w-full py-1.5 rounded bg-[#fdb813] text-[#271900] font-[JetBrains_Mono] text-xs font-bold hover:bg-[#ffbb1e]"
+                  className="w-full py-1.5 rounded bg-primary text-on-primary font-mono text-xs font-bold hover:bg-primary/90"
                 >
                   Open Arena Team–Players Dashboard
                 </button>
@@ -773,33 +773,33 @@ export function OperatorStage({
             )}
           </div>
 
-          <div className="p-3 border-b border-[#36324a] bg-[#141026] space-y-2 shrink-0 font-[JetBrains_Mono] text-[11px]">
+          <div className="p-3 border-b border-outline bg-surface space-y-2 shrink-0 font-mono text-[11px]">
             <div className="flex items-center justify-between">
-              <span className="text-[#d5c4ac] flex items-center gap-1">
-                <Crown className="w-3.5 h-3.5 text-[#fdb813]" />
+              <span className="text-on-surface flex items-center gap-1">
+                <Crown className="w-3.5 h-3.5 text-on-surface-muted" />
                 <span>Franchise Titles Sold:</span>
               </span>
-              <span className="text-[#fdb813] font-bold">
+              <span className="text-on-surface-muted font-bold">
                 {vm.counts.titlesSold} / {vm.counts.titlesTotal}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#d5c4ac]">Players Sold / Unsold:</span>
-              <span className="text-[#4edea3] font-bold">
+              <span className="text-on-surface">Players Sold / Unsold:</span>
+              <span className="text-on-surface-muted font-bold">
                 {vm.counts.sold} / {vm.counts.playersTotal} ({vm.counts.unsold} Unsold)
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[#d5c4ac]">Overseas Slots Left (11 × 8):</span>
-              <span className="text-[#e6defe] font-bold">
+              <span className="text-on-surface">Overseas Slots Left (11 × 8):</span>
+              <span className="text-on-surface font-bold">
                 {Math.max(0, vm.teams.length * vm.cfg.os - vm.teams.reduce((s, t) => s + t.os, 0))}{' '}
-                <span className="text-[#9d8f79]">/ {vm.teams.length * vm.cfg.os}</span>
+                <span className="text-on-surface-muted">/ {vm.teams.length * vm.cfg.os}</span>
               </span>
             </div>
 
             {!vm.feasibility.ok && vm.feasibility.msg && (
               <div
-                className="p-2 rounded bg-[#93000a]/35 border border-[#ffb4ab]/50 text-[#ffb4ab] text-[10px] flex items-start gap-1.5"
+                className="p-2 rounded bg-surface-raised/35 border border-outline/50 text-on-surface-muted text-[10px] flex items-start gap-1.5"
                 role="alert"
               >
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
@@ -808,22 +808,22 @@ export function OperatorStage({
             )}
           </div>
 
-          <div className="flex-1 flex flex-col bg-[#0e0b21] min-h-0">
-            <div className="px-3 py-1.5 bg-[#1c192f] border-b border-[#36324a] flex items-center justify-between shrink-0">
-              <span className="font-[JetBrains_Mono] text-[10px] text-[#d5c4ac] uppercase flex items-center gap-1.5">
-                <Terminal className="w-3 h-3 text-[#4edea3]" />
+          <div className="flex-1 flex flex-col bg-surface min-h-0">
+            <div className="px-3 py-1.5 bg-surface border-b border-outline flex items-center justify-between shrink-0">
+              <span className="font-mono text-[10px] text-on-surface uppercase flex items-center gap-1.5">
+                <Terminal className="w-3 h-3 text-on-surface-muted" />
                 <span>Host &amp; Bidder Audit Log</span>
               </span>
-              <span className="font-[JetBrains_Mono] text-[9px] text-[#9d8f79]">
+              <span className="font-mono text-[9px] text-on-surface-muted">
                 SEQ #{vm.seq}
               </span>
             </div>
             <div
-              className="flex-1 p-2.5 overflow-y-auto custom-scroll font-[JetBrains_Mono] text-[10px] space-y-1.5"
+              className="flex-1 p-2.5 overflow-y-auto custom-scroll font-mono text-[10px] space-y-1.5"
               data-testid="activity-log"
             >
               {vm.log.length === 0 ? (
-                <div className="text-[#9d8f79]">
+                <div className="text-on-surface-muted">
                   Nothing yet. Click &ldquo;Mix &amp; Match Pool + Lists&rdquo; or fill 3 slots to start.
                 </div>
               ) : (
@@ -832,15 +832,15 @@ export function OperatorStage({
                     key={`${entry.ts}-${idx}`}
                     className={`flex items-start gap-1.5 ${
                       entry.kind === 'SOLD'
-                        ? 'text-[#4edea3]'
+                        ? 'text-on-surface-muted'
                         : entry.kind === 'UNSOLD'
-                          ? 'text-[#ffb4ab]'
+                          ? 'text-on-surface-muted'
                           : entry.kind === 'BID'
-                            ? 'text-[#fdb813]'
-                            : 'text-[#d5c4ac]'
+                            ? 'text-on-surface-muted'
+                            : 'text-on-surface'
                     }`}
                   >
-                    <span className="text-[#9d8f79] shrink-0">[{entry.kind}]</span>
+                    <span className="text-on-surface-muted shrink-0">[{entry.kind}]</span>
                     <span>{entry.text}</span>
                   </div>
                 ))
@@ -853,23 +853,23 @@ export function OperatorStage({
       {/* MIX & MATCH 11-FRANCHISE SCOUTING LISTS MODAL */}
       {listsModalOpen && (
         <div
-          className="fixed inset-0 bg-[#0e0b21]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-surface/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="franchise-lists-title"
           data-testid="franchise-lists-modal"
         >
-          <div className="bg-[#1c192f] border-2 border-[#4edea3]/60 rounded-lg max-w-6xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-            <div className="px-5 py-3 bg-[#0e0b21] border-b border-[#504533] flex items-center justify-between shrink-0">
+          <div className="bg-surface border-2 border-outline/60 rounded-lg max-w-6xl w-full max-h-[88vh] flex flex-col  overflow-hidden">
+            <div className="px-5 py-3 bg-surface border-b border-outline flex items-center justify-between shrink-0">
               <div>
                 <h2
                   id="franchise-lists-title"
-                  className="font-[Space_Grotesk] text-lg font-bold text-[#e6defe] flex items-center gap-2"
+                  className="font-display text-lg font-bold text-on-surface flex items-center gap-2"
                 >
-                  <Shuffle className="w-4 h-4 text-[#fdb813]" />
+                  <Shuffle className="w-4 h-4 text-on-surface-muted" />
                   <span>Generated Mix &amp; Match Lists ({vm.franchiseLists.length} Franchises)</span>
                 </h2>
-                <p className="font-[JetBrains_Mono] text-[11px] text-[#9d8f79]">
+                <p className="font-mono text-[11px] text-on-surface-muted">
                   Balanced Mavericks, Capped, and Uncapped player targets per club team (Name · #Jersey · Role)
                 </p>
               </div>
@@ -877,7 +877,7 @@ export function OperatorStage({
                 type="button"
                 onClick={() => setListsModalOpen(false)}
                 aria-label="Close franchise mix lists"
-                className="p-1.5 rounded text-[#9d8f79] hover:text-[#e6defe] hover:bg-[#201d33]"
+                className="p-1.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -889,16 +889,16 @@ export function OperatorStage({
                 return (
                 <div
                   key={fl.teamId}
-                  className="bg-[#141026] border border-[#504533] rounded-lg p-3 flex flex-col gap-2"
+                  className="bg-surface border border-outline rounded-lg p-3 flex flex-col gap-2"
                 >
-                  <div className="flex items-center justify-between gap-2 border-b border-[#2b273e] pb-1.5">
+                  <div className="flex items-center justify-between gap-2 border-b border-outline pb-1.5">
                     <div className="flex items-center gap-1.5 min-w-0">
                       {tm && <TeamLogoBadge team={tm} size="xs" />}
-                      <span className="font-[Space_Grotesk] text-sm font-bold text-[#fdb813] truncate">
+                      <span className="font-display text-sm font-bold text-on-surface-muted truncate">
                         {fl.teamShort} · {fl.teamName}
                       </span>
                     </div>
-                    <span className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79] shrink-0">
+                    <span className="font-mono text-[10px] text-on-surface-muted shrink-0">
                       {fl.paddle}
                     </span>
                   </div>
@@ -906,17 +906,17 @@ export function OperatorStage({
                     {fl.players.map((p) => (
                       <div
                         key={p.id}
-                        className="bg-[#1c192f] border border-[#36324a] rounded px-2 py-1 flex items-center justify-between gap-2"
+                        className="bg-surface border border-outline rounded px-2 py-1 flex items-center justify-between gap-2"
                       >
                         <div className="min-w-0">
-                          <div className="font-[Space_Grotesk] text-xs font-bold text-[#e6defe] truncate">
+                          <div className="font-display text-xs font-bold text-on-surface truncate">
                             {p.name}
                           </div>
-                          <div className="font-[JetBrains_Mono] text-[10px] text-[#4edea3] truncate">
+                          <div className="font-mono text-[10px] text-on-surface-muted truncate">
                             {formatPlayerCardMeta(p)}
                           </div>
                         </div>
-                        <span className="font-[JetBrains_Mono] text-[10px] text-[#ffdb9f] shrink-0">
+                        <span className="font-mono text-[10px] text-on-surface-muted shrink-0">
                           {formatCurrency(p.base)}
                         </span>
                       </div>

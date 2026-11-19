@@ -133,20 +133,20 @@ const HOTLINK_PORTRAITS: Record<string, string> = {
 };
 
 const DECK_ACCENTS: Record<number, { bg: string; ring: string; text: string }> = {
-  1: { bg: 'from-[#2e244d] via-[#1c192f] to-[#0e0b21]', ring: 'border-[#fdb813]/40', text: 'text-[#ffdb9f]' },
-  2: { bg: 'from-[#1f2c4d] via-[#1c192f] to-[#0e0b21]', ring: 'border-[#4f8ef7]/40', text: 'text-[#a8c7ff]' },
-  3: { bg: 'from-[#1a3338] via-[#1c192f] to-[#0e0b21]', ring: 'border-[#4edea3]/40', text: 'text-[#6ffbbe]' },
-  4: { bg: 'from-[#35243b] via-[#1c192f] to-[#0e0b21]', ring: 'border-[#ee7fb8]/40', text: 'text-[#ffd6d8]' },
-  5: { bg: 'from-[#2e2a1f] via-[#1c192f] to-[#0e0b21]', ring: 'border-[#f2c14e]/40', text: 'text-[#ffdea7]' },
-  6: { bg: 'from-[#22243c] via-[#1c192f] to-[#0e0b21]', ring: 'border-[#9b7bf0]/40', text: 'text-[#e6defe]' },
-  7: { bg: 'from-[#242c33] via-[#1c192f] to-[#0e0b21]', ring: 'border-[#3aa6a0]/40', text: 'text-[#a3e8e2]' },
+  1: { bg: 'from-surface-raised via-surface to-surface', ring: 'border-outline/40', text: 'text-on-surface-muted' },
+  2: { bg: 'from-surface-raised via-surface to-surface', ring: 'border-outline/40', text: 'text-on-surface-muted' },
+  3: { bg: 'from-surface-raised via-surface to-surface', ring: 'border-outline/40', text: 'text-on-surface-muted' },
+  4: { bg: 'from-surface-raised via-surface to-surface', ring: 'border-outline/40', text: 'text-on-surface-muted' },
+  5: { bg: 'from-surface-raised via-surface to-surface', ring: 'border-outline/40', text: 'text-on-surface-muted' },
+  6: { bg: 'from-surface-raised via-surface to-surface', ring: 'border-outline/40', text: 'text-on-surface-muted' },
+  7: { bg: 'from-surface-raised via-surface to-surface', ring: 'border-outline/40', text: 'text-on-surface-muted' },
 };
 
 const WIDE_CREST_BACKDROPS: Record<string, string> = {
-  'IPL-T01': 'radial-gradient(circle at 50% 50%, #5c0d25 0%, #560b22 72%, #47081c 100%)', // LSG
-  'IPL-T04': 'radial-gradient(circle at 50% 50%, #0257a6 0%, #014a91 68%, #01356b 100%)', // GT
-  'IPL-T05': 'radial-gradient(circle at 50% 50%, #e7007c 0%, #de0075 72%, #bd0062 100%)', // RR
-  'IPL-T06': 'radial-gradient(circle at 50% 45%, #f54e00 0%, #eb4200 68%, #cc3300 100%)', // SRH
+  'IPL-T01': 'radial-gradient(circle at 50% 50%, var(--color-surface-raised) 0%, var(--color-surface) 72%, var(--color-background) 100%)',
+  'IPL-T04': 'radial-gradient(circle at 50% 50%, var(--color-surface-raised) 0%, var(--color-surface) 68%, var(--color-background) 100%)',
+  'IPL-T05': 'radial-gradient(circle at 50% 50%, var(--color-surface-raised) 0%, var(--color-surface) 72%, var(--color-background) 100%)',
+  'IPL-T06': 'radial-gradient(circle at 50% 45%, var(--color-surface-raised) 0%, var(--color-surface) 68%, var(--color-background) 100%)',
 };
 
 export function isWideCrestFranchise(playerId: string): boolean {

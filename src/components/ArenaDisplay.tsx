@@ -37,7 +37,7 @@ import { StagePlayerCard } from './StagePlayerCard.tsx';
 import { ArenaLivePrice } from './ArenaLivePrice.tsx';
 import { PlayerTeamLogoPill, TeamLogoBadge } from './TeamLogoBadge.tsx';
 import { useAuctionAudioCues } from '../hooks/useAuctionAudioCues.ts';
-import { resolveStageHoldPlayer } from '../utils/stageCard.ts';
+import { resolveStageHoldPlayer } from '../lib/stageCard.ts';
 import {
   DASHBOARD_ROLE_QUOTAS,
   DASHBOARD_SQUAD_TARGET,
@@ -47,7 +47,7 @@ import {
   sortTeamDashboardMetrics,
   type DashboardSortDirection,
   type DashboardSortMetric,
-} from '../utils/arenaDashboard.ts';
+} from '../lib/arenaDashboard.ts';
 
 interface ArenaDisplayProps {
   vm: AuctionViewModel;
@@ -209,13 +209,12 @@ export function ArenaDisplay({
 
   // Build map of player/title ownership for Dashboard All Players Data view
   const ownershipByLotId = useMemo(() => {
-    const map = new Map<string, { teamShort: string; teamName: string; teamColor: string; price: number }>();
+    const map = new Map<string, { teamShort: string; teamName: string; price: number }>();
     for (const t of vm.teams) {
       if (t.titleId) {
         map.set(t.titleId, {
           teamShort: t.short,
           teamName: t.name,
-          teamColor: t.c,
           price: t.titlePrice,
         });
       }
@@ -223,7 +222,6 @@ export function ArenaDisplay({
         map.set(sp.id, {
           teamShort: t.short,
           teamName: t.name,
-          teamColor: t.c,
           price: sp.price,
         });
       }
@@ -304,20 +302,20 @@ export function ArenaDisplay({
   if (!hasArenaAccess) {
     return (
       <div
-        className="w-screen h-screen overflow-hidden flex flex-col bg-[#141026] text-[#e6defe]"
+        className="w-screen h-screen overflow-hidden flex flex-col bg-surface text-on-surface"
         data-testid="arena-pin-gate"
       >
-        <header className="h-12 bg-[#0e0b21] border-b border-[#504533] px-4 flex items-center justify-between gap-2 shrink-0">
+        <header className="h-12 bg-surface border-b border-outline px-4 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onNavigateLanding}
               aria-label="Back to Landing Hub"
-              className="p-1.5 rounded border border-[#504533] bg-[#201d33] hover:border-[#4edea3] text-[#4edea3]"
+              className="p-1.5 rounded border border-outline bg-surface hover:border-outline text-on-surface-muted"
             >
               <Home className="w-3.5 h-3.5" />
             </button>
-            <span className="font-[Space_Grotesk] text-sm font-extrabold uppercase tracking-wider text-[#ffdb9f]">
+            <span className="font-display text-sm font-extrabold uppercase tracking-wider text-on-surface-muted">
               IPL AUCTION // ARENA 1 DISPLAY
             </span>
           </div>
@@ -327,32 +325,32 @@ export function ArenaDisplay({
         <main className="flex-1 flex items-center justify-center p-4">
           <form
             onSubmit={handleArenaPinUnlock}
-            className="w-full max-w-md bg-[#0e0b21] border-2 border-[#4edea3]/60 rounded-xl p-5 shadow-2xl space-y-3.5"
+            className="w-full max-w-md bg-surface border-2 border-outline/60 rounded-xl p-5  space-y-3.5"
           >
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-lg bg-[#00a572]/20 border border-[#4edea3]/50 flex items-center justify-center shrink-0">
-                <Tv className="w-5 h-5 text-[#4edea3]" />
+              <div className="w-10 h-10 rounded-lg bg-surface-raised/20 border border-outline/50 flex items-center justify-center shrink-0">
+                <Tv className="w-5 h-5 text-on-surface-muted" />
               </div>
               <div>
-                <h1 className="font-[Space_Grotesk] text-lg font-extrabold text-[#e6defe] leading-tight">
+                <h1 className="font-display text-lg font-extrabold text-on-surface leading-tight">
                   Arena 1 Sub-Operator Unlock
                 </h1>
-                <p className="font-[JetBrains_Mono] text-[10px] text-[#4edea3]">
+                <p className="font-mono text-[10px] text-on-surface-muted">
                   DISPLAY PIN OR BIDS OP PIN REQUIRED
                 </p>
               </div>
             </div>
 
-            <p className="font-[Inter] text-xs text-[#d5c4ac] leading-relaxed">
+            <p className="font-sans text-xs text-on-surface leading-relaxed">
               Enter the event PIN issued by the Main Operator to display{' '}
-              <strong className="text-[#4edea3]">Arena 1</strong> on this laptop. This grants
+              <strong className="text-on-surface-muted">Arena 1</strong> on this laptop. This grants
               sub-operator display access without full Main Operator controls.
             </p>
 
             {pinError && (
               <div
                 role="alert"
-                className="bg-[#93000a]/35 border border-[#ffb4ab]/60 rounded-lg p-2.5 flex items-start gap-2 font-[JetBrains_Mono] text-[11px] text-[#ffb4ab]"
+                className="bg-error/10 border border-error/40 rounded-md p-2.5 flex items-start gap-2 font-mono text-[11px] text-error"
               >
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{pinError}</span>
@@ -362,7 +360,7 @@ export function ArenaDisplay({
             <div>
               <label
                 htmlFor="arena-subop-pin-input"
-                className="block font-[JetBrains_Mono] text-[10px] text-[#9d8f79] uppercase mb-1"
+                className="block font-mono text-[10px] text-on-surface-muted uppercase mb-1"
               >
                 Enter Sub-Operator PIN
               </label>
@@ -374,7 +372,7 @@ export function ArenaDisplay({
                 placeholder="Enter 6-digit PIN"
                 autoFocus
                 data-testid="arena-pin-input"
-                className="w-full bg-[#141026] border-2 border-[#504533] focus:border-[#4edea3] rounded-lg px-3 py-2 text-base font-[JetBrains_Mono] font-bold tracking-widest text-[#e6defe] focus:outline-none uppercase"
+                className="w-full bg-surface border-2 border-outline focus:border-outline rounded-lg px-3 py-2 text-base font-mono font-bold tracking-widest text-on-surface focus:outline-none uppercase"
               />
             </div>
 
@@ -382,7 +380,7 @@ export function ArenaDisplay({
               <button
                 type="button"
                 onClick={onNavigateLanding}
-                className="px-3.5 py-2 rounded-lg border border-[#504533] text-[#d5c4ac] font-[JetBrains_Mono] text-xs"
+                className="px-3.5 py-2 rounded-lg border border-outline text-on-surface font-mono text-xs"
               >
                 Back to Hub
               </button>
@@ -390,7 +388,7 @@ export function ArenaDisplay({
                 type="submit"
                 disabled={unlocking}
                 data-testid="arena-pin-submit"
-                className="px-4 py-2 rounded-lg bg-[#00a572] hover:bg-[#00a572]/90 text-[#002113] border border-[#4edea3] font-[JetBrains_Mono] text-xs font-extrabold disabled:opacity-50 flex items-center gap-1.5"
+                className="px-4 py-2 rounded-lg bg-surface-raised hover:bg-surface-raised/90 text-on-surface-muted border border-outline font-mono text-xs font-extrabold disabled:opacity-50 flex items-center gap-1.5"
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>{unlocking ? 'Verifying...' : 'Display Arena 1'}</span>
@@ -409,12 +407,12 @@ export function ArenaDisplay({
         onClick={onNavigateLanding}
         aria-label="Back to Landing Hub"
         title="Landing Hub (/)"
-        className="p-1.5 rounded border border-[#504533] bg-[#201d33] hover:border-[#4edea3] text-[#4edea3] transition-colors"
+        className="p-1.5 rounded border border-outline bg-surface hover:border-outline text-on-surface-muted transition-colors"
       >
         <Home className="w-3.5 h-3.5" />
       </button>
 
-      <div className="flex items-center bg-[#1c192f] p-0.5 rounded border border-[#504533]">
+      <div className="flex items-center bg-surface p-0.5 rounded border border-outline">
         <button
           type="button"
           onClick={() => {
@@ -422,10 +420,10 @@ export function ArenaDisplay({
             setArenaView('dashboard');
           }}
           data-testid="arena-tab-dashboard"
-          className={`px-2 py-0.5 rounded font-[JetBrains_Mono] text-[10px] flex items-center gap-1 transition-colors whitespace-nowrap ${
+          className={`px-2 py-0.5 rounded font-mono text-[10px] flex items-center gap-1 transition-colors whitespace-nowrap ${
             !overlayOutcome && arenaView === 'dashboard'
-              ? 'bg-[#fdb813] text-[#271900] font-bold'
-              : 'text-[#d5c4ac] hover:text-[#e6defe]'
+              ? 'bg-primary text-on-primary font-bold'
+              : 'text-on-surface hover:text-on-surface'
           }`}
         >
           <LayoutGrid className="w-3 h-3" />
@@ -438,10 +436,10 @@ export function ArenaDisplay({
             setArenaView('stage');
           }}
           data-testid="arena-tab-stage"
-          className={`px-2 py-0.5 rounded font-[JetBrains_Mono] text-[10px] flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 ${
+          className={`px-2 py-0.5 rounded font-mono text-[10px] flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 ${
             !overlayOutcome && arenaView === 'stage'
-              ? 'bg-[#fdb813] text-[#271900] font-bold'
-              : 'text-[#d5c4ac] hover:text-[#e6defe]'
+              ? 'bg-primary text-on-primary font-bold'
+              : 'text-on-surface hover:text-on-surface'
           }`}
         >
           <Tv className="w-3 h-3" />
@@ -454,10 +452,10 @@ export function ArenaDisplay({
             setArenaView('livePrice');
           }}
           data-testid="arena-tab-live-price"
-          className={`px-2 py-0.5 rounded font-[JetBrains_Mono] text-[10px] flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 ${
+          className={`px-2 py-0.5 rounded font-mono text-[10px] flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 ${
             !overlayOutcome && arenaView === 'livePrice'
-              ? 'bg-[#fdb813] text-[#271900] font-bold'
-              : 'text-[#d5c4ac] hover:text-[#e6defe]'
+              ? 'bg-primary text-on-primary font-bold'
+              : 'text-on-surface hover:text-on-surface'
           }`}
         >
           <Flame className="w-3 h-3" />
@@ -475,7 +473,7 @@ export function ArenaDisplay({
             onNavigateBidsOp();
           }}
           data-testid="arena-to-bids-op"
-          className="px-2 py-1 rounded border border-[#fdb813]/70 bg-[#fdb813]/15 hover:bg-[#fdb813]/25 text-[#fdb813] font-[JetBrains_Mono] text-[10px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap"
+          className="px-2 py-1 rounded border border-outline/70 bg-primary/15 hover:bg-primary/25 text-primary font-mono text-[10px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap"
           title="Open Bids Operator Console"
         >
           <Gavel className="w-3.5 h-3.5" />
@@ -490,7 +488,7 @@ export function ArenaDisplay({
             e.preventDefault();
             onNavigateBid();
           }}
-          className="px-2 py-1 rounded border border-[#4edea3]/60 bg-[#00a572]/15 hover:bg-[#00a572]/25 text-[#4edea3] font-[JetBrains_Mono] text-[10px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap"
+          className="px-2 py-1 rounded border border-outline/60 bg-surface-raised/15 hover:bg-surface-raised/25 text-on-surface-muted font-mono text-[10px] font-bold flex items-center gap-1 transition-colors whitespace-nowrap"
           title="Open User Bidding Console"
         >
           <Users className="w-3.5 h-3.5" />
@@ -501,7 +499,7 @@ export function ArenaDisplay({
       <button
         type="button"
         onClick={onOpenShare}
-        className="px-2 py-1 rounded border border-[#504533] bg-[#201d33] hover:border-[#4edea3] text-[#4edea3] font-[JetBrains_Mono] text-[10px] flex items-center gap-1 whitespace-nowrap"
+        className="px-2 py-1 rounded border border-outline bg-surface hover:border-outline text-on-surface-muted font-mono text-[10px] flex items-center gap-1 whitespace-nowrap"
         title="Share LAN URLs & QR codes"
       >
         <Share2 className="w-3.5 h-3.5" />
@@ -516,7 +514,7 @@ export function ArenaDisplay({
               e.preventDefault();
               onNavigateDeploy();
             }}
-            className="hidden sm:flex p-1.5 rounded border border-[#504533] bg-[#201d33] hover:border-[#4edea3] text-[#d5c4ac] hover:text-[#4edea3] transition-colors"
+            className="hidden sm:flex p-1.5 rounded border border-outline bg-surface hover:border-outline text-on-surface hover:text-on-surface-muted transition-colors"
             title="Deployment Guide & Logo Storage"
             aria-label="Deploy Guide"
           >
@@ -529,7 +527,7 @@ export function ArenaDisplay({
               e.preventDefault();
               onNavigateLogin();
             }}
-            className="hidden sm:flex px-2 py-1 rounded border border-[#504533] bg-[#201d33] hover:border-[#fdb813] text-[#d5c4ac] hover:text-[#ffdb9f] font-[JetBrains_Mono] text-[10px] items-center gap-1 transition-colors whitespace-nowrap"
+            className="hidden sm:flex px-2 py-1 rounded border border-outline bg-surface hover:border-outline text-on-surface hover:text-on-surface-muted font-mono text-[10px] items-center gap-1 transition-colors whitespace-nowrap"
             title="Host Login"
           >
             <LogIn className="w-3.5 h-3.5" />
@@ -543,10 +541,10 @@ export function ArenaDisplay({
               onNavigateOperator();
             }}
             data-testid="arena-operator-link"
-            className="px-2 py-1 rounded border border-[#504533] bg-[#201d33] hover:border-[#fdb813] text-[#ffdb9f] font-[JetBrains_Mono] text-[10px] flex items-center gap-1 transition-colors whitespace-nowrap"
+            className="px-2 py-1 rounded border border-outline bg-surface hover:border-outline text-on-surface-muted font-mono text-[10px] flex items-center gap-1 transition-colors whitespace-nowrap"
             title="Switch to Host / Operator Queue Desk"
           >
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#fdb813]" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-on-surface-muted" />
             <span>Operator</span>
           </a>
         </>
@@ -558,7 +556,7 @@ export function ArenaDisplay({
             onToast?.('Exited Sub-Operator Arena 1 session');
           }}
           data-testid="arena-exit-pin"
-          className="px-2 py-1 rounded border border-[#ffb4ab]/50 bg-[#93000a]/25 hover:bg-[#93000a]/45 text-[#ffb4ab] font-[JetBrains_Mono] text-[10px] font-bold flex items-center gap-1 whitespace-nowrap"
+          className="px-2 py-1 rounded border border-outline/50 bg-surface-raised/25 hover:bg-surface-raised/45 text-on-surface-muted font-mono text-[10px] font-bold flex items-center gap-1 whitespace-nowrap"
           title="Exit Sub-Operator Display Session"
         >
           <LogOut className="w-3 h-3" />
@@ -583,25 +581,25 @@ export function ArenaDisplay({
 
     return (
       <div
-        className="w-screen h-screen overflow-hidden bg-[#0e0b21] text-[#e6defe] flex flex-col justify-between select-none scanline-grid relative"
+        className="w-screen h-screen overflow-hidden bg-surface text-on-surface flex flex-col justify-between select-none scanline-grid relative"
         data-testid="arena-overlay"
         data-outcome={overlayOutcome.t}
       >
-        <header className="bg-[#0e0b21] text-[#ffdb9f] flex justify-between items-center w-full px-5 py-2 border-b border-[#504533] z-40 shrink-0 gap-3">
+        <header className="bg-surface text-on-surface-muted flex justify-between items-center w-full px-5 py-2 border-b border-outline z-40 shrink-0 gap-3">
           <div className="flex items-center gap-3">
             <span
-              className={`w-2.5 h-2.5 rounded-full ${isSold ? 'bg-[#4edea3]' : 'bg-[#ffb4ab]'}`}
-              style={{ boxShadow: isSold ? '0 0 8px #4edea3' : '0 0 8px #ffb4ab' }}
+              className={`w-2.5 h-2.5 rounded-full ${isSold ? 'bg-surface-raised' : 'bg-surface-raised'}`}
+              style={{ boxShadow: isSold ? '0 0 8px var(--color-live)' : 'none' }}
             />
-            <span className="font-[Space_Grotesk] text-lg uppercase tracking-wider font-bold text-[#ffdb9f] whitespace-nowrap">
+            <span className="font-display text-lg uppercase tracking-wider font-bold text-on-surface-muted whitespace-nowrap">
               IPL AUCTION OPS // ARENA
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="hidden lg:flex items-center gap-2 bg-[#93000a]/40 border border-[#ffb4ab]/50 px-3 py-1 rounded">
-              <Gavel className="w-4 h-4 text-[#ffb4ab]" />
-              <span className="font-[JetBrains_Mono] text-xs text-[#ffb4ab] font-bold tracking-wider">
+            <div className="hidden lg:flex items-center gap-2 bg-surface-raised/40 border border-outline/50 px-3 py-1 rounded">
+              <Gavel className="w-4 h-4 text-on-surface-muted" />
+              <span className="font-mono text-xs text-on-surface-muted font-bold tracking-wider">
                 {isSold ? 'HAMMER DOWN // SOLD CONFIRMED' : 'TIME EXPIRED // LOT UNSOLD'}
               </span>
             </div>
@@ -612,7 +610,7 @@ export function ArenaDisplay({
         <main className="relative z-20 flex-1 flex flex-col items-center justify-center px-6 py-4">
           <div
             className={`absolute w-[680px] h-[320px] rounded-full blur-[120px] pointer-events-none ${
-              isSold ? 'bg-[#00a572]/25' : 'bg-[#93000a]/25'
+              isSold ? 'bg-surface-raised/25' : 'bg-surface-raised/25'
             }`}
           />
 
@@ -621,25 +619,25 @@ export function ArenaDisplay({
               <div className="flex items-center gap-3 mb-1">
                 <span
                   className={`h-px w-16 bg-gradient-to-r from-transparent ${
-                    isSold ? 'to-[#4edea3]' : 'to-[#ffb4ab]'
+                    isSold ? 'to-surface-raised' : 'to-surface-raised'
                   }`}
                 />
                 <span
-                  className={`font-[JetBrains_Mono] text-xs font-bold tracking-[0.3em] uppercase ${
-                    isSold ? 'text-[#4edea3]' : 'text-[#ffb4ab]'
+                  className={`font-mono text-xs font-bold tracking-[0.3em] uppercase ${
+                    isSold ? 'text-on-surface-muted' : 'text-on-surface-muted'
                   }`}
                 >
                   OFFICIAL ARENA HAMMER CONFIRMATION
                 </span>
                 <span
                   className={`h-px w-16 bg-gradient-to-l from-transparent ${
-                    isSold ? 'to-[#4edea3]' : 'to-[#ffb4ab]'
+                    isSold ? 'to-surface-raised' : 'to-surface-raised'
                   }`}
                 />
               </div>
               <h1
-                className={`text-6xl lg:text-7xl leading-[0.88] font-[JetBrains_Mono] font-black tracking-[-0.04em] uppercase ${
-                  isSold ? 'text-[#4edea3] text-glow-emerald' : 'text-[#ffb4ab] text-glow-madder'
+                className={`text-6xl lg:text-7xl leading-[0.88] font-mono font-black tracking-[-0.04em] uppercase ${
+                  isSold ? 'text-on-surface-muted text-glow-emerald' : 'text-on-surface-muted text-glow-madder'
                 }`}
               >
                 {isSold ? 'SOLD' : 'UNSOLD'}
@@ -647,14 +645,14 @@ export function ArenaDisplay({
             </div>
 
             <div
-              className={`w-full bg-[#1c192f]/95 backdrop-blur-md border-2 rounded-lg p-4 box-glow-active relative overflow-hidden ${
-                isSold ? 'border-[#4edea3]/70' : 'border-[#ffb4ab]/65'
+              className={`w-full bg-surface/95 backdrop-blur-md border-2 rounded-lg p-4 box-glow-active relative overflow-hidden ${
+                isSold ? 'border-outline/70' : 'border-outline/65'
               }`}
             >
               <div className="grid grid-cols-12 gap-4 items-center">
-                <div className="col-span-12 lg:col-span-4 flex items-center gap-3 lg:border-r border-[#504533]/60 lg:pr-3">
+                <div className="col-span-12 lg:col-span-4 flex items-center gap-3 lg:border-r border-outline/60 lg:pr-3">
                   <div
-                    className="relative w-20 h-20 rounded border border-[#9d8f79] shrink-0 overflow-hidden"
+                    className="relative w-20 h-20 rounded border border-outline shrink-0 overflow-hidden"
                     data-testid={overlayOutcome.p.os ? 'overseas-player-80x80' : 'sold-player-80x80'}
                   >
                     <PlayerPortrait
@@ -665,19 +663,19 @@ export function ArenaDisplay({
                     />
                   </div>
                   <div className="flex flex-col justify-center min-w-0">
-                    <div className="inline-flex items-center gap-1.5 bg-[#201d33] px-2 py-0.5 rounded border border-[#504533] w-fit">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#fdb813]" />
-                      <span className="font-[JetBrains_Mono] text-[10px] text-[#ffdb9f] uppercase font-semibold">
+                    <div className="inline-flex items-center gap-1.5 bg-surface px-2 py-0.5 rounded border border-outline w-fit">
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+                      <span className="font-mono text-[10px] text-on-surface-muted uppercase font-semibold">
                         {overlayOutcome.p.deckName} · {overlayOutcome.p.id}
                       </span>
                     </div>
-                    <h2 className="font-[Space_Grotesk] text-xl font-bold text-[#e6defe] tracking-tight leading-tight mt-1.5">
+                    <h2 className="font-display text-xl font-bold text-on-surface tracking-tight leading-tight mt-1.5">
                       {overlayOutcome.p.name.toUpperCase()}
                     </h2>
-                    <div className="font-[JetBrains_Mono] text-xs text-[#4edea3] mt-1 font-bold">
+                    <div className="font-mono text-xs text-on-surface-muted mt-1 font-bold">
                       {formatPlayerCardMeta(overlayOutcome.p)}
                     </div>
-                    <div className="flex items-center gap-2 pt-1 font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+                    <div className="flex items-center gap-2 pt-1 font-mono text-[10px] text-on-surface-muted">
                       <span>{overlayOutcome.p.country}</span>
                       <span>·</span>
                       <span>OVR {overlayOutcome.p.ovr}</span>
@@ -685,39 +683,39 @@ export function ArenaDisplay({
                   </div>
                 </div>
 
-                <div className="col-span-12 lg:col-span-4 flex flex-col justify-center lg:border-r border-[#504533]/60 lg:pr-3">
-                  <div className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79] mb-1 uppercase tracking-wider">
+                <div className="col-span-12 lg:col-span-4 flex flex-col justify-center lg:border-r border-outline/60 lg:pr-3">
+                  <div className="font-mono text-[10px] text-on-surface-muted mb-1 uppercase tracking-wider">
                     {isSold ? 'ACQUIRED BY FRANCHISE' : 'DISPOSITION STATUS'}
                   </div>
                   {isSold && buyer ? (
                     <>
-                      <div className="bg-[#0e0b21] border border-[#504533] p-2.5 rounded flex items-center gap-2.5 relative overflow-hidden">
+                      <div className="bg-surface border border-outline p-2.5 rounded flex items-center gap-2.5 relative overflow-hidden">
                         <TeamLogoBadge team={buyer} size="md" />
                         <div className="min-w-0">
-                          <span className="font-[Space_Grotesk] text-sm text-[#e6defe] font-bold block leading-tight">
+                          <span className="font-display text-sm text-on-surface font-bold block leading-tight">
                             {buyer.name.toUpperCase()}
                           </span>
-                          <span className="font-[JetBrains_Mono] text-[10px] text-[#fdb813] font-semibold uppercase tracking-wider">
+                          <span className="font-mono text-[10px] text-on-surface-muted font-semibold uppercase tracking-wider">
                             {buyer.slotLabel.toUpperCase()} · PADDLE {buyer.paddle}
                             {buyer.titleSubFranchise ? ` · ${buyer.titleSubFranchise}` : ''}
                           </span>
                         </div>
                         <div
                           className="absolute right-0 top-0 bottom-0 w-1.5"
-                          style={{ backgroundColor: buyer.c }}
+                          style={{ backgroundColor: 'var(--color-primary)' }}
                         />
                       </div>
-                      <div className="mt-1.5 flex items-center justify-between bg-[#2b273e]/70 px-2.5 py-1 rounded border border-[#504533]/50 font-[JetBrains_Mono] text-[10px]">
-                        <span className="text-[#d5c4ac]">TEAM CODE:</span>
-                        <span className="text-[#e6defe] font-bold">{buyer.short}</span>
+                      <div className="mt-1.5 flex items-center justify-between bg-surface/70 px-2.5 py-1 rounded border border-outline/50 font-mono text-[10px]">
+                        <span className="text-on-surface">TEAM CODE:</span>
+                        <span className="text-on-surface font-bold">{buyer.short}</span>
                       </div>
                     </>
                   ) : (
-                    <div className="bg-[#0e0b21] border border-[#ffb4ab]/40 p-2.5 rounded">
-                      <span className="font-[Space_Grotesk] text-sm text-[#ffb4ab] font-bold block">
+                    <div className="bg-surface border border-outline/40 p-2.5 rounded">
+                      <span className="font-display text-sm text-on-surface-muted font-bold block">
                         NO BIDS PLACED
                       </span>
-                      <span className="font-[JetBrains_Mono] text-[10px] text-[#d5c4ac] mt-1 block">
+                      <span className="font-mono text-[10px] text-on-surface mt-1 block">
                         Returned to Unsold Pool
                       </span>
                     </div>
@@ -726,32 +724,32 @@ export function ArenaDisplay({
 
                 <div className="col-span-12 lg:col-span-4 flex flex-col justify-center">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79] uppercase tracking-wider">
+                    <span className="font-mono text-[10px] text-on-surface-muted uppercase tracking-wider">
                       {isSold ? 'FINAL WINNING BID' : 'RESERVE BASE PRICE'}
                     </span>
-                    <span className="font-[JetBrains_Mono] text-[10px] bg-[#36324a] px-1.5 py-0.5 text-[#fdb813] rounded border border-[#504533]">
+                    <span className="font-mono text-[10px] bg-surface-raised px-1.5 py-0.5 text-on-surface-muted rounded border border-outline">
                       LOT CLOSED
                     </span>
                   </div>
 
                   <div className="flex items-baseline gap-2">
                     <span
-                      className={`font-[JetBrains_Mono] text-4xl font-bold tracking-tight leading-none ${
-                        isSold ? 'text-[#fdb813] text-glow-gold' : 'text-[#ffb4ab]'
+                      className={`font-mono text-4xl font-bold tracking-tight leading-none ${
+                        isSold ? 'text-on-surface-muted text-glow-gold' : 'text-on-surface-muted'
                       }`}
                     >
                       ₹ {formatLakhs(finalPrice)}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 mt-2 font-[JetBrains_Mono] text-[11px]">
-                    <span className="text-[#d5c4ac]">
+                  <div className="flex items-center gap-2 mt-2 font-mono text-[11px]">
+                    <span className="text-on-surface">
                       BASE: {formatCurrency(overlayOutcome.p.base)}
                     </span>
                     {isSold && (
                       <>
-                        <span className="text-[#504533]">|</span>
-                        <span className="text-[#4edea3] font-bold bg-[#201d33] px-1.5 py-0.5 rounded border border-[#4edea3]/30">
+                        <span className="text-on-surface-muted">|</span>
+                        <span className="text-on-surface-muted font-bold bg-surface px-1.5 py-0.5 rounded border border-outline/30">
                           +{formatCurrency(jump)} ({mult}x)
                         </span>
                       </>
@@ -763,18 +761,18 @@ export function ArenaDisplay({
           </div>
         </main>
 
-        <footer className="h-12 bg-[#0e0b21] border-t border-[#504533] px-5 flex items-center justify-between z-30 font-[JetBrains_Mono] text-xs text-[#d5c4ac]">
-          <div className="flex items-center gap-2 bg-[#201d33] px-2.5 py-1 rounded border border-[#504533]">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#4edea3]" />
-            <span className="text-[#e6defe] font-bold">
+        <footer className="h-12 bg-surface border-t border-outline px-5 flex items-center justify-between z-30 font-mono text-xs text-on-surface">
+          <div className="flex items-center gap-2 bg-surface px-2.5 py-1 rounded border border-outline">
+            <CheckCircle2 className="w-3.5 h-3.5 text-on-surface-muted" />
+            <span className="text-on-surface font-bold">
               {isSold ? 'SOLD AT HAMMER' : 'PASSED TO UNSOLD POOL'}
             </span>
           </div>
           <div className="flex items-center gap-3">
             {nextUp && (
-              <div className="hidden md:flex items-center gap-2 bg-[#2b273e] px-3 py-1 rounded border border-[#9d8f79]">
-                <span className="text-[#fdb813] font-bold">ON DECK:</span>
-                <span className="text-[#e6defe] font-semibold">
+              <div className="hidden md:flex items-center gap-2 bg-surface px-3 py-1 rounded border border-outline">
+                <span className="text-on-surface-muted font-bold">ON DECK:</span>
+                <span className="text-on-surface font-semibold">
                   {nextUp.name.toUpperCase()} ({formatPlayerCardMeta(nextUp)})
                 </span>
               </div>
@@ -782,7 +780,7 @@ export function ArenaDisplay({
             <button
               type="button"
               onClick={() => setOverlayOutcome(null)}
-              className="px-3 py-1 rounded bg-[#36324a] hover:bg-[#504533] text-[#ffdb9f] font-bold"
+              className="px-3 py-1 rounded bg-surface-raised hover:bg-surface-raised text-on-surface-muted font-bold"
             >
               Continue
             </button>
@@ -802,50 +800,50 @@ export function ArenaDisplay({
 
     return (
       <div
-        className="w-screen h-screen overflow-hidden flex flex-col bg-[#0b1020] text-[#e6defe] select-none"
+        className="w-screen h-screen overflow-hidden flex flex-col bg-surface text-on-surface select-none"
         data-testid="arena-live"
       >
-        <header className="bg-[#0e0b21] text-[#ffdb9f] flex justify-between items-center w-full px-3.5 py-1.5 border-b border-[#504533] shrink-0 z-30 gap-2">
+        <header className="bg-surface text-on-surface-muted flex justify-between items-center w-full px-3.5 py-1.5 border-b border-outline shrink-0 z-30 gap-2">
           <div className="flex items-center gap-2 shrink-0">
-            <div className="flex items-center gap-1.5 bg-[#2b273e] px-2 py-1 rounded border border-[#504533] whitespace-nowrap">
+            <div className="flex items-center gap-1.5 bg-surface px-2 py-1 rounded border border-outline whitespace-nowrap">
               <span
                 className={`w-2 h-2 rounded-full shrink-0 ${
-                  isLive ? 'bg-[#ffb4ab]' : connected ? 'bg-[#4edea3]' : 'bg-[#9d8f79]'
+                  isLive ? 'bg-surface-raised' : connected ? 'bg-surface-raised' : 'bg-surface-raised'
                 }`}
               />
-              <span className="font-[Space_Grotesk] text-xs uppercase tracking-wider text-[#ffdb9f] font-bold">
+              <span className="font-display text-xs uppercase tracking-wider text-on-surface-muted font-bold">
                 IPL AUCTION // ARENA STAGE
               </span>
             </div>
-            <div className="px-2 py-1 bg-[#36324a] rounded border border-[#504533] whitespace-nowrap">
-              <span className="font-[JetBrains_Mono] text-[10px] text-[#ffdea7] uppercase tracking-wider">
+            <div className="px-2 py-1 bg-surface-raised rounded border border-outline whitespace-nowrap">
+              <span className="font-mono text-[10px] text-on-surface-muted uppercase tracking-wider">
                 {CATEGORY_LABEL[stagePlayer.category]}
               </span>
             </div>
-            <span className="hidden xl:inline-flex items-center gap-1.5 px-2 py-1 rounded bg-[#141b30] border border-[#3a4d74] font-[JetBrains_Mono] text-[10px] text-[#9ec5ff]">
+            <span className="hidden xl:inline-flex items-center gap-1.5 px-2 py-1 rounded bg-surface border border-outline font-mono text-[10px] text-on-surface-muted">
               <span>{stagePlayer.id}</span>
               <span>·</span>
-              <span className="text-[#4edea3] font-bold">
+              <span className="text-on-surface-muted font-bold">
                 OS {remainingOverseasSlots}/{totalOverseasCapacity}
               </span>
             </span>
           </div>
 
-          <div className="hidden lg:flex items-center gap-2.5 bg-[#1c192f] px-3.5 py-1 rounded border border-[#fdb813]/40 whitespace-nowrap">
+          <div className="hidden lg:flex items-center gap-2.5 bg-surface px-3.5 py-1 rounded border border-outline/40 whitespace-nowrap">
             {isLive ? (
               <>
                 <span
-                  className={`inline-flex items-center gap-1.5 font-[JetBrains_Mono] text-sm font-black tabular-nums ${
-                    isUrgent ? 'text-[#ffb4ab] animate-pulse' : 'text-[#4edea3]'
+                  className={`inline-flex items-center gap-1.5 font-mono text-sm font-black tabular-nums ${
+                    isUrgent ? 'text-on-surface-muted animate-pulse' : 'text-on-surface-muted'
                   }`}
                   data-testid="arena-countdown"
                 >
                   <Clock className="w-4 h-4 shrink-0" />
                   <span>{formatClock(remainingSec)}</span>
                 </span>
-                <span className="text-[#504533]">|</span>
+                <span className="text-on-surface-muted">|</span>
                 <span
-                  className="font-[JetBrains_Mono] text-sm text-[#fdb813] font-extrabold tracking-wider tabular-nums"
+                  className="font-mono text-sm text-on-surface-muted font-extrabold tracking-wider tabular-nums"
                   data-testid="arena-price"
                 >
                   ₹ {formatLakhs(lot!.price)}
@@ -853,8 +851,8 @@ export function ArenaDisplay({
               </>
             ) : (
               <>
-                <Terminal className="w-4 h-4 text-[#fdb813] shrink-0" />
-                <span className="font-[JetBrains_Mono] text-sm text-[#fdb813] font-extrabold tracking-wider">
+                <Terminal className="w-4 h-4 text-on-surface-muted shrink-0" />
+                <span className="font-mono text-sm text-on-surface-muted font-extrabold tracking-wider">
                   {stagePlayer.id} // {stagePlayer.name.toUpperCase()}
                 </span>
               </>
@@ -865,12 +863,12 @@ export function ArenaDisplay({
             <div
               className={`hidden sm:flex items-center gap-1 px-2 py-1 rounded border whitespace-nowrap ${
                 connected
-                  ? 'bg-[#00a572]/20 border-[#00a572] text-[#4edea3]'
-                  : 'bg-[#93000a]/30 border-[#ffb4ab] text-[#ffb4ab]'
+                  ? 'bg-live/10 border-live/40 text-live'
+                  : 'bg-surface-raised/30 border-outline text-on-surface-muted'
               }`}
             >
               <Wifi className="w-3 h-3" />
-              <span className="font-[JetBrains_Mono] text-[10px] font-bold">
+              <span className="font-mono text-[10px] font-bold">
                 {isLive ? 'LIVE' : stageHold.holdMode === 'sold' ? 'HOLD' : 'READY'}
               </span>
             </div>
@@ -878,7 +876,7 @@ export function ArenaDisplay({
           </div>
         </header>
 
-        <main className="flex-1 min-h-0 p-2 sm:p-3 flex items-center justify-center overflow-hidden bg-[#0b1020]">
+        <main className="flex-1 min-h-0 p-2 sm:p-3 flex items-center justify-center overflow-hidden bg-surface">
           <div
             className="w-full h-full flex items-center justify-center"
             style={{ containerType: 'size' }}
@@ -909,18 +907,18 @@ export function ArenaDisplay({
 
     return (
       <div
-        className="w-screen h-screen overflow-hidden flex flex-col bg-[#090d1b] text-[#e6defe] select-none"
+        className="w-screen h-screen overflow-hidden flex flex-col bg-background text-on-surface select-none"
         data-testid="arena-live-price-shell"
       >
-        <header className="bg-[#0e0b21] text-[#ffdb9f] flex justify-between items-center w-full px-3.5 py-1.5 border-b border-[#504533] shrink-0 z-30 gap-2">
+        <header className="bg-surface text-on-surface-muted flex justify-between items-center w-full px-3.5 py-1.5 border-b border-outline shrink-0 z-30 gap-2">
           <div className="flex items-center gap-2.5 shrink-0">
-            <span className="font-[Space_Grotesk] text-xs uppercase tracking-wider text-[#ffdb9f] font-bold whitespace-nowrap">
+            <span className="font-display text-xs uppercase tracking-wider text-on-surface-muted font-bold whitespace-nowrap">
               IPL AUCTION // LIVE PRICE
             </span>
-            <span className="hidden md:inline-flex items-center gap-1.5 font-[JetBrains_Mono] text-[10px] text-[#9ec5ff] whitespace-nowrap">
+            <span className="hidden md:inline-flex items-center gap-1.5 font-mono text-[10px] text-on-surface-muted whitespace-nowrap">
               <span>{vm.counts.sold}/{vm.counts.playersTotal} Sold</span>
               <span aria-hidden="true">·</span>
-              <span className="text-[#4edea3] font-bold">
+              <span className="text-on-surface-muted font-bold">
                 OS {remainingOverseasSlots}/{totalOverseasCapacity}
               </span>
             </span>
@@ -930,12 +928,12 @@ export function ArenaDisplay({
             <div
               className={`hidden sm:flex items-center gap-1 px-2 py-1 rounded border whitespace-nowrap ${
                 connected
-                  ? 'bg-[#00a572]/20 border-[#00a572] text-[#4edea3]'
-                  : 'bg-[#93000a]/30 border-[#ffb4ab] text-[#ffb4ab]'
+                  ? 'bg-live/10 border-live/40 text-live'
+                  : 'bg-surface-raised/30 border-outline text-on-surface-muted'
               }`}
             >
               <Wifi className="w-3 h-3" />
-              <span className="font-[JetBrains_Mono] text-[10px] font-bold">
+              <span className="font-mono text-[10px] font-bold">
                 {isLive ? 'BIDDING LIVE' : 'STANDBY'}
               </span>
             </div>
@@ -959,21 +957,21 @@ export function ArenaDisplay({
   // =========================================================================
   return (
     <div
-      className="w-screen h-screen overflow-hidden flex flex-col bg-[#141026] text-[#e6defe] select-none"
+      className="w-screen h-screen overflow-hidden flex flex-col bg-surface text-on-surface select-none"
       data-testid="arena-dashboard"
     >
-      <header className="flex justify-between items-center w-full px-3.5 py-2 border-b border-[#504533] bg-[#0e0b21] shrink-0 gap-2">
+      <header className="flex justify-between items-center w-full px-3.5 py-2 border-b border-outline bg-surface shrink-0 gap-2">
         <div className="flex items-center gap-2 min-w-0 shrink-0">
-          <div className="flex items-center gap-1.5 bg-[#201d33] px-2 py-1 rounded border border-[#504533] whitespace-nowrap shrink-0">
+          <div className="flex items-center gap-1.5 bg-surface px-2 py-1 rounded border border-outline whitespace-nowrap shrink-0">
             <span
-              className={`w-2 h-2 rounded-full shrink-0 ${connected ? 'bg-[#4edea3]' : 'bg-[#ffb4ab]'}`}
-              style={{ boxShadow: connected ? '0 0 8px #4edea3' : 'none' }}
+              className={`w-2 h-2 rounded-full shrink-0 ${connected ? 'bg-live' : 'bg-outline'}`}
+              style={{ boxShadow: connected ? '0 0 8px var(--color-live)' : 'none' }}
             />
-            <span className="font-[JetBrains_Mono] text-[10px] font-bold text-[#4edea3] uppercase tracking-wider">
+            <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${lot ? 'text-live' : 'text-on-surface-muted'}`}>
               {lot ? 'LOT LIVE' : connected ? 'ARENA' : 'SYNC'}
             </span>
           </div>
-          <h1 className="font-[Space_Grotesk] text-sm uppercase tracking-wider text-[#ffdb9f] font-bold whitespace-nowrap">
+          <h1 className="font-display text-sm uppercase tracking-wider text-on-surface-muted font-bold whitespace-nowrap">
             IPL AUCTION // ARENA DASHBOARD
           </h1>
         </div>
@@ -982,7 +980,7 @@ export function ArenaDisplay({
           <button
             type="button"
             onClick={() => setArenaView('stage')}
-            className="hidden lg:flex items-center gap-1.5 bg-[#fdb813]/20 border border-[#fdb813] px-2.5 py-1 rounded font-[JetBrains_Mono] text-[11px] font-bold text-[#fdb813] whitespace-nowrap max-w-[360px] truncate"
+            className="hidden lg:flex items-center gap-1.5 bg-primary/20 border border-outline px-2.5 py-1 rounded font-mono text-[11px] font-bold text-on-surface-muted whitespace-nowrap max-w-[360px] truncate"
           >
             <Radio className="w-3 h-3 shrink-0" />
             <span className="truncate">
@@ -993,9 +991,9 @@ export function ArenaDisplay({
           <button
             type="button"
             onClick={() => setArenaView('stage')}
-            className="hidden lg:flex items-center gap-1.5 bg-[#201d33] border border-[#504533] hover:border-[#fdb813] px-2.5 py-1 rounded font-[JetBrains_Mono] text-[10px] text-[#d5c4ac] whitespace-nowrap max-w-[320px] truncate"
+            className="hidden lg:flex items-center gap-1.5 bg-surface border border-outline hover:border-outline px-2.5 py-1 rounded font-mono text-[10px] text-on-surface whitespace-nowrap max-w-[320px] truncate"
           >
-            <Tv className="w-3 h-3 text-[#fdb813] shrink-0" />
+            <Tv className="w-3 h-3 text-on-surface-muted shrink-0" />
             <span className="truncate">
               STAGE HOLD: {stageHold.player.name}
             </span>
@@ -1006,15 +1004,15 @@ export function ArenaDisplay({
       </header>
 
       {/* Most Recent Player Sold Spotlight + Stage & OS Summary */}
-      <section className="w-full bg-[#1c192f] border-b border-[#504533] px-4 py-2 flex items-center justify-between gap-3 shrink-0 flex-wrap">
+      <section className="w-full bg-surface border-b border-outline px-4 py-2 flex items-center justify-between gap-3 shrink-0 flex-wrap">
         {/* Most Recent Sale Banner */}
         <div
-          className="flex items-center gap-2.5 bg-[#141026] border border-[#fdb813]/55 rounded-lg px-3 py-1.5 min-w-0 max-w-full lg:max-w-[480px]"
+          className="flex items-center gap-2.5 bg-surface border border-outline/55 rounded-lg px-3 py-1.5 min-w-0 max-w-full lg:max-w-[480px]"
           data-testid="dashboard-recent-sold"
         >
           {vm.last ? (
             <>
-              <div className="w-9 h-9 rounded border border-[#fdb813]/60 overflow-hidden shrink-0 bg-[#1c192f]">
+              <div className="w-9 h-9 rounded border border-outline/60 overflow-hidden shrink-0 bg-surface">
                 <PlayerPortrait
                   player={vm.last.p}
                   teamShort={recentOutcomeTeam?.short}
@@ -1023,20 +1021,20 @@ export function ArenaDisplay({
                 />
               </div>
               <div className="min-w-0">
-                <div className="flex items-center gap-1.5 font-[JetBrains_Mono] text-[9px] uppercase">
+                <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase">
                   <span
                     className={`font-black ${
-                      vm.last.t === 'SOLD' ? 'text-[#4edea3]' : 'text-[#ffb4ab]'
+                      vm.last.t === 'SOLD' ? 'text-live' : 'text-on-surface-muted'
                     }`}
                   >
                     {vm.last.t === 'SOLD' ? '★ MOST RECENT SOLD' : 'MOST RECENT PASSED'}
                   </span>
-                  <span className="text-[#9d8f79]">· {vm.last.p.deckName}</span>
+                  <span className="text-on-surface-muted">· {vm.last.p.deckName}</span>
                 </div>
-                <div className="font-[Space_Grotesk] text-xs font-extrabold text-[#e6defe] truncate">
+                <div className="font-display text-xs font-extrabold text-on-surface truncate">
                   {vm.last.p.name}
                   {vm.last.t === 'SOLD' && recentOutcomeTeam && (
-                    <span className="text-[#fdb813] font-[JetBrains_Mono] text-[11px] ml-1.5">
+                    <span className="text-on-surface-muted font-mono text-[11px] ml-1.5">
                       → {recentOutcomeTeam.name} ({recentOutcomeTeam.short}
                       {recentOutcomeTeam.titleSubFranchise
                         ? ` · Sub: ${recentOutcomeTeam.titleSubFranchise.split(' · ')[0]}`
@@ -1048,8 +1046,8 @@ export function ArenaDisplay({
               </div>
             </>
           ) : (
-            <div className="flex items-center gap-2 font-[JetBrains_Mono] text-[11px] text-[#d5c4ac]">
-              <Gavel className="w-4 h-4 text-[#fdb813]" />
+            <div className="flex items-center gap-2 font-mono text-[11px] text-on-surface">
+              <Gavel className="w-4 h-4 text-on-surface-muted" />
               <span>No players sold yet — waiting for opening hammer</span>
             </div>
           )}
@@ -1057,16 +1055,16 @@ export function ArenaDisplay({
 
         {/* Live Counts + Sub-Tab Switcher (Teams & Decks | All Players Data) */}
         <div className="flex items-center gap-3 flex-wrap">
-          <div className="flex items-center gap-3 font-[JetBrains_Mono] text-xs">
-            <span className="text-[#fdb813] font-bold">
+          <div className="flex items-center gap-3 font-mono text-xs">
+            <span className="text-on-surface-muted font-bold">
               {vm.counts.titlesSold}/{vm.counts.titlesTotal} TITLES
             </span>
-            <span className="text-[#4edea3] font-bold">
+            <span className="text-on-surface-muted font-bold">
               {vm.counts.sold}/{vm.counts.playersTotal} SOLD
             </span>
-            <span className="text-[#ffafb4] font-bold">{vm.counts.unsold} UNSOLD</span>
+            <span className="text-on-surface-muted font-bold">{vm.counts.unsold} UNSOLD</span>
             <span
-              className="px-2 py-0.5 rounded bg-[#00a572]/15 border border-[#4edea3]/40 text-[#4edea3] font-bold flex items-center gap-1"
+              className="px-2 py-0.5 rounded bg-surface-raised/15 border border-outline/40 text-on-surface-muted font-bold flex items-center gap-1"
               data-testid="arena-overseas-counter"
             >
               <Globe2 className="w-3 h-3" />
@@ -1074,15 +1072,15 @@ export function ArenaDisplay({
             </span>
           </div>
 
-          <div className="flex items-center bg-[#141026] p-0.5 rounded-lg border border-[#504533]">
+          <div className="flex items-center bg-surface p-0.5 rounded-lg border border-outline">
             <button
               type="button"
               onClick={() => setDashTab('teams')}
               data-testid="dash-subtab-teams"
-              className={`px-2.5 py-1 rounded font-[JetBrains_Mono] text-[10px] font-bold flex items-center gap-1 transition-colors ${
+              className={`px-2.5 py-1 rounded font-mono text-[10px] font-bold flex items-center gap-1 transition-colors ${
                 dashTab === 'teams'
-                  ? 'bg-[#fdb813] text-[#271900]'
-                  : 'text-[#d5c4ac] hover:text-[#e6defe]'
+                  ? 'bg-primary text-on-primary'
+                  : 'text-on-surface hover:text-on-surface'
               }`}
             >
               <BarChart3 className="w-3 h-3" />
@@ -1092,10 +1090,10 @@ export function ArenaDisplay({
               type="button"
               onClick={() => setDashTab('players')}
               data-testid="dash-subtab-players"
-              className={`px-2.5 py-1 rounded font-[JetBrains_Mono] text-[10px] font-bold flex items-center gap-1 transition-colors ${
+              className={`px-2.5 py-1 rounded font-mono text-[10px] font-bold flex items-center gap-1 transition-colors ${
                 dashTab === 'players'
-                  ? 'bg-[#fdb813] text-[#271900]'
-                  : 'text-[#d5c4ac] hover:text-[#e6defe]'
+                  ? 'bg-primary text-on-primary'
+                  : 'text-on-surface hover:text-on-surface'
               }`}
             >
               <Layers className="w-3 h-3" />
@@ -1107,11 +1105,11 @@ export function ArenaDisplay({
 
       {/* Decks 0–7 Summary + On-Deck Strip */}
       <div
-        className="w-full bg-[#141026] border-b border-[#504533]/70 px-4 py-1.5 flex items-center justify-between gap-3 overflow-x-auto shrink-0"
+        className="w-full bg-surface border-b border-outline/70 px-4 py-1.5 flex items-center justify-between gap-3 overflow-x-auto shrink-0"
         data-testid="dashboard-decks-strip"
       >
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79] font-bold uppercase mr-1">
+          <span className="font-mono text-[10px] text-on-surface-muted font-bold uppercase mr-1">
             DECKS:
           </span>
           {vm.decks.map((d) => (
@@ -1122,14 +1120,14 @@ export function ArenaDisplay({
                 setDashTab('players');
                 setDashDeckFilter(d.deck);
               }}
-              className={`px-2 py-0.5 rounded border font-[JetBrains_Mono] text-[10px] transition-colors whitespace-nowrap ${
+              className={`px-2 py-0.5 rounded border font-mono text-[10px] transition-colors whitespace-nowrap ${
                 dashTab === 'players' && dashDeckFilter === d.deck
-                  ? 'bg-[#fdb813] text-[#271900] border-[#fdb813] font-bold'
-                  : 'bg-[#1c192f] border-[#504533] text-[#d5c4ac] hover:border-[#fdb813]'
+                  ? 'bg-primary text-on-primary border-outline font-bold'
+                  : 'bg-surface border-outline text-on-surface hover:border-outline'
               }`}
             >
               <span>D{d.deck} {d.name.split(' ')[0]}</span>
-              <span className="ml-1 text-[#4edea3] font-bold">
+              <span className="ml-1 text-on-surface-muted font-bold">
                 {d.sold}/{d.total}
               </span>
             </button>
@@ -1137,14 +1135,14 @@ export function ArenaDisplay({
         </div>
 
         {upcomingStrip.length > 0 && (
-          <div className="hidden xl:flex items-center gap-1.5 font-[JetBrains_Mono] text-[10px] shrink-0">
-            <span className="text-[#9d8f79] font-bold">ON DECK:</span>
+          <div className="hidden xl:flex items-center gap-1.5 font-mono text-[10px] shrink-0">
+            <span className="text-on-surface-muted font-bold">ON DECK:</span>
             {upcomingStrip.slice(0, 3).map((q, idx) => (
               <span
                 key={q.id}
-                className="px-2 py-0.5 rounded bg-[#1c192f] border border-[#504533] text-[#e6defe]"
+                className="px-2 py-0.5 rounded bg-surface border border-outline text-on-surface"
               >
-                <strong className="text-[#fdb813]">#{idx + 1}</strong> {q.name}
+                <strong className="text-on-surface-muted">#{idx + 1}</strong> {q.name}
               </span>
             ))}
           </div>
@@ -1156,30 +1154,30 @@ export function ArenaDisplay({
         <main className="flex-1 flex flex-col min-h-0 overflow-hidden">
           {/* Leaderboard Criteria Progress & Two-Way Sorting Controls */}
           <div
-            className="w-full bg-[#19152c] border-b border-[#504533] px-3.5 py-2 flex items-center justify-between gap-2.5 flex-wrap shrink-0"
+            className="w-full bg-surface border-b border-outline px-3.5 py-2 flex items-center justify-between gap-2.5 flex-wrap shrink-0"
             data-testid="dashboard-leaderboard-controls"
           >
-            <div className="flex items-center gap-2 flex-wrap font-[JetBrains_Mono] text-[10px]">
-              <span className="px-2 py-1 rounded bg-[#141026] border border-[#504533] text-[#ffdb9f] font-bold">
+            <div className="flex items-center gap-2 flex-wrap font-mono text-[10px]">
+              <span className="px-2 py-1 rounded bg-surface border border-outline text-on-surface-muted font-bold">
                 RULE: {DASHBOARD_SQUAD_TARGET} PLAYERS · BAT {DASHBOARD_ROLE_QUOTAS.bat} | BOWL {DASHBOARD_ROLE_QUOTAS.bowl} | AR {DASHBOARD_ROLE_QUOTAS.ar} | WK {DASHBOARD_ROLE_QUOTAS.wk}
               </span>
               <span
                 className={`px-2 py-1 rounded border font-bold ${
                   criteriaSummary.fullMetCount === criteriaSummary.totalTeams
-                    ? 'bg-[#00a572]/25 border-[#4edea3] text-[#4edea3]'
-                    : 'bg-[#141026] border-[#4edea3]/45 text-[#4edea3]'
+                    ? 'bg-surface-raised/25 border-outline text-on-surface-muted'
+                    : 'bg-surface border-outline/45 text-on-surface-muted'
                 }`}
                 data-testid="dashboard-criteria-counter"
               >
                 {criteriaSummary.fullMetCount}/{criteriaSummary.totalTeams} TEAMS COMPLETE
               </span>
-              <span className="hidden sm:inline-block px-2 py-1 rounded bg-[#141026] border border-[#504533] text-[#d5c4ac]">
+              <span className="hidden sm:inline-block px-2 py-1 rounded bg-surface border border-outline text-on-surface">
                 {criteriaSummary.roleMetCount}/{criteriaSummary.totalTeams} ROLES MET
               </span>
             </div>
 
-            <div className="flex items-center gap-1.5 flex-wrap font-[JetBrains_Mono] text-[10px]">
-              <span className="text-[#9d8f79] font-bold uppercase mr-0.5">SORT:</span>
+            <div className="flex items-center gap-1.5 flex-wrap font-mono text-[10px]">
+              <span className="text-on-surface-muted font-bold uppercase mr-0.5">SORT:</span>
               {(
                 [
                   ['overall', 'Overall Score'],
@@ -1198,8 +1196,8 @@ export function ArenaDisplay({
                     data-testid={`dash-sort-${key}`}
                     className={`px-2.5 py-1 rounded border font-bold flex items-center gap-1 transition-colors whitespace-nowrap ${
                       active
-                        ? 'bg-[#fdb813] text-[#271900] border-[#fdb813]'
-                        : 'bg-[#141026] text-[#d5c4ac] border-[#504533] hover:border-[#fdb813]'
+                        ? 'bg-primary text-on-primary border-outline'
+                        : 'bg-surface text-on-surface border-outline hover:border-outline'
                     }`}
                   >
                     <span>{label}</span>
@@ -1224,7 +1222,7 @@ export function ArenaDisplay({
                     ? 'Sorted Highest to Lowest. Click to sort Lowest to Highest'
                     : 'Sorted Lowest to Highest. Click to sort Highest to Lowest'
                 }
-                className="px-2.5 py-1 rounded border border-[#4edea3]/60 bg-[#00a572]/15 hover:bg-[#00a572]/25 text-[#4edea3] font-bold flex items-center gap-1 transition-colors whitespace-nowrap"
+                className="px-2.5 py-1 rounded border border-outline/60 bg-surface-raised/15 hover:bg-surface-raised/25 text-on-surface-muted font-bold flex items-center gap-1 transition-colors whitespace-nowrap"
               >
                 {dashSortDir === 'desc' ? (
                   <>
@@ -1251,33 +1249,33 @@ export function ArenaDisplay({
                 <section
                   key={t.id}
                   data-testid={`dashboard-team-${t.id}`}
-                  className="bg-[#0e0b21] border border-[#504533] rounded-lg flex flex-col overflow-hidden h-[292px]"
+                  className="bg-surface border border-outline rounded-lg flex flex-col overflow-hidden h-[292px]"
                 >
-                  <div className="p-2 bg-[#1c192f] border-b border-[#504533] relative shrink-0 space-y-1.5">
+                  <div className="p-2 bg-surface border-b border-outline relative shrink-0 space-y-1.5">
                     <div
                       className="absolute left-0 top-0 bottom-0 w-1"
-                      style={{ backgroundColor: t.c }}
+                      style={{ backgroundColor: 'var(--color-primary)' }}
                     />
 
                     {/* Team Identity + Rank + 12-Player & OS Counters */}
                     <div className="flex items-center justify-between gap-1.5 pl-1">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="px-1 py-0.5 rounded bg-[#141026] border border-[#504533] font-[JetBrains_Mono] text-[9px] font-bold text-[#fdb813] tabular-nums shrink-0">
+                        <span className="px-1 py-0.5 rounded bg-surface border border-outline font-mono text-[9px] font-bold text-on-surface-muted tabular-nums shrink-0">
                           #{rankIdx + 1}
                         </span>
                         <TeamLogoBadge team={t} size="xs" />
                         <div className="min-w-0">
-                          <h2 className="font-[Space_Grotesk] text-xs font-bold text-[#e6defe] truncate leading-tight">
+                          <h2 className="font-display text-xs font-bold text-on-surface truncate leading-tight">
                             {t.name}
                           </h2>
-                          <div className="font-[JetBrains_Mono] text-[9px] text-[#9d8f79] flex items-center gap-1 truncate">
+                          <div className="font-mono text-[9px] text-on-surface-muted flex items-center gap-1 truncate">
                             <span>{t.paddle}</span>
                             {t.titleSubFranchise ? (
-                              <span className="text-[#4edea3] font-bold truncate">
+                              <span className="text-on-surface-muted font-bold truncate">
                                 · Sub: {t.titleSubFranchise.split(' · ')[0]}
                               </span>
                             ) : t.titleId ? (
-                              <span className="text-[#fdb813] font-bold flex items-center gap-0.5">
+                              <span className="text-on-surface-muted font-bold flex items-center gap-0.5">
                                 · <Crown className="w-2.5 h-2.5" /> {t.short}
                               </span>
                             ) : null}
@@ -1286,13 +1284,13 @@ export function ArenaDisplay({
                       </div>
                       <div className="text-right shrink-0">
                         <div
-                          className={`font-[JetBrains_Mono] text-[11px] font-bold tabular-nums ${
-                            m.fullCriterionMet ? 'text-[#4edea3]' : 'text-[#ffdb9f]'
+                          className={`font-mono text-[11px] font-bold tabular-nums ${
+                            m.fullCriterionMet ? 'text-on-surface-muted' : 'text-on-surface-muted'
                           }`}
                         >
                           {m.squadCount}/{DASHBOARD_SQUAD_TARGET}
                         </div>
-                        <div className="font-[JetBrains_Mono] text-[9px] text-[#9d8f79] tabular-nums">
+                        <div className="font-mono text-[9px] text-on-surface-muted tabular-nums">
                           OS {t.os}/{vm.cfg.os}
                         </div>
                       </div>
@@ -1303,25 +1301,25 @@ export function ArenaDisplay({
                       className="pl-1 space-y-1"
                       data-testid={`team-progress-${t.id}`}
                     >
-                      <div className="flex items-center justify-between gap-1.5 font-[JetBrains_Mono] text-[9px]">
+                      <div className="flex items-center justify-between gap-1.5 font-mono text-[9px]">
                         <span
                           className={`truncate font-semibold ${
                             m.fullCriterionMet
-                              ? 'text-[#4edea3]'
+                              ? 'text-on-surface-muted'
                               : m.roleCriterionMet
-                                ? 'text-[#ffdb9f]'
-                                : 'text-[#d5c4ac]'
+                                ? 'text-on-surface-muted'
+                                : 'text-on-surface'
                           }`}
                           title={m.missingSummary}
                         >
                           {m.missingSummary}
                         </span>
-                        <span className="text-[#9d8f79] font-bold tabular-nums shrink-0">
+                        <span className="text-on-surface-muted font-bold tabular-nums shrink-0">
                           {m.progressPct}%
                         </span>
                       </div>
                       <div
-                        className="w-full h-1.5 rounded-full bg-[#141026] border border-[#504533]/70 overflow-hidden"
+                        className="w-full h-1.5 rounded-full bg-surface border border-outline/70 overflow-hidden"
                         role="progressbar"
                         aria-label={`${t.name} 12-player progress`}
                         aria-valuenow={m.squadCount}
@@ -1331,10 +1329,10 @@ export function ArenaDisplay({
                         <div
                           className={`h-full transition-all duration-300 ${
                             m.fullCriterionMet
-                              ? 'bg-[#4edea3]'
+                              ? 'bg-surface-raised'
                               : m.squadCount > 0
-                                ? 'bg-[#fdb813]'
-                                : 'bg-[#504533]/40'
+                                ? 'bg-primary'
+                                : 'bg-surface-raised/40'
                           }`}
                           style={{ width: `${m.progressPct}%` }}
                         />
@@ -1343,7 +1341,7 @@ export function ArenaDisplay({
 
                     {/* Live Squad Composition Breakdown: BAT | BOWL | AR | WK */}
                     <div
-                      className="pl-1 flex items-center justify-between gap-1 font-[JetBrains_Mono] text-[9px]"
+                      className="pl-1 flex items-center justify-between gap-1 font-mono text-[9px]"
                       data-testid={`team-roles-${t.id}`}
                     >
                       {(
@@ -1361,8 +1359,8 @@ export function ArenaDisplay({
                             title={`${code}: ${count} bought (mandatory min ${req})`}
                             className={`flex-1 text-center px-1 py-0.5 rounded border tabular-nums font-bold ${
                               met
-                                ? 'bg-[#00a572]/20 border-[#4edea3]/60 text-[#4edea3]'
-                                : 'bg-[#141026] border-[#504533] text-[#ffdb9f]'
+                                ? 'bg-surface-raised/20 border-outline/60 text-on-surface-muted'
+                                : 'bg-surface border-outline text-on-surface-muted'
                             }`}
                           >
                             {code}: {count}
@@ -1370,13 +1368,13 @@ export function ArenaDisplay({
                         );
                       })}
                       {m.fullCriterionMet && (
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#4edea3] shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-on-surface-muted shrink-0" />
                       )}
                     </div>
 
                     {/* Team Average Ratings & Composite Overall Score */}
                     <div
-                      className="pl-1 grid grid-cols-4 gap-1 font-[JetBrains_Mono] text-[9px]"
+                      className="pl-1 grid grid-cols-4 gap-1 font-mono text-[9px]"
                       data-testid={`team-ratings-${t.id}`}
                     >
                       {(
@@ -1393,8 +1391,8 @@ export function ArenaDisplay({
                             key={metricKey}
                             className={`rounded border px-1 py-0.5 text-center tabular-nums ${
                               active
-                                ? 'bg-[#fdb813]/15 border-[#fdb813]/80 text-[#fdb813]'
-                                : 'bg-[#141026]/90 border-[#504533]/70 text-[#d5c4ac]'
+                                ? 'bg-primary/15 border-outline/80 text-on-surface-muted'
+                                : 'bg-surface/90 border-outline/70 text-on-surface'
                             }`}
                           >
                             <span className="block text-[8px] opacity-80 leading-none">
@@ -1411,7 +1409,7 @@ export function ArenaDisplay({
 
                   <div className="flex-1 overflow-y-auto custom-scroll p-2 space-y-1.5">
                     {t.squad.length === 0 ? (
-                      <div className="h-full flex flex-col items-center justify-center text-center p-2 font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+                      <div className="h-full flex flex-col items-center justify-center text-center p-2 font-mono text-[10px] text-on-surface-muted">
                         <span>No players acquired yet</span>
                         <span className="text-[9px] opacity-75 mt-0.5">
                           {t.titleId
@@ -1423,20 +1421,20 @@ export function ArenaDisplay({
                       t.squad.map((p) => (
                         <div
                           key={p.id}
-                          className="bg-[#1c192f]/80 border border-[#36324a] rounded px-2.5 py-1.5 flex items-center justify-between gap-2"
+                          className="bg-surface/80 border border-outline rounded px-2.5 py-1.5 flex items-center justify-between gap-2"
                         >
                           <div className="flex items-center gap-2 min-w-0">
                             <PlayerTeamLogoPill teamShort={t.short} teamName={t.name} size="sm" />
                             <div className="min-w-0">
-                              <div className="font-[Space_Grotesk] text-xs font-bold text-[#e6defe] truncate">
+                              <div className="font-display text-xs font-bold text-on-surface truncate">
                                 {p.name}
                               </div>
-                              <div className="font-[JetBrains_Mono] text-[10px] text-[#4edea3] truncate">
+                              <div className="font-mono text-[10px] text-on-surface-muted truncate">
                                 {formatPlayerCardMeta(p)}
                               </div>
                             </div>
                           </div>
-                          <span className="font-[JetBrains_Mono] text-[11px] font-bold text-[#fdb813] shrink-0">
+                          <span className="font-mono text-[11px] font-bold text-on-surface-muted shrink-0">
                             {formatCurrency(p.price)}
                           </span>
                         </div>
@@ -1454,15 +1452,15 @@ export function ArenaDisplay({
           className="flex-1 flex flex-col min-h-0 overflow-hidden p-3 gap-2.5"
           data-testid="dashboard-all-players"
         >
-          <div className="bg-[#0e0b21] border border-[#504533] rounded-lg px-3 py-2 flex items-center justify-between gap-2 flex-wrap shrink-0">
+          <div className="bg-surface border border-outline rounded-lg px-3 py-2 flex items-center justify-between gap-2 flex-wrap shrink-0">
             <div className="flex items-center gap-1 flex-wrap">
               <button
                 type="button"
                 onClick={() => setDashDeckFilter('ALL')}
-                className={`px-2 py-1 rounded font-[JetBrains_Mono] text-[10px] font-bold border ${
+                className={`px-2 py-1 rounded font-mono text-[10px] font-bold border ${
                   dashDeckFilter === 'ALL'
-                    ? 'bg-[#fdb813] text-[#271900] border-[#fdb813]'
-                    : 'bg-[#1c192f] text-[#d5c4ac] border-[#504533]'
+                    ? 'bg-primary text-on-primary border-outline'
+                    : 'bg-surface text-on-surface border-outline'
                 }`}
               >
                 All ({players.length})
@@ -1472,10 +1470,10 @@ export function ArenaDisplay({
                   key={d.deck}
                   type="button"
                   onClick={() => setDashDeckFilter(d.deck)}
-                  className={`px-2 py-1 rounded font-[JetBrains_Mono] text-[10px] font-bold border ${
+                  className={`px-2 py-1 rounded font-mono text-[10px] font-bold border ${
                     dashDeckFilter === d.deck
-                      ? 'bg-[#fdb813] text-[#271900] border-[#fdb813]'
-                      : 'bg-[#1c192f] text-[#d5c4ac] border-[#504533]'
+                      ? 'bg-primary text-on-primary border-outline'
+                      : 'bg-surface text-on-surface border-outline'
                   }`}
                 >
                   D{d.deck}: {d.name} ({d.sold}/{d.total})
@@ -1484,21 +1482,21 @@ export function ArenaDisplay({
             </div>
 
             <div className="relative w-64">
-              <Search className="w-3.5 h-3.5 text-[#9d8f79] absolute left-2.5 top-2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-on-surface-muted absolute left-2.5 top-2 pointer-events-none" />
               <input
                 type="text"
                 value={dashQuery}
                 onChange={(e) => setDashQuery(e.target.value)}
                 placeholder="Search player, role, deck, team..."
                 aria-label="Filter all players data"
-                className="w-full bg-[#141026] border border-[#504533] rounded pl-8 pr-2.5 py-1 text-xs text-[#e6defe] placeholder:text-[#9d8f79] font-[JetBrains_Mono] focus:outline-none focus:border-[#fdb813]"
+                className="w-full bg-surface border border-outline rounded pl-8 pr-2.5 py-1 text-xs text-on-surface placeholder:text-on-surface-muted font-mono focus:outline-none focus:border-outline"
               />
             </div>
           </div>
 
-          <div className="flex-1 bg-[#0e0b21] border border-[#504533] rounded-lg overflow-auto custom-scroll">
-            <table className="w-full text-left border-collapse font-[JetBrains_Mono] text-xs">
-              <thead className="sticky top-0 bg-[#201d33] border-b border-[#504533] text-[10px] text-[#9d8f79] z-10">
+          <div className="flex-1 bg-surface border border-outline rounded-lg overflow-auto custom-scroll">
+            <table className="w-full text-left border-collapse font-mono text-xs">
+              <thead className="sticky top-0 bg-surface border-b border-outline text-[10px] text-on-surface-muted z-10">
                 <tr>
                   <th className="py-2 px-3">LOT</th>
                   <th className="py-2 px-3">PLAYER / FRANCHISE</th>
@@ -1511,69 +1509,69 @@ export function ArenaDisplay({
                   <th className="py-2 px-3 text-right">TEAM / PRICE</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#504533]/50">
+              <tbody className="divide-y divide-outline/50">
                 {filteredDashboardPlayers.map((p) => {
                   const st = vm.status[p.id];
                   const isLiveLot = lot?.p.id === p.id;
                   const owner = ownershipByLotId.get(p.id);
                   return (
-                    <tr key={p.id} className="hover:bg-[#1c192f] transition-colors">
-                      <td className="py-1.5 px-3 text-[#9d8f79]">{p.id}</td>
+                    <tr key={p.id} className="hover:bg-surface transition-colors">
+                      <td className="py-1.5 px-3 text-on-surface-muted">{p.id}</td>
                       <td className="py-1.5 px-3">
-                        <span className="font-[Space_Grotesk] font-bold text-[#e6defe]">
+                        <span className="font-display font-bold text-on-surface">
                           {p.name}
                         </span>
                         {p.titleTheme?.subFranchise && (
-                          <span className="ml-1.5 text-[10px] text-[#4edea3]">
+                          <span className="ml-1.5 text-[10px] text-on-surface-muted">
                             ({p.titleTheme.subFranchise})
                           </span>
                         )}
                       </td>
-                      <td className="py-1.5 px-3 text-[#d5c4ac]">
+                      <td className="py-1.5 px-3 text-on-surface">
                         D{p.deck} · {p.deckName}
                       </td>
-                      <td className="py-1.5 px-3 text-[#d5c4ac]">
+                      <td className="py-1.5 px-3 text-on-surface">
                         {p.isTitle ? 'Franchise Title' : formatRole(p.role)}
                       </td>
                       <td className="py-1.5 px-3">
                         <span
                           className={`px-1.5 py-0.2 rounded border text-[10px] ${
                             p.os
-                              ? 'bg-[#00a572]/15 border-[#4edea3]/50 text-[#4edea3]'
-                              : 'bg-[#201d33] border-[#504533] text-[#ffdb9f]'
+                              ? 'bg-surface-raised/15 border-outline/50 text-on-surface-muted'
+                              : 'bg-surface border-outline text-on-surface-muted'
                           }`}
                         >
                           {p.os ? `OS (${p.cc})` : p.cc}
                         </span>
                       </td>
-                      <td className="py-1.5 px-3 text-center text-[#fdb813] font-bold">{p.ovr}</td>
-                      <td className="py-1.5 px-3 text-right text-[#d5c4ac]">
+                      <td className="py-1.5 px-3 text-center text-on-surface-muted font-bold">{p.ovr}</td>
+                      <td className="py-1.5 px-3 text-right text-on-surface">
                         {formatCurrency(p.base)}
                       </td>
                       <td className="py-1.5 px-3 text-center">
                         {isLiveLot ? (
-                          <span className="px-2 py-0.5 rounded bg-[#fdb813]/20 border border-[#fdb813] text-[#fdb813] text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded bg-live/10 border border-live/40 text-live text-[10px] font-bold">
                             LIVE
                           </span>
                         ) : st === 'sold' ? (
-                          <span className="px-2 py-0.5 rounded bg-[#00a572]/20 border border-[#4edea3]/50 text-[#4edea3] text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded bg-live/10 border border-live/40 text-live text-[10px] font-bold">
                             SOLD
                           </span>
                         ) : st === 'unsold' ? (
-                          <span className="px-2 py-0.5 rounded bg-[#93000a]/30 border border-[#ffb4ab]/50 text-[#ffb4ab] text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded bg-surface-raised/30 border border-outline/50 text-on-surface-muted text-[10px] font-bold">
                             UNSOLD
                           </span>
                         ) : (
-                          <span className="text-[#9d8f79] text-[10px]">PENDING</span>
+                          <span className="text-on-surface-muted text-[10px]">PENDING</span>
                         )}
                       </td>
                       <td className="py-1.5 px-3 text-right">
                         {owner ? (
-                          <span className="font-bold text-[#fdb813]">
+                          <span className="font-bold text-on-surface-muted">
                             {owner.teamShort} · {formatCurrency(owner.price)}
                           </span>
                         ) : (
-                          <span className="text-[#9d8f79]">—</span>
+                          <span className="text-on-surface-muted">—</span>
                         )}
                       </td>
                     </tr>
@@ -1585,18 +1583,18 @@ export function ArenaDisplay({
         </main>
       )}
 
-      <footer className="h-9 bg-[#0e0b21] border-t border-[#504533] px-5 flex items-center justify-between shrink-0 font-[JetBrains_Mono] text-[11px] text-[#d5c4ac]">
+      <footer className="h-9 bg-surface border-t border-outline px-5 flex items-center justify-between shrink-0 font-mono text-[11px] text-on-surface">
         <div className="flex items-center gap-2">
-          <Verified className="w-3.5 h-3.5 text-[#4edea3]" />
-          <span className="text-[#e6defe] font-semibold">
+          <Verified className="w-3.5 h-3.5 text-on-surface-muted" />
+          <span className="text-on-surface font-semibold">
             {connected ? 'ARENA DASHBOARD LIVE' : 'RECONNECTING'}
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[#9d8f79] font-bold">
+          <span className="text-on-surface-muted font-bold">
             MANUAL FUNDS MODE · DASHBOARD &amp; STAGE SEPARATED
           </span>
-          <span className="bg-[#201d33] px-2 py-0.5 rounded border border-[#504533] text-[#ffdb9f] font-bold">
+          <span className="bg-surface px-2 py-0.5 rounded border border-outline text-on-surface-muted font-bold">
             CLUB EVENT EDITION
           </span>
         </div>

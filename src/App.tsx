@@ -434,9 +434,9 @@ function AuctionAppShell() {
 
   if (!vm) {
     return (
-      <div className="w-screen h-screen bg-[#141026] text-[#e6defe] flex flex-col items-center justify-center gap-3">
-        <div className="w-10 h-10 rounded-full border-2 border-[#fdb813] border-t-transparent animate-spin" />
-        <div className="font-[JetBrains_Mono] text-xs text-[#ffdb9f] tracking-widest uppercase">
+      <div className="w-screen h-screen bg-surface text-on-surface flex flex-col items-center justify-center gap-3">
+        <div className="w-10 h-10 rounded-full border-2 border-outline border-t-transparent animate-spin" />
+        <div className="font-mono text-xs text-on-surface-muted tracking-widest uppercase">
           Connecting to IPL Auction Engine...
         </div>
       </div>
@@ -444,7 +444,7 @@ function AuctionAppShell() {
   }
 
   return (
-    <div className="w-screen h-screen overflow-hidden flex flex-col bg-[#141026] text-[#e6defe] relative">
+    <div className="w-screen h-screen overflow-hidden flex flex-col bg-surface text-on-surface relative">
       {route === 'landing' ? (
         <LandingPage
           vm={vm}
@@ -598,15 +598,15 @@ function AuctionAppShell() {
           role="status"
           aria-live="polite"
           data-testid="operator-toast"
-          className="fixed bottom-12 right-4 z-50 max-w-md bg-[#1c192f] border border-[#fdb813] text-[#ffdb9f] px-3.5 py-2.5 rounded shadow-2xl flex items-center gap-2.5 font-[JetBrains_Mono] text-xs"
+          className="fixed bottom-12 right-4 z-50 max-w-md bg-surface border border-outline text-on-surface-muted px-3.5 py-2.5 rounded  flex items-center gap-2.5 font-mono text-xs"
         >
-          <AlertCircle className="w-4 h-4 text-[#fdb813] shrink-0" />
+          <AlertCircle className="w-4 h-4 text-on-surface-muted shrink-0" />
           <span className="flex-1">{toast}</span>
           <button
             type="button"
             onClick={() => setToast(null)}
             aria-label="Dismiss notification"
-            className="text-[#9d8f79] hover:text-[#e6defe]"
+            className="text-on-surface-muted hover:text-on-surface"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -616,33 +616,33 @@ function AuctionAppShell() {
       {/* Operator PIN Modal */}
       {pinModalOpen && (
         <div
-          className="fixed inset-0 bg-[#0e0b21]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-surface/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="pin-dialog-title"
         >
           <form
             onSubmit={handleSavePin}
-            className="bg-[#1c192f] border border-[#fdb813]/70 rounded-lg max-w-sm w-full p-5 shadow-2xl"
+            className="bg-surface border border-outline/70 rounded-lg max-w-sm w-full p-5 "
           >
             <div className="flex items-center justify-between mb-2">
               <h3
                 id="pin-dialog-title"
-                className="font-[Space_Grotesk] text-lg font-bold text-[#e6defe] flex items-center gap-2"
+                className="font-display text-lg font-bold text-on-surface flex items-center gap-2"
               >
-                <KeyRound className="w-4 h-4 text-[#fdb813]" />
+                <KeyRound className="w-4 h-4 text-on-surface-muted" />
                 <span>Operator PIN</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setPinModalOpen(false)}
                 aria-label="Close PIN modal"
-                className="text-[#9d8f79] hover:text-[#e6defe]"
+                className="text-on-surface-muted hover:text-on-surface"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-xs text-[#d5c4ac] mb-3">
+            <p className="text-xs text-on-surface mb-3">
               Enter the server operator PIN if PIN protection is active. Stored locally in this browser.
             </p>
             <input
@@ -651,7 +651,7 @@ function AuctionAppShell() {
               onChange={(e) => setPinInput(e.target.value)}
               placeholder="Enter operator PIN"
               autoFocus
-              className="w-full bg-[#141026] border border-[#504533] rounded px-3 py-2 text-sm text-[#e6defe] font-[JetBrains_Mono] focus:outline-none focus:border-[#fdb813]"
+              className="w-full bg-surface border border-outline rounded px-3 py-2 text-sm text-on-surface font-mono focus:outline-none focus:border-outline"
             />
             <div className="flex justify-end gap-2 mt-4">
               {savedPin && (
@@ -668,7 +668,7 @@ function AuctionAppShell() {
                     setPinModalOpen(false);
                     showToast('Operator PIN cleared');
                   }}
-                  className="px-3 py-1.5 rounded border border-[#ffb4ab]/40 text-[#ffb4ab] font-[JetBrains_Mono] text-xs mr-auto"
+                  className="px-3 py-1.5 rounded border border-error/40 text-error font-mono text-xs mr-auto"
                 >
                   Clear PIN
                 </button>
@@ -676,13 +676,13 @@ function AuctionAppShell() {
               <button
                 type="button"
                 onClick={() => setPinModalOpen(false)}
-                className="px-3 py-1.5 rounded border border-[#504533] text-[#d5c4ac] font-[JetBrains_Mono] text-xs"
+                className="px-3 py-1.5 rounded border border-outline text-on-surface font-mono text-xs"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 rounded bg-[#fdb813] text-[#271900] font-[JetBrains_Mono] text-xs font-bold"
+                className="px-4 py-1.5 rounded bg-primary text-on-primary font-mono text-xs font-bold"
               >
                 Save PIN
               </button>
@@ -694,30 +694,30 @@ function AuctionAppShell() {
       {/* Hotkey Guide Modal */}
       {guideModalOpen && (
         <div
-          className="fixed inset-0 bg-[#0e0b21]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-surface/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="guide-dialog-title"
         >
-          <div className="bg-[#1c192f] border border-[#504533] rounded-lg max-w-lg w-full p-5 shadow-2xl">
+          <div className="bg-surface border border-outline rounded-lg max-w-lg w-full p-5 ">
             <div className="flex items-center justify-between mb-3">
               <h3
                 id="guide-dialog-title"
-                className="font-[Space_Grotesk] text-lg font-bold text-[#e6defe] flex items-center gap-2"
+                className="font-display text-lg font-bold text-on-surface flex items-center gap-2"
               >
-                <Keyboard className="w-4 h-4 text-[#fdb813]" />
+                <Keyboard className="w-4 h-4 text-on-surface-muted" />
                 <span>Club Auction Screens &amp; Shortcuts</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setGuideModalOpen(false)}
                 aria-label="Close hotkey guide"
-                className="text-[#9d8f79] hover:text-[#e6defe]"
+                className="text-on-surface-muted hover:text-on-surface"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-2 font-[JetBrains_Mono] text-xs">
+            <div className="grid grid-cols-2 gap-2 font-mono text-xs">
               {[
                 ['N (Operator)', 'Send next lot from Up Next queue to Arena'],
                 ['/ (Operator)', 'Focus player/title search & queue picker'],
@@ -728,10 +728,10 @@ function AuctionAppShell() {
               ].map(([key, desc]) => (
                 <div
                   key={key}
-                  className="bg-[#201d33] border border-[#504533] rounded px-3 py-2 flex flex-col gap-0.5"
+                  className="bg-surface border border-outline rounded px-3 py-2 flex flex-col gap-0.5"
                 >
-                  <span className="text-[#fdb813] font-bold">{key}</span>
-                  <span className="text-[#d5c4ac] text-[11px]">{desc}</span>
+                  <span className="text-on-surface-muted font-bold">{key}</span>
+                  <span className="text-on-surface text-[11px]">{desc}</span>
                 </div>
               ))}
             </div>
@@ -739,7 +739,7 @@ function AuctionAppShell() {
               <button
                 type="button"
                 onClick={() => setGuideModalOpen(false)}
-                className="px-4 py-1.5 rounded bg-[#fdb813] text-[#271900] font-[JetBrains_Mono] text-xs font-bold"
+                className="px-4 py-1.5 rounded bg-primary text-on-primary font-mono text-xs font-bold"
               >
                 Done (Esc)
               </button>

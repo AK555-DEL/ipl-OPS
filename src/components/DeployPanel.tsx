@@ -14,8 +14,8 @@ import {
 } from 'lucide-react';
 import type { AuctionViewModel } from '../auction/types.ts';
 import { useAuth } from '../contexts/AuthContext.tsx';
-import { FIREBASE_PROJECT_ID } from '../firebase.ts';
-import { type AuctionAudioCue, triggerAuctionCue } from '../utils/soundFx.ts';
+import { FIREBASE_PROJECT_ID } from '../lib/firebase.ts';
+import { type AuctionAudioCue, triggerAuctionCue } from '../lib/soundFx.ts';
 
 interface DeployPanelProps {
   vm: AuctionViewModel;
@@ -51,7 +51,7 @@ npm run dev`,
       'Use the Share modal for auto-detected LAN IPv4 addresses and QR codes.',
       'Optional host PIN guard: PIN=1234 npm run start.',
     ],
-    files: ['server.ts', 'package.json', 'data/events.json'],
+    files: ['server/index.ts', 'package.json', 'data/events.json'],
   },
   firebase: {
     title: 'Firebase Hosting, Google Auth & Firestore Rules',
@@ -76,11 +76,11 @@ npx firebase-tools deploy --only hosting,firestore:rules --project ${FIREBASE_PR
 npm run build
 vercel --prod`,
     notes: [
-      'vercel.json rewrites /api/(.*) to api/index.ts (createApp from server.ts).',
+      'vercel.json rewrites /api/(.*) to api/index.ts (createApp from server/index.ts).',
       'Add your *.vercel.app domain to Firebase Authorized Domains for Host Sign-In.',
       'Use Local LAN or Cloud Run for persistent multi-device SSE auctions.',
     ],
-    files: ['vercel.json', 'api/index.ts', 'server.ts'],
+    files: ['vercel.json', 'api/index.ts', 'server/index.ts'],
   },
 };
 
@@ -114,17 +114,17 @@ export function DeployPanel({ vm, onNavigateLogin, onToast }: DeployPanelProps) 
   return (
     <div className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3">
       {/* LEFT (7 cols): Deployment Targets & Commands */}
-      <section className="lg:col-span-7 bg-[#0e0b21] border border-[#504533] rounded-xl p-3 flex flex-col gap-2.5">
-        <div className="flex items-center justify-between flex-wrap gap-2 border-b border-[#2b273e] pb-2">
+      <section className="lg:col-span-7 bg-surface border border-outline rounded-xl p-3 flex flex-col gap-2.5">
+        <div className="flex items-center justify-between flex-wrap gap-2 border-b border-outline pb-2">
           <div>
-            <h2 className="font-[Space_Grotesk] text-base font-bold text-[#e6defe]">
+            <h2 className="font-display text-base font-bold text-on-surface">
               Deployment Runbooks (Local · Firebase · Vercel)
             </h2>
-            <p className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+            <p className="font-mono text-[10px] text-on-surface-muted">
               Full reference also documented in DEPLOYMENT.md
             </p>
           </div>
-          <div className="flex items-center bg-[#1c192f] p-0.5 rounded-lg border border-[#504533] gap-1">
+          <div className="flex items-center bg-surface p-0.5 rounded-lg border border-outline gap-1">
             {(
               [
                 ['local', 'Local / LAN', Laptop],
@@ -137,8 +137,8 @@ export function DeployPanel({ vm, onNavigateLogin, onToast }: DeployPanelProps) 
                 type="button"
                 onClick={() => setTarget(id)}
                 data-testid={`deploy-tab-${id}`}
-                className={`px-2.5 py-1 rounded font-[JetBrains_Mono] text-[11px] font-bold flex items-center gap-1 transition-colors ${
-                  target === id ? 'bg-[#fdb813] text-[#271900]' : 'text-[#d5c4ac] hover:text-[#e6defe]'
+                className={`px-2.5 py-1 rounded font-mono text-[11px] font-bold flex items-center gap-1 transition-colors ${
+                  target === id ? 'bg-primary text-on-primary' : 'text-on-surface hover:text-on-surface'
                 }`}
               >
                 <Icon className="w-3 h-3" />
@@ -148,57 +148,57 @@ export function DeployPanel({ vm, onNavigateLogin, onToast }: DeployPanelProps) 
           </div>
         </div>
 
-        <div className="bg-[#1c192f] border border-[#504533] rounded-lg p-2.5 space-y-2">
+        <div className="bg-surface border border-outline rounded-lg p-2.5 space-y-2">
           <div className="flex items-start justify-between gap-2 flex-wrap">
             <div>
-              <h3 className="font-[Space_Grotesk] text-sm font-bold text-[#ffdb9f]">
+              <h3 className="font-display text-sm font-bold text-on-surface-muted">
                 {activeSpec.title}
               </h3>
-              <p className="font-[Inter] text-[11px] text-[#d5c4ac] mt-0.5">{activeSpec.subtitle}</p>
+              <p className="font-sans text-[11px] text-on-surface mt-0.5">{activeSpec.subtitle}</p>
             </div>
-            <span className="px-2 py-0.5 rounded bg-[#00a572]/20 border border-[#4edea3]/50 font-[JetBrains_Mono] text-[9px] font-bold text-[#4edea3]">
+            <span className="px-2 py-0.5 rounded bg-surface-raised/20 border border-outline/50 font-mono text-[9px] font-bold text-on-surface-muted">
               {activeSpec.badge}
             </span>
           </div>
 
-          <div className="bg-[#0e0b21] border border-[#504533] rounded-lg p-2.5">
+          <div className="bg-surface border border-outline rounded-lg p-2.5">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79] flex items-center gap-1 uppercase">
-                <Terminal className="w-3 h-3 text-[#fdb813]" />
+              <span className="font-mono text-[10px] text-on-surface-muted flex items-center gap-1 uppercase">
+                <Terminal className="w-3 h-3 text-on-surface-muted" />
                 <span>Terminal Commands</span>
               </span>
               <button
                 type="button"
                 onClick={() => void handleCopy(target, activeSpec.commands)}
-                className="px-2 py-0.5 rounded bg-[#201d33] border border-[#504533] hover:border-[#fdb813] font-[JetBrains_Mono] text-[10px] font-bold text-[#ffdb9f] flex items-center gap-1"
+                className="px-2 py-0.5 rounded bg-surface border border-outline hover:border-outline font-mono text-[10px] font-bold text-on-surface-muted flex items-center gap-1"
               >
-                {copied === target ? <Check className="w-3 h-3 text-[#4edea3]" /> : <Copy className="w-3 h-3" />}
+                {copied === target ? <Check className="w-3 h-3 text-on-surface-muted" /> : <Copy className="w-3 h-3" />}
                 <span>{copied === target ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
-            <pre className="font-[JetBrains_Mono] text-[11px] text-[#4edea3] overflow-x-auto leading-snug">
+            <pre className="font-mono text-[11px] text-on-surface-muted overflow-x-auto leading-snug">
               {activeSpec.commands}
             </pre>
           </div>
 
-          <ul className="space-y-1 font-[Inter] text-[11px] text-[#e6defe]">
+          <ul className="space-y-1 font-sans text-[11px] text-on-surface">
             {activeSpec.notes.map((n) => (
               <li key={n} className="flex items-start gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#fdb813] mt-1.5 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
                 <span>{n}</span>
               </li>
             ))}
           </ul>
 
-          <div className="pt-1.5 border-t border-[#2b273e] flex items-center gap-1.5 flex-wrap">
-            <span className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79] flex items-center gap-1">
-              <FileCode2 className="w-3 h-3 text-[#fdb813]" />
+          <div className="pt-1.5 border-t border-outline flex items-center gap-1.5 flex-wrap">
+            <span className="font-mono text-[10px] text-on-surface-muted flex items-center gap-1">
+              <FileCode2 className="w-3 h-3 text-on-surface-muted" />
               <span>Files:</span>
             </span>
             {activeSpec.files.map((f) => (
               <code
                 key={f}
-                className="px-1.5 py-0.5 rounded bg-[#141026] border border-[#504533] font-[JetBrains_Mono] text-[10px] text-[#ffdb9f]"
+                className="px-1.5 py-0.5 rounded bg-surface border border-outline font-mono text-[10px] text-on-surface-muted"
               >
                 {f}
               </code>
@@ -206,13 +206,13 @@ export function DeployPanel({ vm, onNavigateLogin, onToast }: DeployPanelProps) 
           </div>
         </div>
 
-        <div className="bg-[#1c192f] border border-[#504533] rounded-lg p-2.5 space-y-1.5">
+        <div className="bg-surface border border-outline rounded-lg p-2.5 space-y-1.5">
           <div className="flex items-center justify-between">
-            <span className="font-[Space_Grotesk] text-xs font-bold text-[#e6defe] flex items-center gap-1.5">
-              <Volume2 className="w-3.5 h-3.5 text-[#4edea3]" />
+            <span className="font-display text-xs font-bold text-on-surface flex items-center gap-1.5">
+              <Volume2 className="w-3.5 h-3.5 text-on-surface-muted" />
               <span>Audio Cue Soundboard</span>
             </span>
-            <span className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+            <span className="font-mono text-[10px] text-on-surface-muted">
               Governed by OperatorHeader global volume
             </span>
           </div>
@@ -222,7 +222,7 @@ export function DeployPanel({ vm, onNavigateLogin, onToast }: DeployPanelProps) 
                 key={item.cue}
                 type="button"
                 onClick={() => triggerAuctionCue(item.cue, 3)}
-                className="px-2 py-1 rounded bg-[#141026] border border-[#504533] hover:border-[#4edea3] text-[#e6defe] hover:text-[#4edea3] font-[JetBrains_Mono] text-[10px] font-semibold"
+                className="px-2 py-1 rounded bg-surface border border-outline hover:border-outline text-on-surface hover:text-on-surface-muted font-mono text-[10px] font-semibold"
               >
                 ▶ {item.label}
               </button>
@@ -233,56 +233,56 @@ export function DeployPanel({ vm, onNavigateLogin, onToast }: DeployPanelProps) 
 
       {/* RIGHT (5 cols): Server Paths, Quota Rules & Host Session */}
       <section className="lg:col-span-5 flex flex-col gap-3">
-        <div className="bg-[#0e0b21] border-2 border-[#fdb813]/50 rounded-xl p-3 space-y-2.5">
+        <div className="bg-surface border-2 border-outline/50 rounded-xl p-3 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="font-[Space_Grotesk] text-base font-bold text-[#e6defe] flex items-center gap-2">
-              <FolderOpen className="w-4 h-4 text-[#fdb813]" />
+            <h2 className="font-display text-base font-bold text-on-surface flex items-center gap-2">
+              <FolderOpen className="w-4 h-4 text-on-surface-muted" />
               <span>Runtime Storage &amp; Static Assets</span>
             </h2>
-            <span className="px-2 py-0.5 rounded bg-[#201d33] border border-[#504533] font-[JetBrains_Mono] text-[9px] text-[#4edea3] font-bold">
+            <span className="px-2 py-0.5 rounded bg-surface border border-outline font-mono text-[9px] text-on-surface-muted font-bold">
               HOST CONFIG
             </span>
           </div>
 
-          <div className="space-y-2 font-[JetBrains_Mono] text-[10px]">
-            <div className="bg-[#1c192f] border border-[#504533] rounded-lg p-2.5 space-y-0.5">
-              <div className="text-[#9d8f79] text-[9px] uppercase">Event Ledger &amp; Tokens</div>
-              <div className="text-[#fdb813] font-bold">data/events.json · data/tokens.json</div>
-              <div className="text-[#d5c4ac]">
+          <div className="space-y-2 font-mono text-[10px]">
+            <div className="bg-surface border border-outline rounded-lg p-2.5 space-y-0.5">
+              <div className="text-on-surface-muted text-[9px] uppercase">Event Ledger &amp; Tokens</div>
+              <div className="text-on-surface-muted font-bold">data/events.json · data/tokens.json</div>
+              <div className="text-on-surface">
                 Append-only auction log and Host-issued T01–T11 room tokens.
               </div>
             </div>
 
-            <div className="bg-[#1c192f] border border-[#504533] rounded-lg p-2.5 space-y-0.5">
-              <div className="text-[#9d8f79] text-[9px] uppercase">Static Logo &amp; Media Directory</div>
-              <div className="text-[#4edea3] font-bold">public/logos/ → served at /logos/</div>
-              <div className="text-[#d5c4ac]">
+            <div className="bg-surface border border-outline rounded-lg p-2.5 space-y-0.5">
+              <div className="text-on-surface-muted text-[9px] uppercase">Static Logo &amp; Media Directory</div>
+              <div className="text-on-surface-muted font-bold">public/logos/ → served at /logos/</div>
+              <div className="text-on-surface">
                 Place custom team or player PNG crests in public/logos/ for automatic resolution.
               </div>
             </div>
           </div>
 
-          <div className="bg-[#1c192f] border border-[#504533] rounded-lg p-2.5 flex items-center justify-between font-[JetBrains_Mono] text-[10px]">
-            <span className="text-[#d5c4ac] flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#4edea3]" />
+          <div className="bg-surface border border-outline rounded-lg p-2.5 flex items-center justify-between font-mono text-[10px]">
+            <span className="text-on-surface flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-on-surface-muted" />
               <span>Enforced Quotas:</span>
             </span>
-            <span className="text-[#fdb813] font-bold">
+            <span className="text-on-surface-muted font-bold">
               Min {vm.cfg.minBowlers} BOWL · Min {vm.cfg.minWicketkeepers} WK
             </span>
           </div>
         </div>
 
-        <div className="bg-[#0e0b21] border border-[#504533] rounded-xl p-3 space-y-2.5">
+        <div className="bg-surface border border-outline rounded-xl p-3 space-y-2.5">
           <div className="flex items-center justify-between">
-            <h2 className="font-[Space_Grotesk] text-sm font-bold text-[#e6defe]">
+            <h2 className="font-display text-sm font-bold text-on-surface">
               Host Authentication Status
             </h2>
-            <span className="font-[JetBrains_Mono] text-[10px] text-[#4edea3]">
+            <span className="font-mono text-[10px] text-on-surface-muted">
               {firestoreStatus.toUpperCase()}
             </span>
           </div>
-          <p className="font-[Inter] text-xs text-[#d5c4ac]">
+          <p className="font-sans text-xs text-on-surface">
             {hostStatus.hostLoggedIn
               ? `Host active (${hostStatus.hostName || hostStatus.hostEmail}) · ${vm.preset} preset`
               : 'Login is for the Auction Host only. Sign in on Host Login to generate Team 1 – Team 11 tokens.'}
@@ -290,9 +290,9 @@ export function DeployPanel({ vm, onNavigateLogin, onToast }: DeployPanelProps) 
           <button
             type="button"
             onClick={onNavigateLogin}
-            className="w-full py-2 px-3 rounded-lg bg-[#201d33] border border-[#fdb813]/60 hover:bg-[#2b273e] text-[#ffdb9f] font-[JetBrains_Mono] text-xs font-bold flex items-center justify-center gap-2"
+            className="w-full py-2 px-3 rounded-lg bg-surface border border-outline/60 hover:bg-surface text-on-surface-muted font-mono text-xs font-bold flex items-center justify-center gap-2"
           >
-            <LogIn className="w-3.5 h-3.5 text-[#fdb813]" />
+            <LogIn className="w-3.5 h-3.5 text-on-surface-muted" />
             <span>{hostStatus.hostLoggedIn ? 'Manage Host Tokens' : 'Open Host Login'}</span>
           </button>
         </div>

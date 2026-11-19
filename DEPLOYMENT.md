@@ -56,13 +56,13 @@ npx firebase-tools login
 npx firebase-tools deploy --only hosting,firestore:rules --project test1-505115
 ```
 
-> **Note**: Firebase Hosting serves static SPA bundles (`dist/`). If you also want live multi-device auction bidding over `/api/stream`, host the Node/Express server (`server.ts`) on Cloud Run or run locally while using Firebase Auth/Firestore.
+> **Note**: Firebase Hosting serves static SPA bundles (`dist/`). If you also want live multi-device auction bidding over `/api/stream`, host the Node/Express server (`server/index.ts`) on Cloud Run or run locally while using Firebase Auth/Firestore.
 
 ---
 
 ## 3. Deploy to Vercel (Frontend + `/api/index.ts` Serverless Adapter)
 
-This repository includes `vercel.json` and `api/index.ts` wrapping `createApp()` from `server.ts`.
+This repository includes `vercel.json` and `api/index.ts` wrapping `createApp()` from `server/index.ts`.
 
 1. Install Vercel CLI and deploy:
 

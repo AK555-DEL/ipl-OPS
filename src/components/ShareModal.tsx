@@ -78,7 +78,7 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
     QRCode.toDataURL(activeUrl, {
       width: 196,
       margin: 2,
-      color: { dark: '#0e0b21', light: '#ffdb9f' },
+      color: { dark: '#FDB813', light: '#1D1836' },
     })
       .then((url) => {
         if (active) setQrDataUrl(url);
@@ -111,7 +111,7 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
       desc: 'Read-only live stage + Team–Players Dashboard. Zero bidding buttons.',
       path: '/arena',
       icon: Tv,
-      accent: 'text-[#fdb813] border-[#fdb813]/50',
+      accent: 'text-on-surface-muted border-outline/50',
     },
     {
       key: 'bid',
@@ -119,7 +119,7 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
       desc: 'Club members select their team and place instant jump/custom bids.',
       path: '/bid',
       icon: Users,
-      accent: 'text-[#4edea3] border-[#4edea3]/50',
+      accent: 'text-on-surface-muted border-outline/50',
     },
     {
       key: 'operator',
@@ -127,30 +127,30 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
       desc: 'Mix & match pool, stage Up Next 3 lots, extend clock, or hammer.',
       path: '/operator',
       icon: Laptop,
-      accent: 'text-[#ffdb9f] border-[#504533]',
+      accent: 'text-on-surface-muted border-outline',
     },
   ];
 
   return (
     <div
-      className="fixed inset-0 bg-[#0e0b21]/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-surface/85 backdrop-blur-sm z-50 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="share-dialog-title"
       data-testid="share-modal"
     >
-      <div className="bg-[#1c192f] border-2 border-[#fdb813]/60 rounded-lg max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-        <div className="px-5 py-3 bg-[#0e0b21] border-b border-[#504533] flex items-center justify-between shrink-0">
+      <div className="bg-surface border-2 border-outline/60 rounded-lg max-w-4xl w-full max-h-[90vh] flex flex-col  overflow-hidden">
+        <div className="px-5 py-3 bg-surface border-b border-outline flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            <Share2 className="w-5 h-5 text-[#fdb813]" />
+            <Share2 className="w-5 h-5 text-on-surface-muted" />
             <div>
               <h2
                 id="share-dialog-title"
-                className="font-[Space_Grotesk] text-lg font-bold text-[#e6defe]"
+                className="font-display text-lg font-bold text-on-surface"
               >
                 Share Auction Across Laptops, Tabs &amp; Phones
               </h2>
-              <p className="font-[JetBrains_Mono] text-[11px] text-[#9d8f79]">
+              <p className="font-mono text-[11px] text-on-surface-muted">
                 All connected devices sync live over SSE (&lt;50ms) to this local server
               </p>
             </div>
@@ -159,7 +159,7 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close share modal"
-            className="p-1.5 rounded text-[#9d8f79] hover:text-[#e6defe] hover:bg-[#201d33]"
+            className="p-1.5 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface"
           >
             <X className="w-4 h-4" />
           </button>
@@ -167,13 +167,13 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
 
         <div className="flex-1 overflow-y-auto custom-scroll p-5 space-y-4">
           {/* Base Host Selector */}
-          <div className="bg-[#141026] border border-[#504533] rounded p-3">
+          <div className="bg-surface border border-outline rounded p-3">
             <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
-              <span className="font-[JetBrains_Mono] text-[11px] font-bold text-[#ffdb9f] flex items-center gap-1.5 uppercase">
-                <Radio className="w-3.5 h-3.5 text-[#4edea3]" />
+              <span className="font-mono text-[11px] font-bold text-on-surface-muted flex items-center gap-1.5 uppercase">
+                <Radio className="w-3.5 h-3.5 text-on-surface-muted" />
                 <span>Select Network Address For Other Devices</span>
               </span>
-              <span className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+              <span className="font-mono text-[10px] text-on-surface-muted">
                 Same Wi-Fi? Pick your LAN IPv4 address (not localhost)
               </span>
             </div>
@@ -183,10 +183,10 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
                   key={opt.url}
                   type="button"
                   onClick={() => setSelectedBase(opt.url)}
-                  className={`px-3 py-1.5 rounded border font-[JetBrains_Mono] text-xs transition-colors ${
+                  className={`px-3 py-1.5 rounded border font-mono text-xs transition-colors ${
                     selectedBase === opt.url
-                      ? 'bg-[#fdb813] text-[#271900] border-[#fdb813] font-bold'
-                      : 'bg-[#201d33] text-[#d5c4ac] border-[#504533] hover:border-[#fdb813]'
+                      ? 'bg-primary text-on-primary border-outline font-bold'
+                      : 'bg-surface text-on-surface border-outline hover:border-outline'
                   }`}
                 >
                   {opt.label}: <span className="underline">{opt.url}</span>
@@ -206,17 +206,17 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
                   return (
                     <div
                       key={item.key}
-                      className={`p-3 rounded bg-[#141026] border ${item.accent} flex items-center justify-between gap-3`}
+                      className={`p-3 rounded bg-surface border ${item.accent} flex items-center justify-between gap-3`}
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
                           <Icon className="w-4 h-4 shrink-0" />
-                          <span className="font-[Space_Grotesk] text-sm font-bold text-[#e6defe]">
+                          <span className="font-display text-sm font-bold text-on-surface">
                             {item.title}
                           </span>
                         </div>
-                        <p className="text-xs text-[#9d8f79] mt-0.5">{item.desc}</p>
-                        <div className="font-[JetBrains_Mono] text-[11px] text-[#ffdb9f] mt-1 truncate">
+                        <p className="text-xs text-on-surface-muted mt-0.5">{item.desc}</p>
+                        <div className="font-mono text-[11px] text-on-surface-muted mt-1 truncate">
                           {fullUrl}
                         </div>
                       </div>
@@ -224,10 +224,10 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
                         <button
                           type="button"
                           onClick={() => setQrPath(item.path)}
-                          className={`px-2.5 py-1.5 rounded border font-[JetBrains_Mono] text-[10px] font-bold flex items-center gap-1 ${
+                          className={`px-2.5 py-1.5 rounded border font-mono text-[10px] font-bold flex items-center gap-1 ${
                             isQrTarget
-                              ? 'bg-[#fdb813] text-[#271900] border-[#fdb813]'
-                              : 'bg-[#201d33] text-[#d5c4ac] border-[#504533] hover:border-[#fdb813]'
+                              ? 'bg-primary text-on-primary border-outline'
+                              : 'bg-surface text-on-surface border-outline hover:border-outline'
                           }`}
                         >
                           <QrCode className="w-3.5 h-3.5" />
@@ -236,7 +236,7 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
                         <button
                           type="button"
                           onClick={() => copyLink(item.key, fullUrl)}
-                          className="px-2.5 py-1.5 rounded bg-[#201d33] border border-[#504533] hover:border-[#4edea3] text-[#4edea3] font-[JetBrains_Mono] text-[10px] font-bold flex items-center gap-1"
+                          className="px-2.5 py-1.5 rounded bg-surface border border-outline hover:border-outline text-on-surface-muted font-mono text-[10px] font-bold flex items-center gap-1"
                         >
                           {copiedKey === item.key ? (
                             <Check className="w-3.5 h-3.5" />
@@ -252,14 +252,14 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
               </div>
 
               {/* Per-Team Direct Bidder Links */}
-              <div className="bg-[#141026] border border-[#504533] rounded p-3">
+              <div className="bg-surface border border-outline rounded p-3">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-[JetBrains_Mono] text-[11px] font-bold text-[#4edea3] uppercase">
+                  <span className="font-mono text-[11px] font-bold text-on-surface-muted uppercase">
                     {hostTeamTokens.length > 0
                       ? 'Per-Team Token Invite Links (1 Click Room Entry)'
                       : 'Direct Bidder Console Links (Log In As Host To Issue Tokens)'}
                   </span>
-                  <span className="font-[JetBrains_Mono] text-[10px] text-[#9d8f79]">
+                  <span className="font-mono text-[10px] text-on-surface-muted">
                     Click to preview QR or Copy
                   </span>
                 </div>
@@ -275,18 +275,18 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
                         key={t.id}
                         className={`p-2 rounded border flex flex-col gap-1 ${
                           qrPath === teamPath
-                            ? 'bg-[#201d33] border-[#fdb813]'
-                            : 'bg-[#1c192f] border-[#504533]'
+                            ? 'bg-surface border-outline'
+                            : 'bg-surface border-outline'
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <span
-                            className="px-1.5 py-0.5 rounded font-[Space_Grotesk] text-[10px] font-black"
-                            style={{ backgroundColor: t.badgeBg, color: t.badgeText }}
+                            className="px-1.5 py-0.5 rounded font-display text-[10px] font-black"
+                            style={{ backgroundColor: 'var(--color-surface-raised)', color: 'var(--color-on-surface)' }}
                           >
                             {t.short}
                           </span>
-                          <span className="font-[JetBrains_Mono] text-[9px] text-[#fdb813] truncate ml-1">
+                          <span className="font-mono text-[9px] text-on-surface-muted truncate ml-1">
                             {tokEntry?.token || t.paddle}
                           </span>
                         </div>
@@ -294,14 +294,14 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
                           <button
                             type="button"
                             onClick={() => setQrPath(teamPath)}
-                            className="flex-1 py-1 rounded bg-[#141026] border border-[#504533] hover:border-[#fdb813] text-[#ffdb9f] font-[JetBrains_Mono] text-[9px] font-bold"
+                            className="flex-1 py-1 rounded bg-surface border border-outline hover:border-outline text-on-surface-muted font-mono text-[9px] font-bold"
                           >
                             QR
                           </button>
                           <button
                             type="button"
                             onClick={() => copyLink(`team-${t.id}`, teamUrl)}
-                            className="flex-1 py-1 rounded bg-[#141026] border border-[#504533] hover:border-[#4edea3] text-[#4edea3] font-[JetBrains_Mono] text-[9px] font-bold"
+                            className="flex-1 py-1 rounded bg-surface border border-outline hover:border-outline text-on-surface-muted font-mono text-[9px] font-bold"
                           >
                             {copiedKey === `team-${t.id}` ? 'Done' : 'Copy'}
                           </button>
@@ -315,8 +315,8 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
 
             {/* Scannable QR Code + Local Run Instructions */}
             <div className="lg:col-span-4 flex flex-col gap-3">
-              <div className="bg-[#141026] border border-[#fdb813]/50 rounded p-4 flex flex-col items-center text-center">
-                <div className="flex items-center gap-1.5 font-[JetBrains_Mono] text-[11px] font-bold text-[#fdb813] mb-2">
+              <div className="bg-surface border border-outline/50 rounded p-4 flex flex-col items-center text-center">
+                <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-on-surface-muted mb-2">
                   <Smartphone className="w-4 h-4" />
                   <span>SCAN TO OPEN ON PHONE / TABLET</span>
                 </div>
@@ -324,25 +324,25 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
                   <img
                     src={qrDataUrl}
                     alt={`QR code for ${activeUrl}`}
-                    className="w-44 h-44 rounded border-2 border-[#fdb813] bg-[#ffdb9f]"
+                    className="w-44 h-44 rounded border-2 border-outline bg-surface-raised"
                   />
                 ) : (
-                  <div className="w-44 h-44 rounded border border-[#504533] flex items-center justify-center font-[JetBrains_Mono] text-xs text-[#9d8f79]">
+                  <div className="w-44 h-44 rounded border border-outline flex items-center justify-center font-mono text-xs text-on-surface-muted">
                     Generating QR...
                   </div>
                 )}
-                <div className="mt-2 font-[JetBrains_Mono] text-[10px] text-[#d5c4ac] break-all">
+                <div className="mt-2 font-mono text-[10px] text-on-surface break-all">
                   {activeUrl}
                 </div>
               </div>
 
-              <div className="bg-[#141026] border border-[#504533] rounded p-3 font-[JetBrains_Mono] text-[11px] text-[#d5c4ac] space-y-1.5">
-                <div className="text-[#ffdb9f] font-bold uppercase text-[10px]">
+              <div className="bg-surface border border-outline rounded p-3 font-mono text-[11px] text-on-surface space-y-1.5">
+                <div className="text-on-surface-muted font-bold uppercase text-[10px]">
                   3-Step Local Club Event Setup
                 </div>
                 <p>1. Connect the host laptop and all team laptops/phones to the same Wi-Fi hotspot.</p>
-                <p>2. Open <span className="text-[#fdb813]">/arena</span> on the main projector screen (display-only Team–Players Dashboard).</p>
-                <p>3. Share <span className="text-[#4edea3]">/bid?team=t1..t11</span> (or scan the QR) on each team&apos;s laptop/phone for live bidding.</p>
+                <p>2. Open <span className="text-on-surface-muted">/arena</span> on the main projector screen (display-only Team–Players Dashboard).</p>
+                <p>3. Share <span className="text-on-surface-muted">/bid?team=t1..t11</span> (or scan the QR) on each team&apos;s laptop/phone for live bidding.</p>
               </div>
             </div>
           </div>

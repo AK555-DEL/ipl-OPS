@@ -10,7 +10,7 @@ import {
   executeCommand,
   parsePlayersCsv,
   TEAMS,
-} from './src/auction/engine.ts';
+} from '../src/auction/engine.ts';
 import {
   createEmptyTokenStore,
   generateAllTeamTokens,
@@ -24,8 +24,8 @@ import {
   type PublicTeamTokenInfo,
   type SubOperatorRole,
   type TokenStoreData,
-} from './src/auction/tokens.ts';
-import type { AuctionEvent, CommandBody, Player, Preset } from './src/auction/types.ts';
+} from '../src/auction/tokens.ts';
+import type { AuctionEvent, CommandBody, Player, Preset } from '../src/auction/types.ts';
 
 function readCliArg(flag: string): string | undefined {
   const argv = process.argv.slice(2);

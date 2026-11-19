@@ -7,8 +7,8 @@ import {
   buildViewModel,
   executeCommand,
   parsePlayersCsv,
-} from '../auction/engine.ts';
-import type { AuctionEvent, Player } from '../auction/types.ts';
+} from '../../src/auction/engine.ts';
+import type { AuctionEvent, Player } from '../../src/auction/types.ts';
 import {
   DASHBOARD_ROLE_QUOTAS,
   DASHBOARD_SQUAD_TARGET,
@@ -16,7 +16,7 @@ import {
   countTeamsMeetingCriteria,
   formatRatingAvg,
   sortTeamDashboardMetrics,
-} from './arenaDashboard.ts';
+} from '../../src/lib/arenaDashboard.ts';
 
 const csvPath = path.resolve(process.cwd(), 'seed', 'players.csv');
 const csvPlayers = parsePlayersCsv(fs.readFileSync(csvPath, 'utf8'));

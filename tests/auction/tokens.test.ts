@@ -9,8 +9,8 @@ import {
   normalizeToken,
   resolveSubOpByPin,
   resolveTeamIdByToken,
-} from './tokens.ts';
-import { TEAMS } from './engine.ts';
+} from '../../src/auction/tokens.ts';
+import { TEAMS } from '../../src/auction/engine.ts';
 
 test('generates 11 unique non-empty tokens for Team 1 through Team 11 and resolves them cleanly', () => {
   const tokens = generateAllTeamTokens(TEAMS);

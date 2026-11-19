@@ -5,7 +5,7 @@ import {
   setGlobalAudioSettings,
   subscribeGlobalAudioSettings,
   triggerAuctionCue,
-} from '../utils/soundFx.ts';
+} from '../lib/soundFx.ts';
 
 interface AudioSettingsContextValue {
   muted: boolean;

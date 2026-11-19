@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { FRANCHISE_TITLES, parsePlayersCsv } from '../auction/engine.ts';
+import { FRANCHISE_TITLES, parsePlayersCsv } from '../../src/auction/engine.ts';
 import {
   UPLOADED_FRANCHISE_BANNERS,
   UPLOADED_PLAYER_PHOTOS,
   getPlayerImageSrc,
   isWideCrestFranchise,
-} from './playerMedia.ts';
+} from '../../src/lib/playerMedia.ts';
 
 const csvPath = path.resolve(process.cwd(), 'seed', 'players.csv');
 const csvPlayers = parsePlayersCsv(fs.readFileSync(csvPath, 'utf8'));
