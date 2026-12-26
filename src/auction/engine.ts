@@ -1123,7 +1123,7 @@ export function buildViewModel(
           team: ev.team,
           teamShort: tm?.short ?? ev.team.toUpperCase(),
           teamName: tm?.name ?? ev.team,
-          teamColor: tm?.c ?? '#fdb813',
+          teamColor: tm?.c ?? '#27d9a2',
           price: ev.price,
           ts: ev.ts || 0,
         });

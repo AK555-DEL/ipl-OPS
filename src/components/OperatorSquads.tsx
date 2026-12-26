@@ -86,7 +86,7 @@ export function OperatorSquads({ vm, busy, onSend }: OperatorSquadsProps) {
                 <div className="flex items-center gap-1.5 min-w-0">
                   <span
                     className="w-2 h-2 rounded-full shrink-0"
-                    style={{ backgroundColor: 'var(--color-primary)' }}
+                    style={{ backgroundColor: t.c }}
                   />
                   <span className="font-mono text-[11px] font-bold text-on-surface truncate">
                     {t.short}

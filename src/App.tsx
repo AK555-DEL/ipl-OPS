@@ -531,6 +531,7 @@ function AuctionAppShell() {
           <OperatorHeader
             vm={vm}
             players={players}
+            connected={connected}
             activeTab={activeTab}
             onTabChange={setActiveTab}
             busy={busy}

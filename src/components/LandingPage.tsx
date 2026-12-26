@@ -80,10 +80,10 @@ export function LandingPage({
       <header className="h-12 bg-surface border-b border-outline px-3.5 flex items-center justify-between gap-2 shrink-0 z-30">
         <div className="flex items-center gap-2.5 min-w-0 shrink-0">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded border border-outline/70 bg-surface flex items-center justify-center shrink-0">
-              <Gavel className="w-4 h-4 text-on-surface-muted" />
+            <div className="w-7 h-7 rounded border border-primary/40 bg-primary/10 flex items-center justify-center shrink-0">
+              <Gavel className="w-4 h-4 text-primary" />
             </div>
-            <span className="font-display text-sm font-extrabold uppercase tracking-wider text-on-surface-muted whitespace-nowrap">
+            <span className="font-display text-sm font-extrabold uppercase tracking-wider text-on-surface whitespace-nowrap">
               IPL Auction Ops
             </span>
           </div>
@@ -99,7 +99,7 @@ export function LandingPage({
           </div>
         </div>
 
-        {/* Clean 2-Section Nav: About Project | Host (Login & Deploy kept inside Host) */}
+        {/* Primary navigation keeps host access protected while exposing the main destinations. */}
         <nav
           className="flex items-center bg-surface p-0.5 rounded-lg border border-outline gap-0.5 shrink-0"
           aria-label="Landing sections"
@@ -115,27 +115,68 @@ export function LandingPage({
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
-            <span>About Project</span>
+            <span>Overview &amp; Guide</span>
           </button>
 
           <button
             type="button"
-            onClick={() => setTab('host')}
+            onClick={onNavigateOperator}
+            data-testid="landing-tab-dashboard"
+            className="hidden lg:flex px-3 py-1 rounded font-mono text-[11px] font-bold items-center gap-1.5 transition-colors whitespace-nowrap text-on-surface-muted hover:text-on-surface"
+          >
+            <Tv className="w-3.5 h-3.5" />
+            <span>Dashboard</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setTab('host');
+              setHostSubTab('login');
+            }}
             data-testid="landing-tab-host"
             className={`px-3 py-1 rounded font-mono text-[11px] font-bold flex items-center gap-1.5 transition-colors whitespace-nowrap ${
-              tab === 'host'
+              tab === 'host' && hostSubTab === 'login'
                 ? 'bg-primary text-on-primary'
                 : 'text-on-surface hover:text-on-surface'
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Host</span>
+            <span className="lg:hidden">Host</span>
+            <span className="hidden lg:inline">Host Login</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setTab('host');
+              setHostSubTab('deploy');
+            }}
+            data-testid="landing-tab-deploy"
+            className={`hidden lg:flex px-3 py-1 rounded font-mono text-[11px] font-bold items-center gap-1.5 transition-colors whitespace-nowrap ${
+              tab === 'host' && hostSubTab === 'deploy'
+                ? 'bg-primary text-on-primary'
+                : 'text-on-surface-muted hover:text-on-surface'
+            }`}
+          >
+            <Rocket className="w-3.5 h-3.5" />
+            <span>Deploy</span>
           </button>
         </nav>
 
         {/* Right Actions: Sound, active-session shortcuts, and Share */}
         <div className="flex items-center gap-1.5 shrink-0">
           <GlobalSoundControl compact />
+
+          <button
+            type="button"
+            onClick={onOpenJoinRoom}
+            data-testid="header-join-room-btn"
+            className="hidden lg:flex px-2.5 py-1 rounded bg-primary text-on-primary border border-primary font-mono text-[11px] font-bold items-center gap-1 whitespace-nowrap"
+          >
+            <KeyRound className="w-3.5 h-3.5" />
+            <span>Join a Room</span>
+          </button>
 
           {subOpRole ? (
             <button
@@ -175,9 +216,9 @@ export function LandingPage({
       {/* Scrollable Body sized cleanly for 1280x720 & 1366x768 laptops */}
       <main className="flex-1 min-h-0 overflow-y-auto custom-scroll p-4 sm:p-6">
         {tab === 'overview' && (
-          <div className="max-w-6xl mx-auto space-y-5" data-testid="landing-overview-panel">
+          <div className="max-w-[1900px] mx-auto space-y-5" data-testid="landing-overview-panel">
             {/* 1. WELCOME & TOKEN ENTRY HERO */}
-            <section className="bg-surface border border-outline border-l-4 border-l-primary rounded-md p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <section className="bg-surface border border-primary/25 rounded-md p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="px-2 py-1 rounded bg-primary/10 border border-primary/30 font-mono text-[10px] font-bold text-primary uppercase">
@@ -187,13 +228,12 @@ export function LandingPage({
                     11 TEAMS · 11 TITLES · TOKEN-GATED BIDDING
                   </span>
                 </div>
-                <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-on-surface leading-[1.05] tracking-tight">
-                  Real-Time Club Cricket Auction Platform
+                <h1 className="font-display text-2xl sm:text-3xl font-bold text-on-surface leading-[1.05] tracking-tight">
+                  Live Club Cricket Auction Command Center
                 </h1>
                 <p className="font-sans text-sm sm:text-base text-on-surface-muted leading-relaxed max-w-xl">
-                  Enter your team&rsquo;s room token to unlock your private bidding console, or head
-                  to the Host section to sign in as Auctioneer and generate tokens for Team 1
-                  through Team 11.
+                  The host issues private room tokens and curates the player queue. Each team then
+                  bids live from its own laptop or phone while the arena stays in sync.
                 </p>
               </div>
 
@@ -205,7 +245,7 @@ export function LandingPage({
                   className="w-full min-h-12 px-4 rounded-sm bg-primary hover:bg-primary/90 text-on-primary font-mono text-sm font-extrabold flex items-center justify-center gap-2"
                 >
                   <KeyRound className="w-4 h-4" />
-                  <span>Join the Bid (Team Token)</span>
+                  <span>Join the Bid (Enter Token)</span>
                 </button>
                 <button
                   type="button"
@@ -233,7 +273,7 @@ export function LandingPage({
 
             {/* 2. WHY WE DO THIS PROJECT & WHAT IT IS ABOUT */}
             <section className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
-              <div className="bg-surface-raised/45 rounded-md p-4 space-y-2">
+              <div className="bg-surface-raised/45 border border-outline/70 rounded-md p-4 space-y-2">
                 <div className="flex items-center gap-2 text-on-surface font-display text-sm font-bold">
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   <span>Why We Built This Project</span>
@@ -245,7 +285,7 @@ export function LandingPage({
                 </p>
               </div>
 
-              <div className="bg-surface-raised/45 rounded-md p-4 space-y-2">
+              <div className="bg-surface-raised/45 border border-outline/70 rounded-md p-4 space-y-2">
                 <div className="flex items-center gap-2 text-on-surface font-display text-sm font-bold">
                   <Crown className="w-3.5 h-3.5 shrink-0" />
                   <span>Multi-Laptop Event Split</span>
@@ -257,7 +297,7 @@ export function LandingPage({
                 </p>
               </div>
 
-              <div className="bg-surface-raised/45 rounded-md p-4 space-y-2">
+              <div className="bg-surface-raised/45 border border-outline/70 rounded-md p-4 space-y-2">
                 <div className="flex items-center gap-2 text-on-surface font-display text-sm font-bold">
                   <Users className="w-3.5 h-3.5 text-on-surface-muted shrink-0" />
                   <span>PIN &amp; Token Squad Rules</span>
@@ -319,7 +359,7 @@ export function LandingPage({
         )}
 
         {tab === 'host' && (
-          <div className="max-w-6xl mx-auto space-y-2.5" data-testid="landing-host-section">
+          <div className="max-w-[1900px] mx-auto space-y-2.5" data-testid="landing-host-section">
             {/* Separate Sub-Tabs inside Host Section: Host Login & Tokens vs Deployment */}
             <div className="bg-surface border border-outline rounded-xl px-3.5 py-2 flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">

@@ -78,7 +78,7 @@ export function ShareModal({ open, onClose, vm, onToast }: ShareModalProps) {
     QRCode.toDataURL(activeUrl, {
       width: 196,
       margin: 2,
-      color: { dark: '#FDB813', light: '#1D1836' },
+      color: { dark: '#27D9A2', light: '#030705' },
     })
       .then((url) => {
         if (active) setQrDataUrl(url);

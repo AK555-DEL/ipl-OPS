@@ -23,6 +23,7 @@ export type OperatorTab = 'stage' | 'squads' | 'stats';
 interface OperatorHeaderProps {
   vm: AuctionViewModel;
   players: Player[];
+  connected: boolean;
   activeTab: OperatorTab;
   onTabChange: (tab: OperatorTab) => void;
   busy: boolean;
@@ -42,6 +43,7 @@ interface OperatorHeaderProps {
 export function OperatorHeader({
   vm,
   players,
+  connected,
   activeTab,
   onTabChange,
   busy,
@@ -122,7 +124,7 @@ export function OperatorHeader({
   };
 
   return (
-    <header className="h-12 flex justify-between items-center w-full px-3 border-b border-outline bg-surface shrink-0 z-40 gap-2">
+    <header className="grid grid-cols-[auto_minmax(140px,1fr)_auto] grid-rows-[48px_28px] items-center w-full px-3 border-b border-outline bg-surface shrink-0 z-40 gap-x-2">
       {/* Left: Home + Brand + Live Status + Section Tabs */}
       <div className="flex items-center gap-2 min-w-0 shrink-0">
         <button
@@ -136,9 +138,19 @@ export function OperatorHeader({
           <Home className="w-3.5 h-3.5" />
         </button>
 
-        <div className="flex items-center shrink-0">
-          <span className="font-display text-xs xl:text-sm font-bold uppercase tracking-wider text-on-surface-muted whitespace-nowrap">
-            Auction Ops
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="font-display text-xs xl:text-sm font-bold uppercase tracking-wider text-on-surface whitespace-nowrap">
+            IPL Auction Ops
+          </span>
+          <span
+            className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[9px] font-bold whitespace-nowrap ${
+              connected
+                ? 'border-live/40 bg-live/10 text-live'
+                : 'border-error/40 bg-error/10 text-error'
+            }`}
+          >
+            <span className={`w-1.5 h-1.5 rounded-full ${connected ? 'bg-live' : 'bg-error'}`} />
+            {connected ? 'WS CONNECTED' : 'WS OFFLINE'}
           </span>
         </div>
 
@@ -156,8 +168,8 @@ export function OperatorHeader({
               onClick={() => onTabChange(id)}
               className={`font-mono text-[11px] pb-0.5 transition-colors whitespace-nowrap shrink-0 border-b-2 ${
                 activeTab === id
-                  ? 'text-on-surface-muted border-outline font-semibold'
-                  : 'text-on-surface border-transparent hover:text-on-surface'
+                  ? 'text-primary border-primary font-semibold'
+                  : 'text-on-surface-muted border-transparent hover:text-on-surface'
               }`}
             >
               {label}
@@ -400,6 +412,31 @@ export function OperatorHeader({
           <HelpCircle className="w-3.5 h-3.5" />
         </button>
       </div>
+
+      <nav
+        aria-label="Franchise live telemetry"
+        className="col-span-3 row-start-2 -mx-3 h-7 flex items-stretch overflow-x-auto custom-scroll border-t border-outline/60 bg-background/70"
+      >
+        {vm.teams.map((team) => (
+          <div
+            key={team.id}
+            className="flex shrink-0 items-center gap-1.5 px-2 border-r border-outline/50 font-mono text-[9px]"
+          >
+            <span
+              className="w-1.5 h-1.5 rounded-full"
+              style={{ backgroundColor: team.c }}
+              aria-hidden="true"
+            />
+            <span className="font-bold text-on-surface">{team.short}</span>
+            <span className="text-on-surface-muted">
+              {team.n}/{vm.cfg.max}
+            </span>
+            <span className={team.lead ? 'text-live font-bold' : 'text-on-surface-muted'}>
+              {formatCurrency(team.purse)}
+            </span>
+          </div>
+        ))}
+      </nav>
 
       {resetConfirmOpen && (
         <div
