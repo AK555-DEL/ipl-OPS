@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import {
   BookOpen,
-  Code2,
-  Crown,
   Gavel,
   KeyRound,
   Lock,
@@ -10,14 +8,12 @@ import {
   Rocket,
   Share2,
   ShieldCheck,
-  Sparkles,
   Tv,
   Users,
   Wifi,
 } from 'lucide-react';
 import type { AuctionViewModel } from '../auction/types.ts';
 import { useAuth } from '../contexts/AuthContext.tsx';
-import { GlobalSoundControl } from './GlobalSoundControl.tsx';
 import { HostLoginPanel } from './HostLoginPanel.tsx';
 import { DeployPanel } from './DeployPanel.tsx';
 
@@ -37,19 +33,6 @@ interface LandingPageProps {
   onOpenShare: () => void;
   onToast: (msg: string) => void;
 }
-
-const PROJECT_RULE_CODE = `// src/auction/engine.ts — Deterministic Club Auction Rules
-export const CFG = {
-  teams: 11,              // 11 Club Teams, Manual Funds Mode
-  titles: 11,             // Includes LSG (Lucknow Super Giants) & Deccan Chargers
-  min: 18, max: 25,       // Squad bounds + Max 8 Overseas (11x8 = 88)
-  minBowlers: 4,          // Mandatory >= 4 Bowlers per team
-  minWicketkeepers: 1,    // Mandatory >= 1 Wicketkeeper per team
-};
-
-// Server verifies Host-issued Token before every remote bid:
-const teamId = resolveTeamIdByToken(tokenStore.teamTokens, req.headers['x-team-token']);
-if (!teamId || teamId !== body.team) return res.status(403).end();`;
 
 export function LandingPage({
   vm,
@@ -76,7 +59,7 @@ export function LandingPage({
       className="w-screen h-screen overflow-hidden flex flex-col bg-surface text-on-surface"
       data-testid="landing-page"
     >
-      {/* Compact Laptop-First Navigation Header (No Dashboard or Unauthenticated Operator bypass) */}
+      {/* Keep the operator dashboard shortcut hidden until host authentication succeeds. */}
       <header className="h-12 bg-surface border-b border-outline px-3.5 flex items-center justify-between gap-2 shrink-0 z-30">
         <div className="flex items-center gap-2.5 min-w-0 shrink-0">
           <div className="flex items-center gap-2">
@@ -118,15 +101,17 @@ export function LandingPage({
             <span>Overview &amp; Guide</span>
           </button>
 
-          <button
-            type="button"
-            onClick={onNavigateOperator}
-            data-testid="landing-tab-dashboard"
-            className="hidden lg:flex px-3 py-1 rounded font-mono text-[11px] font-bold items-center gap-1.5 transition-colors whitespace-nowrap text-on-surface-muted hover:text-on-surface"
-          >
-            <Tv className="w-3.5 h-3.5" />
-            <span>Dashboard</span>
-          </button>
+          {isHostAuthenticated && (
+            <button
+              type="button"
+              onClick={onNavigateOperator}
+              data-testid="landing-tab-dashboard"
+              className="hidden lg:flex px-3 py-1 rounded font-mono text-[11px] font-bold items-center gap-1.5 transition-colors whitespace-nowrap text-on-surface-muted hover:text-on-surface"
+            >
+              <Tv className="w-3.5 h-3.5" />
+              <span>Dashboard</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -164,10 +149,8 @@ export function LandingPage({
           </button>
         </nav>
 
-        {/* Right Actions: Sound, active-session shortcuts, and Share */}
+        {/* Right actions: session shortcuts and Share */}
         <div className="flex items-center gap-1.5 shrink-0">
-          <GlobalSoundControl compact />
-
           <button
             type="button"
             onClick={onOpenJoinRoom}
@@ -271,88 +254,110 @@ export function LandingPage({
               </div>
             </section>
 
-            {/* 2. WHY WE DO THIS PROJECT & WHAT IT IS ABOUT */}
-            <section className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
-              <div className="bg-surface-raised/45 border border-outline/70 rounded-md p-4 space-y-2">
-                <div className="flex items-center gap-2 text-on-surface font-display text-sm font-bold">
-                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                  <span>Why We Built This Project</span>
+            <section className="grid grid-cols-1 xl:grid-cols-2 gap-3 sm:gap-4" aria-label="Operator responsibilities">
+              <article className="bg-surface-raised/45 border border-primary/35 rounded-md p-4 sm:p-5 space-y-3">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-primary" />
+                  <div>
+                    <p className="font-mono text-[10px] font-bold tracking-widest text-primary">MAIN OPERATOR</p>
+                    <h2 className="font-display text-base font-bold text-on-surface">Full Auction Control</h2>
+                  </div>
                 </div>
-                <p className="font-sans text-sm text-on-surface-muted leading-relaxed">
-                  Live college &amp; club IPL auctions break down when run on spreadsheets: missed
-                  bids, role-quota mistakes, and unauthorized tabs. This app gives every table a
-                  deterministic, sub-50ms synchronized auction room while clubs handle funds manually.
-                </p>
-              </div>
+                <ol className="space-y-2">
+                  <li className="flex items-start gap-3 rounded border border-outline/70 bg-background p-3">
+                    <span className="font-mono text-xs font-extrabold text-primary">01</span>
+                    <span className="text-sm leading-relaxed text-on-surface-muted">
+                      <strong className="text-on-surface">Sign in as Host.</strong> Use the authorized Google account or local Host PIN. Only this login can open the Dashboard.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 rounded border border-outline/70 bg-background p-3">
+                    <span className="font-mono text-xs font-extrabold text-primary">02</span>
+                    <span className="text-sm leading-relaxed text-on-surface-muted">
+                      <strong className="text-on-surface">Prepare event access.</strong> Issue the 11 team room tokens and separate Display and Bids sub-operator PINs.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 rounded border border-outline/70 bg-background p-3">
+                    <span className="font-mono text-xs font-extrabold text-primary">03</span>
+                    <span className="text-sm leading-relaxed text-on-surface-muted">
+                      <strong className="text-on-surface">Run the auction.</strong> Queue and call lots, supervise bids, and manage sold/unsold outcomes and squad rules.
+                    </span>
+                  </li>
+                </ol>
+              </article>
 
-              <div className="bg-surface-raised/45 border border-outline/70 rounded-md p-4 space-y-2">
-                <div className="flex items-center gap-2 text-on-surface font-display text-sm font-bold">
-                  <Crown className="w-3.5 h-3.5 shrink-0" />
-                  <span>Multi-Laptop Event Split</span>
+              <article className="bg-surface-raised/45 border border-outline rounded-md p-4 sm:p-5 space-y-3">
+                <div className="flex items-center gap-2">
+                  <Users className="w-4 h-4 text-primary" />
+                  <div>
+                    <p className="font-mono text-[10px] font-bold tracking-widest text-primary">SERVER SUB-OPERATOR</p>
+                    <h2 className="font-display text-base font-bold text-on-surface">PIN-Limited Event Access</h2>
+                  </div>
                 </div>
-                <p className="font-sans text-sm text-on-surface-muted leading-relaxed">
-                  Runs cleanly across 3 operator laptops + 11 team consoles: Main Operator queues
-                  &amp; releases lots, Display Operator PIN opens Arena 1, and Bids Operator PIN
-                  enters incoming live bids into Arena 1.
-                </p>
-              </div>
-
-              <div className="bg-surface-raised/45 border border-outline/70 rounded-md p-4 space-y-2">
-                <div className="flex items-center gap-2 text-on-surface font-display text-sm font-bold">
-                  <Users className="w-3.5 h-3.5 text-on-surface-muted shrink-0" />
-                  <span>PIN &amp; Token Squad Rules</span>
-                </div>
-                <ul className="font-mono text-xs text-on-surface-muted space-y-1">
-                  <li>• Sub-Op PINs: Display (/arena) &amp; Bids (/bids-op)</li>
-                  <li>• Team Tokens: Private /bid for T01–T11</li>
-                  <li>• Min 4 Bowlers · Min 1 WK · 88/88 OS Cap (8/team)</li>
-                </ul>
-              </div>
+                <ol className="space-y-2">
+                  <li className="flex items-start gap-3 rounded border border-outline/70 bg-background p-3">
+                    <span className="font-mono text-xs font-extrabold text-primary">01</span>
+                    <span className="text-sm leading-relaxed text-on-surface-muted">
+                      <strong className="text-on-surface">Use the assigned PIN.</strong> The Main Operator provides a separate PIN for the Display or Bids role.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 rounded border border-outline/70 bg-background p-3">
+                    <span className="font-mono text-xs font-extrabold text-primary">02</span>
+                    <span className="text-sm leading-relaxed text-on-surface-muted">
+                      <strong className="text-on-surface">Operate the assigned console.</strong> Display is read-only; Bids records incoming team bids and can view Arena 1.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3 rounded border border-error/35 bg-background p-3">
+                    <span className="font-mono text-xs font-extrabold text-error">03</span>
+                    <span className="text-sm leading-relaxed text-on-surface-muted">
+                      <strong className="text-on-surface">Stay within role permissions.</strong> Sub-operator PINs never unlock the Main Operator Dashboard, event setup, or ledger reset.
+                    </span>
+                  </li>
+                </ol>
+              </article>
             </section>
 
-            {/* 3. PROJECT ARCHITECTURE & ENGINE CODE */}
-            <section className="bg-surface border border-outline rounded-md p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between flex-wrap gap-2 border-b border-outline pb-3">
-                <div className="flex items-center gap-2">
-                  <Code2 className="w-4 h-4 text-primary" />
-                  <h2 className="font-display text-lg font-bold text-on-surface">
-                    Inside the Auction Engine (Event-Sourced Code &amp; Security)
-                  </h2>
+            <section className="bg-surface border border-outline rounded-md p-4 sm:p-5 space-y-3">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                  <p className="font-mono text-[10px] font-bold tracking-widest text-primary">QUICK GUIDE</p>
+                  <h2 className="font-display text-lg font-bold text-on-surface">From Setup to Live Bidding</h2>
                 </div>
-                <span className="font-mono text-[10px] text-on-surface-muted">
-                  TYPESCRIPT · NODE SSE · DETERMINISTIC LEDGER
-                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTab('host');
+                    setHostSubTab('deploy');
+                  }}
+                  className="px-2.5 py-1.5 rounded border border-outline text-on-surface-muted font-mono text-[10px] font-bold flex items-center gap-1.5"
+                >
+                  <Rocket className="w-3.5 h-3.5" />
+                  <span>Deployment Guide</span>
+                </button>
               </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-                <div className="lg:col-span-7 bg-background rounded-sm p-4">
-                  <pre className="font-mono text-xs leading-relaxed text-on-surface-muted overflow-x-auto">
-                    {PROJECT_RULE_CODE}
-                  </pre>
-                </div>
-
-                <div className="lg:col-span-5 space-y-3 font-sans text-sm text-on-surface leading-relaxed">
-                  <p>
-                    <strong className="text-on-surface-muted">Automatic Quota Reservation:</strong> Every
-                    bid preserves mandatory squad slots for minimum{' '}
-                    <strong className="text-on-surface-muted">4 Bowlers</strong>, minimum{' '}
-                    <strong className="text-on-surface-muted">1 Wicketkeeper</strong>, and max 8 Overseas
-                    players per franchise, with manual fund tracking.
-                  </p>
-                  <p>
-                    <strong className="text-on-surface-muted">Strict Role Isolation:</strong> Public users
-                    can only join a team bidding console via a valid Host-issued token. Operator
-                    controls and deployment tools stay isolated inside the{' '}
-                    <button
-                      type="button"
-                      onClick={() => setTab('host')}
-                      className="text-on-surface-muted underline font-semibold"
-                    >
-                      Host section
-                    </button>
-                    .
-                  </p>
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
+                {[
+                  {
+                    step: '01',
+                    title: 'Host prepares access',
+                    text: 'Sign in, issue team tokens, and give event staff their role-specific PINs.',
+                  },
+                  {
+                    step: '02',
+                    title: 'Teams join privately',
+                    text: 'Each team opens Join a Room and enters its own token to access the bidder console.',
+                  },
+                  {
+                    step: '03',
+                    title: 'Run the live room',
+                    text: 'Keep Arena on the display, use Bids Desk only for assigned bid entry, and manage the auction from Dashboard.',
+                  },
+                ].map((item) => (
+                  <div key={item.step} className="rounded border border-outline/70 bg-surface-raised/40 p-3">
+                    <span className="font-mono text-[10px] font-bold text-primary">{item.step} / GUIDE</span>
+                    <h3 className="mt-1 font-display text-sm font-bold text-on-surface">{item.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-on-surface-muted">{item.text}</p>
+                  </div>
+                ))}
               </div>
             </section>
           </div>

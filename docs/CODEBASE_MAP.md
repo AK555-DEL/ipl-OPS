@@ -8,7 +8,7 @@ This is a guide to the checked-in application source. Generated `dist/` output a
 - **UI routes:** landing, operator, arena display, bidder, bids operator, login, deploy.
 - **Live state:** Express owns the auction state; clients receive Server-Sent Events (SSE) and send commands over HTTP.
 - **Firebase:** Google sign-in and Firestore room/profile integration; the auction engine itself is local server state persisted under `data/`.
-- **UI component count:** 21 files in `src/components/` contain 23 component functions (22 exported and one local helper). `App.tsx` adds `App` and `AuctionAppShell`; the two context providers are React components too. That is **27 React component functions total**, counting providers and the local helper. Icons from `lucide-react` are not included.
+- **UI component count:** 20 files in `src/components/` contain 22 component functions (21 exported and one local helper). `App.tsx` adds `App` and `AuctionAppShell`; `AuthContext` adds one provider. That is **25 React component functions total**, counting the provider and local helper. Icons from `lucide-react` are not included.
 
 ## 1. System architecture
 
@@ -18,8 +18,8 @@ flowchart LR
   Main["src/main.tsx<br/>mount App + global CSS"]
   App["src/App.tsx<br/>route selection, shared state,<br/>SSE, commands, modals"]
   UI["src/components/*<br/>route views + reusable UI"]
-  Context["src/contexts/*<br/>auth + sound settings"]
-  Lib["src/lib/*<br/>Firebase, media, sound,<br/>view-model helpers"]
+  Context["src/contexts/*<br/>auth"]
+  Lib["src/lib/*<br/>Firebase, media,<br/>view-model helpers"]
   Engine["src/auction/*<br/>rules, tokens, domain types"]
   API["api/index.ts<br/>Vercel adapter"]
   Server["server/index.ts<br/>Express API + persistence"]
@@ -111,7 +111,6 @@ flowchart TD
   Stats --> Shared
   Shared --> Portrait["PlayerPortrait"]
   Shared --> Badge["TeamLogoBadge / PlayerTeamLogoPill"]
-  Shared --> Sound["GlobalSoundControl"]
 ```
 
 ### Screen responsibilities
@@ -139,7 +138,6 @@ The `src/components/` folder has **21 files**. Most exports are page-level scree
 | `CountryFlagSvg.tsx` | Inline country flag rendering for player details. |
 | `DeployPage.tsx` | Deployment route shell/navigation around `DeployPanel`. |
 | `DeployPanel.tsx` | Target-specific deployment steps and copyable commands. |
-| `GlobalSoundControl.tsx` | Shared mute, volume, and sound cue controls. |
 | `HostLoginPanel.tsx` | Host authentication, team token and sub-operator PIN administration. |
 | `JoinRoomModal.tsx` | Team token/room entry flow. |
 | `LandingPage.tsx` | Public start screen and role selection; embeds host and deploy panels. |
@@ -156,10 +154,8 @@ The `src/components/` folder has **21 files**. Most exports are page-level scree
 
 ### Other React composition/state files
 
-- `src/App.tsx` — `App` wraps providers; `AuctionAppShell` owns route switching, shared auction state, server connection, keyboard shortcuts, and app-level overlays.
+- `src/App.tsx` — `App` wraps `AuthProvider`; `AuctionAppShell` owns route switching, shared auction state, server connection, keyboard shortcuts, and app-level overlays.
 - `src/contexts/AuthContext.tsx` — Firebase auth plus host, bidder, and sub-operator session state/actions.
-- `src/contexts/AudioSettingsContext.tsx` — shared sound enabled/volume state.
-- `src/hooks/useAuctionAudioCues.ts` — watches auction view changes and triggers corresponding sound cues.
 - `src/main.tsx` — browser mount point and global stylesheet import.
 
 ## 4. Source files by responsibility
@@ -175,7 +171,6 @@ The `src/components/` folder has **21 files**. Most exports are page-level scree
 | `src/lib/bidderPanel.ts` | Pure data shaping for the bidder view and history. |
 | `src/lib/firebase.ts` | Firebase initialization, Auth/Firestore setup, and room/profile helpers. |
 | `src/lib/playerMedia.ts` | Player/team image lookup and presentation helpers. |
-| `src/lib/soundFx.ts` | Sound cue definitions, audio settings utilities, and playback helpers. |
 | `src/lib/stageCard.ts` | Stage-card formatting, price/timer/purse calculations, and display helpers. |
 | `src/index.css` | Tailwind import, color/font tokens, global base styles, broadcast effects, and reduced-motion rules. |
 
@@ -217,7 +212,7 @@ All endpoints below are implemented in `server/index.ts`; Vercel forwards `/api/
 
 ## 5. Tests and what they protect
 
-The suite contains **7 test files**. Run all of them with `npm test`.
+The suite contains **6 test files**. Run all of them with `npm test`.
 
 | Test file | Focus |
 |---|---|
@@ -226,7 +221,6 @@ The suite contains **7 test files**. Run all of them with `npm test`.
 | `tests/lib/arenaDashboard.test.ts` | Arena dashboard summaries and updates. |
 | `tests/lib/bidderPanel.test.ts` | Bidder view states and history. |
 | `tests/lib/playerMedia.test.ts` | Mapped image files, team banners, player IDs, fallback/media helpers. |
-| `tests/lib/soundFx.test.ts` | Cue detection and audio setting behavior. |
 | `tests/lib/stageCard.test.ts` | Player/title stage formatting and live purse/bid calculations. |
 
 ## 6. Data, assets, and deployment boundaries
@@ -290,7 +284,7 @@ Keep the recognizable broadcast palette, but reserve effects for emphasis:
 
 ```text
 ┌──────────────────────────────────────────────────────────────────┐
-│ Event / round / LIVE connection                         sound    │
+│ Event / round / LIVE connection                                  │
 ├──────────────────────────────┬───────────────────────────────────┤
 │ Large player/title portrait  │ Current bid + dramatic timer      │
 │ Name · role · base price     │ Leading team · next bid             │
@@ -303,7 +297,7 @@ Keep the recognizable broadcast palette, but reserve effects for emphasis:
 
 ```text
 ┌───────────────────────────────────┐
-│ Team lock · connection · sound    │
+│ Team lock · connection            │
 ├───────────────────────────────────┤
 │ Player portrait, name, role       │
 │ Current price · next increment    │

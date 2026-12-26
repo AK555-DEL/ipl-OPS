@@ -23,11 +23,8 @@ import {
   getIplBidIncrement,
 } from '../auction/engine.ts';
 import { useAuth } from '../contexts/AuthContext.tsx';
-import { useAudioSettings } from '../contexts/AudioSettingsContext.tsx';
-import { GlobalSoundControl } from './GlobalSoundControl.tsx';
 import { PlayerPortrait } from './PlayerPortrait.tsx';
 import { TeamLogoBadge } from './TeamLogoBadge.tsx';
-import { useAuctionAudioCues } from '../hooks/useAuctionAudioCues.ts';
 
 interface BidsOperatorConsoleProps {
   vm: AuctionViewModel;
@@ -86,7 +83,6 @@ export function BidsOperatorConsole({
     redeemSubOpPin,
     leaveSubOpSession,
   } = useAuth();
-  const { muted } = useAudioSettings();
 
   const isHostAuthenticated = Boolean(hostToken && hostStatus.hostLoggedIn);
   const canPlaceBids = isHostAuthenticated || subOpRole === 'bids';
@@ -111,8 +107,6 @@ export function BidsOperatorConsole({
   const remainingSec = lot ? Math.max(0, Math.ceil((lot.expiresAt - nowMs) / 1000)) : 0;
   const leader = lot?.team ? vm.teams.find((t) => t.id === lot.team) ?? null : null;
   const activeIncrement = lot ? getIplBidIncrement(lot.price) : 25;
-
-  useAuctionAudioCues(vm, remainingSec, !muted);
 
   const activeTeam =
     vm.teams.find((t) => t.id === selectedTeamId) ?? vm.teams[0];
@@ -226,8 +220,6 @@ export function BidsOperatorConsole({
       </div>
 
       <div className="flex items-center gap-1.5 shrink-0">
-        <GlobalSoundControl compact />
-
         <a
           href="/arena"
           onClick={(e) => {

@@ -26,11 +26,8 @@ import {
   formatPlayerCardMeta,
 } from '../auction/engine.ts';
 import { useAuth } from '../contexts/AuthContext.tsx';
-import { useAudioSettings } from '../contexts/AudioSettingsContext.tsx';
-import { GlobalSoundControl } from './GlobalSoundControl.tsx';
 import { PlayerPortrait } from './PlayerPortrait.tsx';
 import { TeamLogoBadge } from './TeamLogoBadge.tsx';
-import { useAuctionAudioCues } from '../hooks/useAuctionAudioCues.ts';
 import {
   buildBidderHistoryFeed,
   buildBidderPlayerRows,
@@ -108,7 +105,6 @@ export function BidderConsole({
     redeemBidderToken,
     leaveBidderRoom,
   } = useAuth();
-  const { muted } = useAudioSettings();
 
   const [tokenInput, setTokenInput] = useState('');
   const [tokenError, setTokenError] = useState<string | null>(null);
@@ -160,8 +156,6 @@ export function BidderConsole({
 
   const lot = vm.lot;
   const remainingSec = lot ? Math.max(0, Math.ceil((lot.expiresAt - nowMs) / 1000)) : 0;
-
-  useAuctionAudioCues(vm, remainingSec, !muted);
 
   const allPlayerRows = useMemo(() => buildBidderPlayerRows(players, vm), [players, vm]);
   const filteredPlayers = useMemo(
@@ -254,8 +248,6 @@ export function BidderConsole({
       </div>
 
       <div className="flex items-center gap-1.5 shrink-0">
-        <GlobalSoundControl compact />
-
         <button
           type="button"
           onClick={onOpenShare}

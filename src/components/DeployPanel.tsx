@@ -10,12 +10,10 @@ import {
   LogIn,
   ShieldCheck,
   Terminal,
-  Volume2,
 } from 'lucide-react';
 import type { AuctionViewModel } from '../auction/types.ts';
 import { useAuth } from '../contexts/AuthContext.tsx';
 import { FIREBASE_PROJECT_ID } from '../lib/firebase.ts';
-import { type AuctionAudioCue, triggerAuctionCue } from '../lib/soundFx.ts';
 
 interface DeployPanelProps {
   vm: AuctionViewModel;
@@ -83,15 +81,6 @@ vercel --prod`,
     files: ['vercel.json', 'api/index.ts', 'server/index.ts'],
   },
 };
-
-const AUDIO_CUE_TESTS: Array<{ cue: AuctionAudioCue; label: string }> = [
-  { cue: 'LOT_OPEN', label: 'Lot Open' },
-  { cue: 'BID_ACCEPTED', label: 'Bid Accepted' },
-  { cue: 'BIDDING_WAR', label: 'Bidding War' },
-  { cue: 'TITLE_SOLD', label: 'Title Sold' },
-  { cue: 'SOLD', label: 'Player Sold' },
-  { cue: 'UNSOLD', label: 'Unsold' },
-];
 
 export function DeployPanel({ vm, onNavigateLogin, onToast }: DeployPanelProps) {
   const { hostStatus, firestoreStatus } = useAuth();
@@ -206,29 +195,6 @@ export function DeployPanel({ vm, onNavigateLogin, onToast }: DeployPanelProps) 
           </div>
         </div>
 
-        <div className="bg-surface border border-outline rounded-lg p-2.5 space-y-1.5">
-          <div className="flex items-center justify-between">
-            <span className="font-display text-xs font-bold text-on-surface flex items-center gap-1.5">
-              <Volume2 className="w-3.5 h-3.5 text-on-surface-muted" />
-              <span>Audio Cue Soundboard</span>
-            </span>
-            <span className="font-mono text-[10px] text-on-surface-muted">
-              Governed by OperatorHeader global volume
-            </span>
-          </div>
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {AUDIO_CUE_TESTS.map((item) => (
-              <button
-                key={item.cue}
-                type="button"
-                onClick={() => triggerAuctionCue(item.cue, 3)}
-                className="px-2 py-1 rounded bg-surface border border-outline hover:border-outline text-on-surface hover:text-on-surface-muted font-mono text-[10px] font-semibold"
-              >
-                ▶ {item.label}
-              </button>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* RIGHT (5 cols): Server Paths, Quota Rules & Host Session */}

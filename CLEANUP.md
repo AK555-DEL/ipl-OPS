@@ -28,7 +28,14 @@
 
 ## Deletions
 
-- None. No file was deleted because the generated-looking `public/assets/aistudio` files include active player and franchise assets referenced by application code and tests.
+- Removed the user-requested sound feature:
+  - `src/components/GlobalSoundControl.tsx`
+  - `src/contexts/AudioSettingsContext.tsx`
+  - `src/hooks/useAuctionAudioCues.ts`
+  - `src/lib/soundFx.ts`
+  - `tests/lib/soundFx.test.ts`
+  - Removed the soundboard section from `src/components/DeployPanel.tsx` while keeping deployment runbooks.
+  - Proof: repository-wide reference search showed sound playback, settings, and cue detection were only used by these modules, the listed console controls/hooks, the deployment soundboard, and the deleted dedicated test file. Those call sites were removed.
 
 ## Readability and tooling changes
 
@@ -47,3 +54,14 @@
 - Final `npm run clean`: passed.
 - Final `npm run build`: passed with a 500 KB chunk-size warning.
 - Live server check: `npm start` served HTTP 200 at `http://127.0.0.1:3000`.
+
+## Follow-up: UI access, hover states, and sound removal
+
+- `npm run lint`: passed.
+- `npm test`: 26 passed after removing the dedicated sound-feature tests.
+- `npm run build`: passed with the existing 500 KB chunk-size warning.
+- Browser hover check: button filter changes from `none` to `brightness(1.15)`.
+- Local `/` and `/api/state`: HTTP 200.
+- Direct unauthenticated `/operator`: rendered the Host authentication gate.
+- Deploy tab still renders the Local/LAN, Firebase, and Vercel runbooks.
+- Dashboard shortcut is absent until the main Host login is active; sub-operator sessions do not satisfy the route guard.

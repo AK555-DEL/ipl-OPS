@@ -30,13 +30,10 @@ import {
 import type { AuctionViewModel, LastOutcome, LotCategory, Player } from '../auction/types.ts';
 import { formatCurrency, formatLakhs, formatPlayerCardMeta, formatRole } from '../auction/engine.ts';
 import { useAuth } from '../contexts/AuthContext.tsx';
-import { useAudioSettings } from '../contexts/AudioSettingsContext.tsx';
-import { GlobalSoundControl } from './GlobalSoundControl.tsx';
 import { PlayerPortrait } from './PlayerPortrait.tsx';
 import { StagePlayerCard } from './StagePlayerCard.tsx';
 import { ArenaLivePrice } from './ArenaLivePrice.tsx';
 import { PlayerTeamLogoPill, TeamLogoBadge } from './TeamLogoBadge.tsx';
-import { useAuctionAudioCues } from '../hooks/useAuctionAudioCues.ts';
 import { resolveStageHoldPlayer } from '../lib/stageCard.ts';
 import {
   DASHBOARD_ROLE_QUOTAS,
@@ -105,7 +102,6 @@ export function ArenaDisplay({
   const [unlocking, setUnlocking] = useState(false);
 
   const [overlayOutcome, setOverlayOutcome] = useState<LastOutcome | null>(null);
-  const { muted } = useAudioSettings();
   const [arenaView, setArenaView] = useState<'dashboard' | 'stage' | 'livePrice'>(() => {
     try {
       const viewParam = new URLSearchParams(window.location.search).get('view');
@@ -184,7 +180,6 @@ export function ArenaDisplay({
   }, []);
 
   const remainingSec = lot ? Math.max(0, Math.ceil((lot.expiresAt - nowMs) / 1000)) : 0;
-  useAuctionAudioCues(vm, remainingSec, !muted);
 
   const upcomingStrip = vm.upNext.length > 0 ? vm.upNext : vm.queue.slice(0, 3);
   const stageHold = useMemo(
@@ -319,7 +314,6 @@ export function ArenaDisplay({
               IPL AUCTION // ARENA 1 DISPLAY
             </span>
           </div>
-          <GlobalSoundControl compact />
         </header>
 
         <main className="flex-1 flex items-center justify-center p-4">
@@ -462,8 +456,6 @@ export function ArenaDisplay({
           <span>Live Price</span>
         </button>
       </div>
-
-      <GlobalSoundControl compact />
 
       {(isHostAuthenticated || subOpRole === 'bids') && (
         <a

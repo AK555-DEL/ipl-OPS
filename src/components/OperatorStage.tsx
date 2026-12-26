@@ -17,8 +17,6 @@ import {
   Terminal,
   Trash2,
   Tv,
-  Volume2,
-  VolumeX,
   X,
 } from 'lucide-react';
 import type {
@@ -41,8 +39,6 @@ import {
 } from '../auction/engine.ts';
 import { PlayerPortrait } from './PlayerPortrait.tsx';
 import { TeamLogoBadge } from './TeamLogoBadge.tsx';
-import { useAuctionAudioCues } from '../hooks/useAuctionAudioCues.ts';
-import { useAudioSettings } from '../contexts/AudioSettingsContext.tsx';
 
 interface OperatorStageProps {
   vm: AuctionViewModel;
@@ -92,7 +88,6 @@ export function OperatorStage({
   const [catFilter, setCatFilter] = useState<CategoryFilter | 'UNSOLD'>('ALL');
   const [poolQuery, setPoolQuery] = useState('');
   const [listsModalOpen, setListsModalOpen] = useState(false);
-  const { muted, toggleMuted } = useAudioSettings();
   const [nowMs, setNowMs] = useState(() => Date.now());
 
   useEffect(() => {
@@ -106,7 +101,6 @@ export function OperatorStage({
   const lot = vm.lot;
   const leader = lot?.team ? vm.teams.find((t) => t.id === lot.team) ?? null : null;
   const remainingSec = lot ? Math.max(0, Math.ceil((lot.expiresAt - nowMs) / 1000)) : 0;
-  useAuctionAudioCues(vm, remainingSec, !muted);
   const upNextSet = useMemo(() => new Set(vm.upNext.map((p) => p.id)), [vm.upNext]);
   const hasFranchiseLists = vm.franchiseLists.some((fl) => fl.players.length > 0);
 
@@ -643,19 +637,6 @@ export function OperatorStage({
                 <span>Live Arena Floor</span>
               </span>
               <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={toggleMuted}
-                  className={`px-2 py-0.5 rounded border font-mono text-[10px] flex items-center gap-1 ${
-                    !muted
-                      ? 'bg-surface border-outline/50 text-on-surface-muted'
-                      : 'bg-surface border-outline text-on-surface-muted'
-                  }`}
-                  title="Toggle global audio cues"
-                >
-                  {!muted ? <Volume2 className="w-3 h-3" /> : <VolumeX className="w-3 h-3" />}
-                  <span>{!muted ? 'SFX' : 'MUTE'}</span>
-                </button>
                 {lot ? (
                   <span className="px-2 py-0.5 rounded bg-live/10 border border-live/40 font-mono text-[10px] font-bold text-live">
                     BIDDING LIVE

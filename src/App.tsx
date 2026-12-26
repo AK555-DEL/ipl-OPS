@@ -15,7 +15,6 @@ import { JoinRoomModal } from './components/JoinRoomModal.tsx';
 import { SubOpPinModal } from './components/SubOpPinModal.tsx';
 import { BidsOperatorConsole } from './components/BidsOperatorConsole.tsx';
 import { AuthProvider, useAuth } from './contexts/AuthContext.tsx';
-import { AudioSettingsProvider } from './contexts/AudioSettingsContext.tsx';
 
 type AppRoute = 'landing' | 'operator' | 'arena' | 'bid' | 'bids-op' | 'login' | 'deploy';
 
@@ -43,9 +42,7 @@ const PIN_STORAGE_KEY = 'auction_pin';
 export default function App() {
   return (
     <AuthProvider>
-      <AudioSettingsProvider>
-        <AuctionAppShell />
-      </AudioSettingsProvider>
+      <AuctionAppShell />
     </AuthProvider>
   );
 }
